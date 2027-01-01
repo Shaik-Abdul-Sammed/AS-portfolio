@@ -276,6 +276,86 @@
   transform: scaleX(1);
 }
 
+/* AAA Cyber-Tactical Hero & Card Effects (GPU-only) */
+@keyframes portrait-laser {
+  0% {
+    transform: translateY(-10%);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.85;
+  }
+  85% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(1100%);
+    opacity: 0;
+  }
+}
+
+.portrait-laser-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent-signal), transparent);
+  box-shadow: 0 0 12px var(--accent-signal);
+  animation: portrait-laser 3.8s linear infinite;
+  pointer-events: none;
+}
+
+.reticle-frame {
+  position: relative;
+}
+
+.reticle-frame::before,
+.reticle-frame::after {
+  content: '';
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: var(--accent-signal);
+  pointer-events: none;
+  z-index: 20;
+  transition: transform var(--dur-base) var(--ease-console);
+}
+
+.reticle-frame::before {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid var(--accent-signal);
+  border-left: 2px solid var(--accent-signal);
+}
+
+.reticle-frame::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 2px solid var(--accent-signal);
+  border-right: 2px solid var(--accent-signal);
+}
+
+.reticle-frame:hover::before {
+  transform: translate(-3px, -3px);
+}
+
+.reticle-frame:hover::after {
+  transform: translate(3px, 3px);
+}
+
+.cta-glow {
+  box-shadow: 0 0 0 1px var(--accent-signal), 0 0 22px -6px var(--accent-signal);
+  transition:
+    transform var(--dur-fast) var(--ease-console),
+    box-shadow var(--dur-base) var(--ease-console);
+}
+
+.cta-glow:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 0 1px var(--accent-signal), 0 0 32px -4px var(--accent-signal);
+}
+
 /* Skip link for keyboard navigation */
 .skip-link {
   position: absolute;

@@ -115,7 +115,7 @@ export default function Projects() {
             {featuredProjects.map((project, idx) => (
               <article
                 key={project.slug}
-                className="console-card console-rise rounded-[8px] border p-6 sm:p-8"
+                className="reticle-frame console-card console-rise rounded-[8px] border p-6 sm:p-8"
                 style={{
                   borderColor: 'var(--border-hairline)',
                   backgroundColor: 'var(--bg-surface)',
