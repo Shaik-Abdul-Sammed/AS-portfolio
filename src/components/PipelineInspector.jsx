@@ -269,7 +269,7 @@ function readHighScore() {
   }
 }
 
-export default function PipelineInspector({ onComplete, audioEnabled = false, embedded = false }) {
+export default function PipelineInspector({ onComplete, onFxEvent, audioEnabled = false, embedded = false }) {
   const [mode, setMode] = useState('game');
   const [dailyMode, setDailyMode] = useState(false);
   const [usedInspect, setUsedInspect] = useState(false);
@@ -324,6 +324,11 @@ export default function PipelineInspector({ onComplete, audioEnabled = false, em
 
   const decide = (blocked) => {
     if (feedback || gameOver || !currentEvent) return;
+
+    if (onFxEvent) {
+      onFxEvent({ type: blocked ? 'block' : 'allow', ts: Date.now() });
+    }
+    playBlip(blocked ? 'laser' : 'shield', audioEnabled);
 
     const correct = blocked === currentEvent.shouldBlock;
     if (correct) {

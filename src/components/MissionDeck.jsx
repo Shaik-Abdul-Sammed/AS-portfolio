@@ -56,6 +56,7 @@ export default function MissionDeck({
   activeNode,
   onActiveNodeChange,
   onMissionComplete,
+  onFxEvent,
   onSwitchToHud,
 }) {
   const [booting, setBooting] = useState(() => {
@@ -420,6 +421,7 @@ export default function MissionDeck({
             <PipelineInspector
               embedded
               audioEnabled={operatorState.audioEnabled}
+              onFxEvent={onFxEvent}
               onComplete={(pts, meta) => onMissionComplete('gatekeeper', pts, meta)}
             />
           </Suspense>

@@ -1,6 +1,7 @@
 {
   "devDependencies": {
     "@tailwindcss/vite": "^4.1.18",
+    "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.2",
     "@testing-library/user-event": "^14.6.1",
@@ -16,6 +17,9 @@
   "version": "1.0.0",
   "description": "SYSTEM OS // Zero-Trust Mainframe — dual-mode personal portfolio and interactive security campaign for Shaik Abdul Sammed featuring DEVOPS-Shield, CRIMENEXUS, and SchemeSetu.",
   "dependencies": {
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "@react-three/postprocessing": "^3.2.4",
     "baseline-browser-mapping": "^2.9.19",
     "browserslist": "^4.28.1",
     "caniuse-lite": "^1.0.30001769",
@@ -28,9 +32,11 @@
     "node-releases": "^2.0.27",
     "picocolors": "^1.1.1",
     "postcss-value-parser": "^4.2.0",
+    "postprocessing": "^6.39.7",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
     "source-map-js": "^1.2.1",
+    "three": "^0.188.0",
     "update-browserslist-db": "^1.2.3",
     "vite-plugin-pwa": "^1.2.0"
   },

@@ -15,9 +15,11 @@ import {
   resetOperatorState,
   saveOperatorState,
 } from './utils/operatorState';
+import { getBrowserQualityTier, getCinematicTier } from './utils/qualityTier';
 import { playBlip } from './utils/synthAudio';
 
-// Lazy-load each interactive surface in its own Vite chunk
+// Heavy Three.js 3D VFX world + interactive sectors lazy-loaded in separate chunks
+const CinematicWorld3D = lazy(() => import('./components/three/CinematicWorld3D'));
 const PipelineInspector = lazy(() => import('./components/PipelineInspector'));
 const MissionDeck = lazy(() => import('./components/MissionDeck'));
 const CommandPalette = lazy(() => import('./components/CommandPalette'));
@@ -53,6 +55,7 @@ export default function App() {
   const [mode, setMode] = useState('hud');
   const [activeNode, setActiveNode] = useState('identity');
   const [paletteOpen, setPaletteOpen] = useState(false);
+  const [fxEvent, setFxEvent] = useState(null);
   const [operatorState, setOperatorState] = useState(loadOperatorState);
   const [toastMsg, setToastMsg] = useState('');
   const [theme, setTheme] = useState(() => {
@@ -60,9 +63,23 @@ export default function App() {
     return document.documentElement.getAttribute('data-theme') || 'dark';
   });
 
+  const cinematicTier = getCinematicTier(getBrowserQualityTier());
+  const activeSector = mode === 'os' ? activeNode : 'identity';
+
   const showToast = (msg) => {
     setToastMsg(msg);
     setTimeout(() => setToastMsg((prev) => (prev === msg ? '' : prev)), 3200);
+  };
+
+  const handleToggleTheme = () => {
+    const next = theme === 'dark' ? 'light' : 'dark';
+    setTheme(next);
+    document.documentElement.setAttribute('data-theme', next);
+    try {
+      localStorage.setItem('as-theme', next);
+    } catch {
+      // Ignore storage errors
+    }
   };
 
   const handleUnlockOverclock = () => {
@@ -79,19 +96,8 @@ export default function App() {
     showToast('OVERCLOCKED OPERATOR UNLOCKED');
   };
 
-  const handleToggleTheme = () => {
-    const next = theme === 'dark' ? 'light' : 'dark';
-    setTheme(next);
-    document.documentElement.setAttribute('data-theme', next);
-    try {
-      localStorage.setItem('as-theme', next);
-    } catch {
-      // Ignore storage errors
-    }
-  };
-
   const handleModeChange = (nextMode) => {
-    playBlip('tap', operatorState.audioEnabled);
+    playBlip(nextMode === 'os' ? 'portal' : 'tap', operatorState.audioEnabled);
     setMode(nextMode);
     window.scrollTo({ top: 0, behavior: 'auto' });
   };
@@ -99,6 +105,7 @@ export default function App() {
   const handleNavigateSector = (sectorId) => {
     setActiveNode(sectorId);
     setMode('os');
+    playBlip('portal', operatorState.audioEnabled);
     window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
@@ -186,7 +193,20 @@ export default function App() {
         className="relative min-h-screen"
         style={{ backgroundColor: 'var(--bg-canvas)', color: 'var(--text-primary)' }}
       >
-        <TelemetryCanvas activeIndex={NODE_INDEX[activeNode] ?? 0} />
+        {/* Real-time Three.js 3D VFX World (with automatic fallback to Canvas2D in LITE mode / error) */}
+        {cinematicTier === 'LITE' || theme === 'light' ? (
+          <TelemetryCanvas activeIndex={NODE_INDEX[activeNode] ?? 0} />
+        ) : (
+          <ErrorBoundary fallbackMessage="">
+            <Suspense fallback={<TelemetryCanvas activeIndex={NODE_INDEX[activeNode] ?? 0} />}>
+              <CinematicWorld3D
+                sector={activeSector}
+                tier={cinematicTier}
+                fxEvent={fxEvent}
+              />
+            </Suspense>
+          </ErrorBoundary>
+        )}
 
         <a href="#main-content" className="skip-link">
           Skip to main content
@@ -211,6 +231,7 @@ export default function App() {
                 <Suspense fallback={<SectionFallback label="interactive security game" />}>
                   <PipelineInspector
                     audioEnabled={operatorState.audioEnabled}
+                    onFxEvent={setFxEvent}
                     onComplete={(pts, meta) => handleMissionComplete('gatekeeper', pts, meta)}
                   />
                 </Suspense>
@@ -224,7 +245,11 @@ export default function App() {
                 <MissionDeck
                   operatorState={operatorState}
                   activeNode={activeNode}
-                  onActiveNodeChange={(id) => setActiveNode(id)}
+                  onActiveNodeChange={(id) => {
+                    setActiveNode(id);
+                    playBlip('portal', operatorState.audioEnabled);
+                  }}
+                  onFxEvent={setFxEvent}
                   onMissionComplete={handleMissionComplete}
                   onSwitchToHud={() => handleModeChange('hud')}
                 />

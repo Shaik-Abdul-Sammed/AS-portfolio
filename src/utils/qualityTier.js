@@ -1,8 +1,8 @@
 /**
  * Pure quality-tier detection helper (unit-testable, zero external deps).
- * HIGH:   WebGL2 + normal motion + >= 4 CPU cores
- * MEDIUM: Canvas2D fallback / lower-core device
- * LOW:    prefers-reduced-motion enabled
+ * ULTRA:  WebGL2 + desktop (>= 4 cores) + normal motion
+ * HIGH:   WebGL2 / WebGL1 mobile or mid-tier
+ * LITE:   prefers-reduced-motion or no WebGL
  */
 export function detectQualityTier({
   reducedMotion = false,
@@ -12,6 +12,12 @@ export function detectQualityTier({
   if (reducedMotion) return 'LOW';
   if (webgl2 && hardwareConcurrency >= 4) return 'HIGH';
   return 'MEDIUM';
+}
+
+export function getCinematicTier(qualityTier) {
+  if (qualityTier === 'HIGH') return 'ULTRA';
+  if (qualityTier === 'MEDIUM') return 'HIGH';
+  return 'LITE';
 }
 
 export function getBrowserQualityTier() {
