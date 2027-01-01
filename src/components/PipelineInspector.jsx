@@ -336,6 +336,9 @@ function readHighScore() {
 export default function PipelineInspector({ onComplete, onFxEvent, audioEnabled = false, embedded = false }) {
   const [mode, setMode] = useState('game');
   const [dailyMode, setDailyMode] = useState(false);
+  const [blitzMode, setBlitzMode] = useState(false);
+  const [timeLeft, setTimeLeft] = useState(60);
+  const [shieldReady, setShieldReady] = useState(false);
   const [usedInspect, setUsedInspect] = useState(false);
   const dailyKey = getDailySeedKey();
   const activeEvents = dailyMode ? seededShuffle(GAME_EVENTS, dailyKey) : GAME_EVENTS;
@@ -361,8 +364,11 @@ export default function PipelineInspector({ onComplete, onFxEvent, audioEnabled 
   const stage = STAGES[stageIdx];
   const stageData = scenario.stages[stage.id];
 
-  const resetGame = (nextDaily = dailyMode) => {
+  const resetGame = (nextDaily = dailyMode, nextBlitz = blitzMode) => {
     setDailyMode(nextDaily);
+    setBlitzMode(nextBlitz);
+    setTimeLeft(60);
+    setShieldReady(false);
     setEventIdx(0);
     setScore(0);
     setStreak(0);
@@ -406,6 +412,7 @@ export default function PipelineInspector({ onComplete, onFxEvent, audioEnabled 
       setStreak(nextStreak);
       setBestStreak((prev) => Math.max(prev, nextStreak));
       setCorrectCount((prev) => prev + 1);
+      if (nextStreak === 4) setShieldReady(true);
       commitHighScore(nextScore);
       playBlip('success', audioEnabled);
 
@@ -414,6 +421,18 @@ export default function PipelineInspector({ onComplete, onFxEvent, audioEnabled 
         points,
         multiplier,
         headline: blocked ? 'Threat Blocked' : 'Safe Event Allowed',
+        detail: currentEvent.reason,
+        rule: currentEvent.rule,
+      });
+    } else if (shieldReady) {
+      setShieldReady(false);
+      setStreak(0);
+      playBlip('shield', audioEnabled);
+      setFeedback({
+        correct: false,
+        points: 0,
+        multiplier: 1,
+        headline: 'Streak Shield Absorbed Hit!',
         detail: currentEvent.reason,
         rule: currentEvent.rule,
       });
@@ -457,6 +476,20 @@ export default function PipelineInspector({ onComplete, onFxEvent, audioEnabled 
   };
 
   // Global keyboard controls when user is in Play Game mode (never steals form input)
+  useEffect(() => {
+    if (mode !== 'game' || !blitzMode || gameOver) return undefined;
+    const id = setInterval(() => {
+      setTimeLeft((prev) => {
+        if (prev <= 1) {
+          setGameOver(true);
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+    return () => clearInterval(id);
+  }, [mode, blitzMode, gameOver]);
+
   useEffect(() => {
     if (mode !== 'game') return;
     const onKeyDown = (e) => {
@@ -610,7 +643,7 @@ export default function PipelineInspector({ onComplete, onFxEvent, audioEnabled 
                   </span>
                   <button
                     type="button"
-                    onClick={() => resetGame(!dailyMode)}
+                    onClick={() => resetGame(!dailyMode, blitzMode)}
                     className="rounded-[3px] border px-2 py-0.5 text-[10px] uppercase tracking-[0.05em]"
                     style={{
                       borderColor: dailyMode ? 'var(--accent-signal)' : 'var(--border-hairline)',
@@ -620,6 +653,30 @@ export default function PipelineInspector({ onComplete, onFxEvent, audioEnabled 
                   >
                     {dailyMode ? `Daily ${dailyKey}` : 'Daily Seed'}
                   </button>
+                  <button
+                    type="button"
+                    onClick={() => resetGame(dailyMode, !blitzMode)}
+                    className="rounded-[3px] border px-2 py-0.5 text-[10px] uppercase tracking-[0.05em]"
+                    style={{
+                      borderColor: blitzMode ? 'var(--accent-alert)' : 'var(--border-hairline)',
+                      color: blitzMode ? 'var(--accent-alert)' : 'var(--text-muted)',
+                      backgroundColor: blitzMode ? 'var(--accent-alert-tint)' : 'transparent',
+                    }}
+                  >
+                    {blitzMode ? `Blitz ${timeLeft}s` : '60s Blitz'}
+                  </button>
+                  {shieldReady && (
+                    <span
+                      className="rounded-[3px] border px-2 py-0.5 text-[10px] uppercase"
+                      style={{
+                        borderColor: 'var(--accent-signal)',
+                        color: 'var(--accent-signal)',
+                        backgroundColor: 'var(--accent-signal-tint)',
+                      }}
+                    >
+                      SHIELD READY
+                    </span>
+                  )}
                   <span style={{ color: 'var(--text-secondary)' }}>
                     SCORE <strong style={{ color: 'var(--text-primary)' }}>{score}</strong>
                   </span>

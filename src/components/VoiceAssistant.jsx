@@ -288,6 +288,20 @@ export default function VoiceAssistant({ onNavigateOs }) {
             </div>
 
             <div className="flex items-center gap-1">
+              {speaking && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    window.speechSynthesis?.cancel();
+                    setSpeaking(false);
+                  }}
+                  aria-label="Stop speaking"
+                  className="font-mono-telemetry rounded-[4px] border px-1.5 py-1 text-[10px] uppercase"
+                  style={{ borderColor: 'var(--accent-alert)', color: 'var(--accent-alert)' }}
+                >
+                  Stop
+                </button>
+              )}
               <button
                 type="button"
                 onClick={() => {

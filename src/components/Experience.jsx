@@ -23,13 +23,13 @@ export default function Experience() {
 
         <div className="grid gap-10 lg:grid-cols-[1.2fr_0.8fr]">
           <div className="space-y-10">
-            {/* Experience */}
+            {/* Internships */}
             <div>
               <h3
                 className="font-mono-telemetry mb-4 text-xs uppercase tracking-[0.08em]"
                 style={{ color: 'var(--text-muted)' }}
               >
-                Internships
+                Internships &amp; Training
               </h3>
               <div className="divide-y rounded-[8px] border" style={{ borderColor: 'var(--border-hairline)', backgroundColor: 'var(--bg-surface)' }}>
                 {profile.experience.map((item) => (
@@ -45,6 +45,23 @@ export default function Experience() {
                     <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
                       {item.detail}
                     </p>
+                    {item.company.includes('Zetheta') && (
+                      <div className="mt-3 grid grid-cols-2 gap-2 font-mono-telemetry text-[10px] sm:grid-cols-4">
+                        {['Project 01', 'Project 02', 'Project 03', 'Project 04'].map((mod) => (
+                          <div
+                            key={mod}
+                            className="rounded-[4px] border px-2 py-1 text-center"
+                            style={{
+                              borderColor: 'var(--accent-signal)',
+                              backgroundColor: 'var(--accent-signal-tint)',
+                              color: 'var(--accent-signal)',
+                            }}
+                          >
+                            {mod} · ~15d
+                          </div>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 ))}
               </div>

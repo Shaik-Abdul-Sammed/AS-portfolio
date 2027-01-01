@@ -280,7 +280,7 @@ export default function Hero({ onEnterOs, onOpenWeddingCard, compact = false }) 
           </div>
         </motion.div>
 
-        {/* Interactive 3D-Tilt Holographic Operator Portrait Frame */}
+        {/* Interactive 3D-Tilt Graphic Holographic Operator Portrait */}
         <motion.aside
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
@@ -291,57 +291,69 @@ export default function Hero({ onEnterOs, onOpenWeddingCard, compact = false }) 
           style={{
             transform: `perspective(900px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
             transition: 'transform 160ms cubic-bezier(0.22, 1, 0.36, 1)',
-            borderColor: 'var(--border-strong)',
-            backgroundColor: 'var(--bg-surface)',
           }}
-          className="reticle-frame overflow-hidden rounded-[8px] border"
+          className="reticle-frame hero-graphic-frame"
         >
-          <div
-            className="relative aspect-[4/4] w-full overflow-hidden border-b"
-            style={{ borderColor: 'var(--border-hairline)' }}
-          >
-            <img
-              src={profile.photo}
-              alt={`${profile.name} portrait`}
-              width={300}
-              height={300}
-              loading="eager"
-              decoding="async"
-              className="h-full w-full object-cover object-top"
-            />
-            <div className="portrait-laser-line" aria-hidden="true" />
+          <div className="overflow-hidden rounded-[8px]" style={{ backgroundColor: 'var(--bg-surface)' }}>
             <div
-              className="font-mono-telemetry absolute top-2.5 left-2.5 rounded-[3px] border px-2 py-0.5 text-[10px] uppercase tracking-[0.08em] backdrop-blur-sm"
-              style={{
-                borderColor: 'var(--accent-signal)',
-                backgroundColor: 'rgba(10, 11, 13, 0.72)',
-                color: 'var(--accent-signal)',
-              }}
+              className="relative aspect-[4/4] w-full overflow-hidden border-b"
+              style={{ borderColor: 'var(--border-hairline)' }}
             >
-              ID // VERIFIED
-            </div>
-          </div>
+              <img
+                src={profile.photo}
+                alt={`${profile.name} portrait`}
+                width={300}
+                height={300}
+                loading="eager"
+                decoding="async"
+                className="hero-graphic-img h-full w-full object-cover object-top"
+              />
+              {/* Stylised duotone rim-lighting, halftone mesh & holographic sheen */}
+              <div className="hero-rim-glow pointer-events-none absolute inset-0" aria-hidden="true" />
+              <div className="hero-halftone pointer-events-none absolute inset-0" aria-hidden="true" />
+              <div className="hero-sheen pointer-events-none absolute inset-y-0 left-0 w-1/2" aria-hidden="true" />
+              <div className="portrait-laser-line" aria-hidden="true" />
 
-          <dl className="divide-y font-mono-telemetry text-[11px]" style={{ borderColor: 'var(--border-hairline)' }}>
-            <div className="flex justify-between gap-3 px-4 py-2.5" style={{ borderColor: 'var(--border-hairline)' }}>
-              <dt style={{ color: 'var(--text-muted)' }}>LOCATION</dt>
-              <dd className="text-right" style={{ color: 'var(--text-primary)' }}>
-                {profile.location.short}
-              </dd>
+              <div
+                className="font-mono-telemetry absolute top-2.5 left-2.5 rounded-[3px] border px-2 py-0.5 text-[10px] uppercase tracking-[0.08em] backdrop-blur-sm"
+                style={{
+                  borderColor: 'var(--accent-signal)',
+                  backgroundColor: 'rgba(10, 11, 13, 0.78)',
+                  color: 'var(--accent-signal)',
+                }}
+              >
+                ID // VERIFIED
+              </div>
+              <div
+                className="font-mono-telemetry absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between text-[10px] uppercase tracking-[0.08em]"
+                style={{ color: '#f3f4f6' }}
+              >
+                <span style={{ color: '#fbbf24' }}>L4 OPERATOR</span>
+                <span style={{ color: '#22d3ee' }}>LIVE · IST</span>
+              </div>
             </div>
-            <div className="flex justify-between gap-3 px-4 py-2.5" style={{ borderColor: 'var(--border-hairline)' }}>
-              <dt style={{ color: 'var(--text-muted)' }}>DEGREE</dt>
-              <dd className="text-right" style={{ color: 'var(--text-primary)' }}>
-                B.Tech CSE · Yr 3
-              </dd>
-            </div>
-            <div className="flex justify-between gap-3 px-4 py-2.5" style={{ borderColor: 'var(--border-hairline)' }}>
-              <dt style={{ color: 'var(--text-muted)' }}>PUBLIC REPOS</dt>
-              <dd className="text-right" style={{ color: 'var(--accent-signal)' }}>
-                {githubUser?.public_repos ?? '—'} synced
-              </dd>
-            </div>
-          </dl>
+
+            <dl className="divide-y font-mono-telemetry text-[11px]" style={{ borderColor: 'var(--border-hairline)' }}>
+              <div className="flex justify-between gap-3 px-4 py-2.5" style={{ borderColor: 'var(--border-hairline)' }}>
+                <dt style={{ color: 'var(--text-muted)' }}>LOCATION</dt>
+                <dd className="text-right" style={{ color: 'var(--text-primary)' }}>
+                  {profile.location.short}
+                </dd>
+              </div>
+              <div className="flex justify-between gap-3 px-4 py-2.5" style={{ borderColor: 'var(--border-hairline)' }}>
+                <dt style={{ color: 'var(--text-muted)' }}>DEGREE</dt>
+                <dd className="text-right" style={{ color: 'var(--text-primary)' }}>
+                  B.Tech CSE · Yr 3
+                </dd>
+              </div>
+              <div className="flex justify-between gap-3 px-4 py-2.5" style={{ borderColor: 'var(--border-hairline)' }}>
+                <dt style={{ color: 'var(--text-muted)' }}>PUBLIC REPOS</dt>
+                <dd className="text-right" style={{ color: 'var(--accent-signal)' }}>
+                  {githubUser?.public_repos ?? '—'} synced
+                </dd>
+              </div>
+            </dl>
+          </div>
         </motion.aside>
       </div>
     </section>
