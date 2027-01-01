@@ -1,204 +1,249 @@
-import React, { useState, useEffect } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
-import { Github, Linkedin, ChevronRight, FileText, Code } from 'lucide-react';
+import { useState } from 'react';
+import { motion } from 'framer-motion';
+import {
+  ArrowDownRight,
+  FileText,
+  Github,
+  Linkedin,
+  Code2,
+  Terminal,
+  ShieldAlert,
+  Copy,
+  Check,
+  MessageSquare,
+} from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
-import Magnetic from './Magnetic';
 
-// Typewriter hook remains the same
-const useTypewriter = (words, speed = 100, delay = 2000) => {
-    const [index, setIndex] = useState(0);
-    const [displayText, setDisplayText] = useState('');
-    const [isDeleting, setIsDeleting] = useState(false);
+const CONSOLE_EASE = [0.22, 1, 0.36, 1];
 
-    useEffect(() => {
-        let timeout;
-        const currentWord = words[index];
+export default function Hero({ onEnterOs, compact = false }) {
+  const { profile, resumeUrl, githubUser } = portfolioData;
+  const [copiedEmail, setCopiedEmail] = useState(false);
 
-        if (isDeleting) {
-            timeout = setTimeout(() => {
-                setDisplayText(currentWord.substring(0, displayText.length - 1));
-            }, speed / 2);
-        } else {
-            timeout = setTimeout(() => {
-                setDisplayText(currentWord.substring(0, displayText.length + 1));
-            }, speed);
-        }
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(profile.contact.email);
+      setCopiedEmail(true);
+      setTimeout(() => setCopiedEmail(false), 2000);
+    } catch {
+      window.location.href = profile.contact.emailHref;
+    }
+  };
 
-        if (!isDeleting && displayText === currentWord) {
-            timeout = setTimeout(() => setIsDeleting(true), delay);
-        } else if (isDeleting && displayText === '') {
-            setIsDeleting(false);
-            setIndex((index + 1) % words.length);
-        }
+  const quickLinks = [
+    { label: 'GitHub', href: profile.social.github, icon: Github },
+    { label: 'LinkedIn', href: profile.social.linkedin, icon: Linkedin },
+    { label: 'LeetCode', href: profile.social.leetcode, icon: Code2 },
+    { label: 'HackerRank', href: profile.social.hackerrank, icon: Terminal },
+    { label: 'WhatsApp', href: profile.contact.whatsappHref, icon: MessageSquare },
+  ];
 
-        return () => clearTimeout(timeout);
-    }, [displayText, isDeleting, index, words, speed, delay]);
+  return (
+    <section
+      id="top"
+      className={compact ? 'relative py-4' : 'relative overflow-hidden py-14 sm:py-20 lg:py-24'}
+    >
+      {/* Subtle 1px hairline grid background — zero glow blobs */}
+      {!compact && (
+        <div
+          className="bg-hairline-grid pointer-events-none absolute inset-0 opacity-[0.3]"
+          aria-hidden="true"
+          style={{
+            maskImage: 'linear-gradient(to bottom, rgba(0,0,0,0.9), transparent 85%)',
+            WebkitMaskImage: 'linear-gradient(to bottom, rgba(0,0,0,0.9), transparent 85%)',
+          }}
+        />
+      )}
 
-    return displayText;
-};
+      <div className={compact ? 'grid gap-8 lg:grid-cols-[1fr_240px] lg:items-start' : 'container-console relative z-10 grid gap-12 lg:grid-cols-[1fr_290px] lg:items-start'}>
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.42, ease: CONSOLE_EASE }}
+          className="max-w-2xl"
+        >
+          <p
+            className="font-mono-telemetry mb-5 inline-flex items-center gap-2 rounded-[4px] border px-2.5 py-1 text-[11px] uppercase tracking-[0.06em]"
+            style={{
+              borderColor: 'var(--border-hairline)',
+              backgroundColor: 'var(--bg-surface)',
+              color: 'var(--accent-signal)',
+            }}
+          >
+            <span
+              className="h-1.5 w-1.5 rounded-full"
+              style={{ backgroundColor: 'var(--accent-signal)' }}
+              aria-hidden="true"
+            />
+            {profile.availability}
+          </p>
 
-const CharacterReveal = ({ text, className }) => {
-    const characters = text.split("");
+          <h1
+            className="mb-4 text-[clamp(2.5rem,6vw,4.5rem)] font-bold leading-[1.03] tracking-[-0.03em]"
+            style={{ color: 'var(--text-primary)' }}
+          >
+            {profile.name}
+          </h1>
 
-    return (
-        <span className={className}>
-            {characters.map((char, i) => (
-                <motion.span
-                    key={i}
-                    initial={{ opacity: 0, y: 10, rotateX: -90 }}
-                    animate={{ opacity: 1, y: 0, rotateX: 0 }}
-                    transition={{
-                        duration: 0.5,
-                        delay: i * 0.05,
-                        ease: [0.215, 0.61, 0.355, 1],
-                    }}
-                    className="inline-block"
+          <p
+            className="mb-5 text-lg sm:text-xl font-medium leading-snug"
+            style={{ color: 'var(--text-primary)' }}
+          >
+            {profile.role} at RGUKT RK Valley — backend, security &amp; ML systems.
+          </p>
+
+          <p
+            className="mb-8 max-w-[60ch] text-base leading-relaxed"
+            style={{ color: 'var(--text-secondary)' }}
+          >
+            {profile.summary}
+          </p>
+
+          <div className="mb-8 flex flex-wrap items-center gap-3">
+            <a
+              href="#work"
+              className="inline-flex items-center gap-2 rounded-[4px] px-4 py-2.5 text-sm font-medium transition-opacity hover:opacity-90"
+              style={{
+                backgroundColor: 'var(--accent-signal)',
+                color: 'var(--bg-canvas)',
+              }}
+            >
+              View Selected Work
+              <ArrowDownRight size={16} aria-hidden="true" />
+            </a>
+
+            {onEnterOs ? (
+              <button
+                type="button"
+                onClick={onEnterOs}
+                className="font-mono-telemetry inline-flex items-center gap-2 rounded-[4px] border px-4 py-2.5 text-xs font-medium uppercase tracking-[0.05em] transition-colors"
+                style={{
+                  borderColor: 'var(--border-strong)',
+                  backgroundColor: 'var(--bg-surface)',
+                  color: 'var(--accent-signal)',
+                }}
+              >
+                <ShieldAlert size={15} aria-hidden="true" />
+                Enter Play OS
+              </button>
+            ) : (
+              !compact && (
+                <a
+                  href="#pipeline"
+                  className="font-mono-telemetry inline-flex items-center gap-2 rounded-[4px] border px-4 py-2.5 text-xs font-medium uppercase tracking-[0.05em] transition-colors"
+                  style={{
+                    borderColor: 'var(--border-strong)',
+                    backgroundColor: 'var(--bg-surface)',
+                    color: 'var(--accent-signal)',
+                  }}
                 >
-                    {char === " " ? "\u00A0" : char}
-                </motion.span>
-            ))}
-        </span>
-    );
-};
+                  <ShieldAlert size={15} aria-hidden="true" />
+                  Play Security Game
+                </a>
+              )
+            )}
 
-const Hero = () => {
-    const { personal } = portfolioData;
-    const typedRole = useTypewriter(['Secure AI Systems Builder', 'DevOps Enthusiast', 'FinTech Innovator', 'SIH Internal Winner'], 80);
+            {resumeUrl && (
+              <a
+                href={resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-[4px] border px-4 py-2.5 text-sm font-medium transition-colors"
+                style={{
+                  borderColor: 'var(--border-strong)',
+                  backgroundColor: 'var(--bg-surface)',
+                  color: 'var(--text-primary)',
+                }}
+              >
+                <FileText size={15} aria-hidden="true" />
+                Resume (PDF)
+              </a>
+            )}
+          </div>
 
-    const { scrollY } = useScroll();
-    const blobY1 = useTransform(scrollY, [0, 500], [0, 150]);
-    const blobY2 = useTransform(scrollY, [0, 500], [0, -100]);
-    const blobY3 = useTransform(scrollY, [0, 500], [0, 50]);
-
-    return (
-        <section id="hero" className="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden bg-slate-950">
-            {/* Animated Parallax Background Blobs */}
-            <motion.div style={{ y: blobY1 }} className="absolute top-0 -left-10 w-96 h-96 bg-purple-600 rounded-full mix-blend-multiply filter blur-[128px] opacity-20" />
-            <motion.div style={{ y: blobY2 }} className="absolute top-20 -right-10 w-96 h-96 bg-cyan-600 rounded-full mix-blend-multiply filter blur-[128px] opacity-20" />
-            <motion.div style={{ y: blobY3 }} className="absolute -bottom-20 left-40 w-96 h-96 bg-pink-600 rounded-full mix-blend-multiply filter blur-[128px] opacity-20" />
-
-            <div className="max-w-7xl mx-auto px-6 z-10 grid lg:grid-cols-2 gap-12 items-center">
-                <div className="perspective-1000">
-                    <motion.div
-                        initial={{ opacity: 0, x: -50 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ duration: 0.8 }}
-                    >
-                        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900/50 border border-slate-800 text-cyan-400 text-xs font-bold mb-8 uppercase tracking-widest">
-                            <span className="relative flex h-2 w-2">
-                                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
-                                <span className="relative inline-flex rounded-full h-2 w-2 bg-cyan-500"></span>
-                            </span>
-                            {personal.location}
-                        </div>
-
-                        <h1 className="text-6xl md:text-8xl font-black mb-6 tracking-tighter leading-[0.9] text-white">
-                            <CharacterReveal text={personal.name.split(' ')[0]} className="block" />
-                            <CharacterReveal
-                                text={personal.name.split(' ').slice(1).join(' ')}
-                                className="text-gradient block"
-                            />
-                        </h1>
-
-                        <div className="h-12 mb-8">
-                            <p className="text-2xl md:text-3xl font-mono text-slate-400 flex items-center">
-                                <span className="text-cyan-500 mr-2">&gt;</span>
-                                {typedRole}
-                                <span className="w-1 h-8 bg-cyan-500 ml-1 animate-pulse" />
-                            </p>
-                        </div>
-
-                        <p className="text-lg text-slate-400 mb-12 max-w-xl leading-relaxed">
-                            {personal.summary}
-                        </p>
-
-                        <div className="flex flex-wrap gap-4">
-                            <Magnetic strength={0.2}>
-                                <a
-                                    href="#projects"
-                                    className="px-8 py-4 rounded-2xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold transition-all flex items-center gap-2 group shadow-xl shadow-cyan-900/20"
-                                >
-                                    Recent Work <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                                </a>
-                            </Magnetic>
-
-                            <div className="flex gap-2">
-                                {personal.socials.map((social, i) => (
-                                    <Magnetic key={i} strength={0.3}>
-                                        <a
-                                            href={social.href}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="p-4 rounded-2xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-white hover:border-cyan-500/50 transition-all hover:shadow-[0_0_15px_rgba(6,182,212,0.1)]"
-                                            title={social.name}
-                                        >
-                                            <social.icon className="w-5 h-5" />
-                                        </a>
-                                    </Magnetic>
-                                ))}
-                            </div>
-                        </div>
-                    </motion.div>
-                </div>
-
-                <motion.div
-                    initial={{ opacity: 0, scale: 0.8 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    className="relative hidden lg:block"
+          <div
+            className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t pt-5"
+            style={{ borderColor: 'var(--border-hairline)' }}
+          >
+            <button
+              type="button"
+              onClick={handleCopyEmail}
+              className="font-mono-telemetry inline-flex items-center gap-1.5 text-xs transition-colors hover:underline"
+              style={{ color: copiedEmail ? 'var(--accent-signal)' : 'var(--text-primary)' }}
+              aria-label="Copy primary email address"
+            >
+              {copiedEmail ? (
+                <Check size={13} aria-hidden="true" />
+              ) : (
+                <Copy size={13} aria-hidden="true" />
+              )}
+              {copiedEmail ? 'Copied Email' : profile.contact.email}
+            </button>
+            {quickLinks.map((item) => {
+              const Icon = item.icon;
+              return (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-mono-telemetry inline-flex items-center gap-1.5 text-xs transition-colors hover:underline"
+                  style={{ color: 'var(--text-secondary)' }}
                 >
-                    <div className="relative group">
-                        <div className="absolute -inset-1 bg-gradient-to-r from-cyan-500 to-purple-600 rounded-[3rem] blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200" />
-                        <div className="relative p-2 rounded-[3.2rem] bg-slate-900 border border-slate-800 glass-morphism overflow-hidden aspect-[4/5] max-w-sm ml-auto shadow-2xl transition-all duration-500 hover:shadow-cyan-500/20">
-                            <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/10 to-purple-600/10 animate-pulse" />
-                            <img
-                                src={personal.profileImage}
-                                alt={personal.name}
-                                className="w-full h-full object-cover rounded-[3rem] grayscale hover:grayscale-0 transition-all duration-700 scale-105 group-hover:scale-100 relative z-10"
-                                onError={(e) => {
-                                    e.target.style.display = 'none';
-                                    e.target.parentElement.classList.add('flex', 'items-center', 'justify-center');
-                                    e.target.parentElement.innerHTML += '<div class="text-slate-500 text-xs font-mono">Photo Pending</div>';
-                                }}
-                            />
+                  <Icon size={13} aria-hidden="true" />
+                  {item.label}
+                </a>
+              );
+            })}
+          </div>
+        </motion.div>
 
-                            {/* Terminal Overlay for flair */}
-                            <div className="absolute bottom-6 left-6 right-6 p-4 rounded-2xl bg-slate-950/80 border border-slate-800 backdrop-blur-md font-mono text-[10px] space-y-1 z-20">
-                                <div className="flex gap-2">
-                                    <span className="text-cyan-500">➜</span>
-                                    <span className="text-purple-400">sammed.ai</span>
-                                    <span className="text-white">whoami</span>
-                                </div>
-                                <div className="text-slate-400 pl-4">{personal.title}</div>
-                                <div className="text-emerald-500 pl-4 font-bold">Secure AI Systems</div>
-                            </div>
-                        </div>
+        {/* Right telemetry spec card — clean portrait + factual metadata */}
+        <motion.aside
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.42, delay: 0.08, ease: CONSOLE_EASE }}
+          aria-label="Developer profile summary"
+          className="overflow-hidden rounded-[8px] border"
+          style={{
+            borderColor: 'var(--border-hairline)',
+            backgroundColor: 'var(--bg-surface)',
+          }}
+        >
+          <div className="aspect-[4/4] w-full overflow-hidden border-b" style={{ borderColor: 'var(--border-hairline)' }}>
+            <img
+              src={profile.photo}
+              alt={`${profile.name} portrait`}
+              width={290}
+              height={290}
+              loading="eager"
+              decoding="async"
+              className="h-full w-full object-cover object-top"
+            />
+          </div>
 
-                        {/* Stats Floating Cards */}
-                        <motion.div
-                            animate={{ y: [0, -10, 0] }}
-                            transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                            className="absolute -top-6 -right-6 p-4 rounded-2xl glass border border-white/10 shadow-2xl"
-                        >
-                            <div className="text-[10px] text-slate-500 uppercase font-black mb-1">Hackathons</div>
-                            <div className="text-sm font-bold text-white">SIH Internal Winner</div>
-                        </motion.div>
-
-                        <motion.div
-                            animate={{ y: [0, 10, 0] }}
-                            transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
-                            className="absolute -bottom-6 -left-6 p-4 rounded-2xl glass border border-white/10 shadow-2xl"
-                        >
-                            <div className="text-[10px] text-slate-500 uppercase font-black mb-1">Open Source</div>
-                            <div className="text-sm font-bold text-white">GSSoC '25</div>
-                        </motion.div>
-                    </div>
-                </motion.div>
+          <dl className="divide-y font-mono-telemetry text-[11px]" style={{ borderColor: 'var(--border-hairline)' }}>
+            <div className="flex justify-between gap-3 px-4 py-2.5" style={{ borderColor: 'var(--border-hairline)' }}>
+              <dt style={{ color: 'var(--text-muted)' }}>LOCATION</dt>
+              <dd className="text-right" style={{ color: 'var(--text-primary)' }}>
+                {profile.location.short}
+              </dd>
             </div>
-
-            {/* Background patterns */}
-            <div className="absolute inset-0 z-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 pointer-events-none" />
-        </section>
-    );
-};
-
-export default Hero;
+            <div className="flex justify-between gap-3 px-4 py-2.5" style={{ borderColor: 'var(--border-hairline)' }}>
+              <dt style={{ color: 'var(--text-muted)' }}>DEGREE</dt>
+              <dd className="text-right" style={{ color: 'var(--text-primary)' }}>
+                B.Tech CSE · Yr 3
+              </dd>
+            </div>
+            <div className="flex justify-between gap-3 px-4 py-2.5" style={{ borderColor: 'var(--border-hairline)' }}>
+              <dt style={{ color: 'var(--text-muted)' }}>PUBLIC REPOS</dt>
+              <dd className="text-right" style={{ color: 'var(--accent-signal)' }}>
+                {githubUser?.public_repos ?? '—'} synced
+              </dd>
+            </div>
+          </dl>
+        </motion.aside>
+      </div>
+    </section>
+  );
+}

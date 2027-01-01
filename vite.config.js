@@ -1,39 +1,54 @@
-import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react-swc'
-import tailwindcss from '@tailwindcss/vite'
-import { VitePWA } from 'vite-plugin-pwa'
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react-swc';
+import tailwindcss from '@tailwindcss/vite';
+import { VitePWA } from 'vite-plugin-pwa';
 
-// https://vitejs.dev/config/
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const resumePath = path.join(__dirname, 'public', 'resume.pdf');
+const hasValidResume =
+  fs.existsSync(resumePath) && fs.statSync(resumePath).size > 0;
+
 export default defineConfig({
-    base: '/AS-portfolio/',
-    server: {
-        allowedHosts: ['as-portfolio-main-b16649f.kuberns.cloud']
-    },
-    plugins: [
-        react(),
-        tailwindcss(),
-        VitePWA({
-            registerType: 'autoUpdate',
-            includeAssets: ['favicon.ico', 'robots.txt', 'apple-touch-icon.png'],
-            manifest: {
-                name: 'Sammed Portfolio AI',
-                short_name: 'SammedAI',
-                description: 'AI-Powered Portfolio of Shaik Abdul Sammed',
-                theme_color: '#0f172a',
-                icons: [
-                    {
-                        src: 'pwa-192x192.png',
-                        sizes: '192x192',
-                        type: 'image/png'
-                    },
-                    {
-                        src: 'pwa-512x512.png',
-                        sizes: '512x512',
-                        type: 'image/png',
-                        purpose: 'any maskable'
-                    }
-                ]
-            }
-        })
-    ],
-})
+  base: '/AS-portfolio/',
+  define: {
+    __HAS_RESUME__: JSON.stringify(hasValidResume),
+  },
+  server: {
+    allowedHosts: ['as-portfolio-main-b16649f.kuberns.cloud'],
+  },
+  plugins: [
+    react(),
+    tailwindcss(),
+    VitePWA({
+      registerType: 'autoUpdate',
+      includeAssets: ['profile.jpg'],
+      manifest: {
+        name: 'Shaik Abdul Sammed — Portfolio',
+        short_name: 'AS-Portfolio',
+        description:
+          'B.Tech CSE student at RGUKT RK Valley building backend, security, and ML systems.',
+        start_url: '/AS-portfolio/',
+        scope: '/AS-portfolio/',
+        theme_color: '#0A0B0D',
+        background_color: '#0A0B0D',
+        icons: [
+          {
+            src: 'pwa-192x192.png',
+            sizes: '192x192',
+            type: 'image/png',
+          },
+          {
+            src: 'pwa-512x512.png',
+            sizes: '512x512',
+            type: 'image/png',
+            purpose: 'any maskable',
+          },
+        ],
+      },
+    }),
+  ],
+});

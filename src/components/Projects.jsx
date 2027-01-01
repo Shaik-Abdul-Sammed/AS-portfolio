@@ -1,208 +1,501 @@
-import React, { useState, useMemo } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Search, Github, ExternalLink, Filter, Code2, Cpu, Globe, Rocket, Shield, Wallet, TrendingUp, Zap } from 'lucide-react';
+import { useState, useMemo } from 'react';
+import { ArrowUpRight, GitFork, Star, AlertTriangle, Activity, ChevronDown, ChevronUp } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
 
-const TiltCard = ({ children }) => {
-    const [rotate, setRotate] = useState({ x: 0, y: 0 });
-    const [shine, setShine] = useState({ x: 50, y: 50 });
+function ArchitectureDiagram({ steps, title }) {
+  if (!Array.isArray(steps) || steps.length === 0) return null;
+  const width = 560;
+  const boxW = 112;
+  const gap = (width - steps.length * boxW) / Math.max(1, steps.length - 1);
 
-    const onMouseMove = (e) => {
-        const bounds = e.currentTarget.getBoundingClientRect();
-        const mouseX = e.clientX - bounds.left;
-        const mouseY = e.clientY - bounds.top;
-        const xPct = (mouseX / bounds.width - 0.5) * 20; // 20deg max
-        const yPct = (mouseY / bounds.height - 0.5) * -20;
+  return (
+    <div
+      className="overflow-x-auto rounded-[6px] border p-3"
+      style={{ borderColor: 'var(--border-hairline)', backgroundColor: 'var(--bg-canvas)' }}
+    >
+      <svg
+        viewBox={`0 0 ${width} 68`}
+        className="h-auto w-full min-w-[460px]"
+        role="img"
+        aria-label={`${title} architecture flow: ${steps.join(' to ')}`}
+      >
+        {steps.map((label, i) => {
+          const x = i * (boxW + gap);
+          const isLast = i === steps.length - 1;
+          return (
+            <g key={label}>
+              <rect
+                x={x}
+                y={14}
+                width={boxW}
+                height={40}
+                rx={4}
+                fill="var(--bg-surface)"
+                stroke={isLast ? 'var(--accent-signal)' : 'var(--border-strong)'}
+                strokeWidth={1}
+              />
+              <text
+                x={x + boxW / 2}
+                y={38}
+                textAnchor="middle"
+                fill="var(--text-primary)"
+                fontSize="10.5"
+                fontFamily="var(--font-mono)"
+              >
+                {label}
+              </text>
+              {!isLast && (
+                <line
+                  x1={x + boxW}
+                  y1={34}
+                  x2={x + boxW + gap}
+                  y2={34}
+                  stroke="var(--accent-signal)"
+                  strokeWidth={1.25}
+                />
+              )}
+            </g>
+          );
+        })}
+      </svg>
+    </div>
+  );
+}
 
-        setRotate({ x: yPct, y: xPct });
-        setShine({ x: (mouseX / bounds.width) * 100, y: (mouseY / bounds.height) * 100 });
-    };
+function formatShortDate(iso) {
+  if (!iso) return '—';
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return '—';
+  return d.toISOString().slice(0, 10);
+}
 
-    const onMouseLeave = () => {
-        setRotate({ x: 0, y: 0 });
-        setShine({ x: 50, y: 50 });
-    };
+export default function Projects() {
+  const { featuredProjects, secondaryProjects, githubSyncedAt } = portfolioData;
+  const [activeDomain, setActiveDomain] = useState('All');
+  const [openCase, setOpenCase] = useState('DEVOPS-Shield');
 
-    return (
-        <motion.div
-            onMouseMove={onMouseMove}
-            onMouseLeave={onMouseLeave}
-            animate={{ rotateX: rotate.x, rotateY: rotate.y }}
-            transition={{ type: 'spring', stiffness: 200, damping: 20 }}
-            style={{ transformStyle: 'preserve-3d' }}
-            className="relative h-full"
-        >
-            <div
-                className="absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-20 transition-opacity z-10"
+  const domains = useMemo(
+    () => ['All', ...new Set(secondaryProjects.map((p) => p.domain))],
+    [secondaryProjects]
+  );
+
+  const filteredSecondary = useMemo(() => {
+    if (activeDomain === 'All') return secondaryProjects;
+    return secondaryProjects.filter((p) => p.domain === activeDomain);
+  }, [activeDomain, secondaryProjects]);
+
+  return (
+    <>
+      {/* 02 / Featured Work */}
+      <section id="work" className="section-rule py-16 sm:py-24">
+        <div className="container-console">
+          <div className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p
+                className="font-mono-telemetry mb-2 text-[11px] uppercase tracking-[0.08em]"
+                style={{ color: 'var(--accent-signal)' }}
+              >
+                02 / Selected Work
+              </p>
+              <h2
+                className="text-[clamp(1.75rem,3.5vw,2.5rem)] font-bold leading-tight tracking-[-0.025em]"
+                style={{ color: 'var(--text-primary)' }}
+              >
+                Featured Engineering Case Studies
+              </h2>
+            </div>
+            {githubSyncedAt && (
+              <p className="font-mono-telemetry text-[11px]" style={{ color: 'var(--text-muted)' }}>
+                GitHub snapshot: {formatShortDate(githubSyncedAt)}
+              </p>
+            )}
+          </div>
+
+          <div className="space-y-6">
+            {featuredProjects.map((project, idx) => (
+              <article
+                key={project.slug}
+                className="rounded-[8px] border p-6 sm:p-8"
                 style={{
-                    background: `radial-gradient(circle at ${shine.x}% ${shine.y}%, white, transparent)`
+                  borderColor: 'var(--border-hairline)',
+                  backgroundColor: 'var(--bg-surface)',
                 }}
-            />
-            {children}
-        </motion.div>
-    );
-};
-
-const Projects = () => {
-    const { projects } = portfolioData;
-    const [searchTerm, setSearchTerm] = useState('');
-    const [activeCategory, setActiveCategory] = useState('All');
-
-    const categories = ['All', ...new Set(projects.map(p => p.category))];
-
-    const filteredProjects = useMemo(() => {
-        return projects.filter(project => {
-            const matchesSearch = project.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                project.tech.some(t => t.toLowerCase().includes(searchTerm.toLowerCase()));
-            const matchesCategory = activeCategory === 'All' || project.category === activeCategory;
-            return matchesSearch && matchesCategory;
-        });
-    }, [searchTerm, activeCategory, projects]);
-
-    const getIcon = (category) => {
-        switch (category) {
-            case 'Security': return <Shield size={18} />;
-            case 'FinTech': return <Wallet size={18} />;
-            case 'AgriTech': return <Globe size={18} />;
-            case 'Automation': return <Cpu size={18} />;
-            default: return <Rocket size={18} />;
-        }
-    };
-
-    return (
-        <section id="projects" className="py-32 bg-slate-950">
-            <div className="max-w-7xl mx-auto px-6">
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    className="text-center mb-20"
-                >
-                    <h2 className="text-4xl md:text-5xl font-black mb-6 text-white tracking-tight">Project <span className="text-cyan-500 underline decoration-2 underline-offset-8">Chronicles</span></h2>
-                    <p className="max-w-2xl mx-auto text-slate-400 leading-relaxed">
-                        Exploring the intersection of AI, security, and real-world utility through code.
-                    </p>
-                </motion.div>
-
-                {/* Search and Filter */}
-                <div className="flex flex-col md:flex-row gap-6 items-center justify-between mb-16 bg-slate-900/30 p-8 rounded-3xl border border-slate-800">
-                    <div className="relative w-full md:w-96">
-                        <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500" size={20} />
-                        <input
-                            type="text"
-                            placeholder="Search projects or tech..."
-                            value={searchTerm}
-                            onChange={(e) => setSearchTerm(e.target.value)}
-                            className="w-full pl-12 pr-4 py-4 bg-slate-900 border border-slate-800 rounded-2xl text-sm focus:ring-2 focus:ring-cyan-500 outline-none transition-all placeholder:text-slate-600 text-white"
-                        />
+              >
+                <div className="mb-6 flex flex-wrap items-start justify-between gap-4 border-b pb-5" style={{ borderColor: 'var(--border-hairline)' }}>
+                  <div>
+                    <div className="mb-2 flex flex-wrap items-center gap-2.5">
+                      <span
+                        className="font-mono-telemetry text-[11px]"
+                        style={{ color: 'var(--text-muted)' }}
+                      >
+                        0{idx + 1}
+                      </span>
+                      <h3
+                        className="text-xl sm:text-2xl font-bold tracking-[-0.02em]"
+                        style={{ color: 'var(--text-primary)' }}
+                      >
+                        {project.title}
+                      </h3>
+                      <span
+                        className="font-mono-telemetry rounded-[4px] border px-2 py-0.5 text-[10px] uppercase tracking-[0.06em]"
+                        style={{
+                          borderColor: 'var(--border-hairline)',
+                          color: 'var(--text-secondary)',
+                          backgroundColor: 'var(--bg-elevated)',
+                        }}
+                      >
+                        {project.domain}
+                      </span>
                     </div>
 
-                    <div className="flex flex-wrap gap-2 justify-center">
-                        {categories.map(cat => (
-                            <button
-                                key={cat}
-                                onClick={() => setActiveCategory(cat)}
-                                className={`px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all ${activeCategory === cat
-                                    ? "bg-cyan-600 text-white shadow-lg shadow-cyan-900/20"
-                                    : "bg-slate-900 text-slate-400 hover:text-white border border-slate-800"
-                                    }`}
-                            >
-                                {cat}
-                            </button>
-                        ))}
-                    </div>
+                    {project.repoAvailable ? (
+                      <div
+                        className="font-mono-telemetry flex flex-wrap items-center gap-4 text-[11px]"
+                        style={{ color: 'var(--text-muted)' }}
+                      >
+                        <span>{project.github.language}</span>
+                        <span className="inline-flex items-center gap-1">
+                          <Star size={12} aria-hidden="true" />
+                          {project.github.stars}
+                        </span>
+                        <span className="inline-flex items-center gap-1">
+                          <GitFork size={12} aria-hidden="true" />
+                          {project.github.forks}
+                        </span>
+                        <span>Pushed {formatShortDate(project.github.pushedAt)}</span>
+                      </div>
+                    ) : (
+                      <span
+                        className="font-mono-telemetry inline-flex items-center gap-1.5 rounded-[4px] border px-2 py-0.5 text-[11px]"
+                        style={{
+                          borderColor: 'var(--accent-alert)',
+                          color: 'var(--accent-alert)',
+                          backgroundColor: 'var(--accent-alert-tint)',
+                        }}
+                      >
+                        <AlertTriangle size={12} aria-hidden="true" />
+                        repo unavailable
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2">
+                    {project.hasInteractiveInspector && (
+                      <a
+                        href="#pipeline"
+                        className="font-mono-telemetry inline-flex items-center gap-1.5 rounded-[4px] border px-3 py-1.5 text-[11px] uppercase tracking-[0.05em] transition-colors"
+                        style={{
+                          borderColor: 'var(--accent-signal)',
+                          color: 'var(--accent-signal)',
+                          backgroundColor: 'var(--accent-signal-tint)',
+                        }}
+                      >
+                        <Activity size={13} aria-hidden="true" />
+                        Try Inspector
+                      </a>
+                    )}
+
+                    {project.demoVideoUrl && (
+                      <a
+                        href={project.demoVideoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-mono-telemetry inline-flex items-center gap-1 rounded-[4px] border px-3 py-1.5 text-[11px] uppercase tracking-[0.05em]"
+                        style={{
+                          borderColor: 'var(--border-strong)',
+                          color: 'var(--text-primary)',
+                        }}
+                      >
+                        Watch Demo
+                        <ArrowUpRight size={13} aria-hidden="true" />
+                      </a>
+                    )}
+
+                    {project.repoAvailable && project.repoUrl && (
+                      <a
+                        href={project.repoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-mono-telemetry inline-flex items-center gap-1 rounded-[4px] border px-3 py-1.5 text-[11px] uppercase tracking-[0.05em] transition-colors"
+                        style={{
+                          borderColor: 'var(--border-strong)',
+                          backgroundColor: 'var(--bg-elevated)',
+                          color: 'var(--text-primary)',
+                        }}
+                      >
+                        GitHub Repo
+                        <ArrowUpRight size={13} aria-hidden="true" />
+                      </a>
+                    )}
+                  </div>
                 </div>
 
-                {/* Project Grid */}
-                <motion.div
-                    layout
-                    className="grid md:grid-cols-2 lg:grid-cols-2 gap-10"
-                >
-                    <AnimatePresence mode='popLayout'>
-                        {filteredProjects.map((project, i) => (
-                            <motion.div
-                                layout
-                                key={project.title}
-                                initial={{ opacity: 0, scale: 0.9 }}
-                                animate={{ opacity: 1, scale: 1 }}
-                                exit={{ opacity: 0, scale: 0.9 }}
-                                transition={{ duration: 0.3 }}
-                                className="group relative"
-                            >
-                                <TiltCard>
-                                    <div className="p-1 rounded-3xl bg-gradient-to-br from-slate-800 to-slate-900 border border-slate-800 hover:border-cyan-500/50 transition-all overflow-hidden h-full">
-                                        <div className="relative p-8 rounded-[22px] bg-slate-950/90 h-full flex flex-col backdrop-blur-3xl" style={{ transform: 'translateZ(20px)' }}>
-                                            <div className="flex justify-between items-start mb-8">
-                                                <div className="px-4 py-1.5 rounded-full bg-cyan-600/10 text-cyan-400 border border-cyan-500/20 text-[10px] font-black uppercase tracking-[0.2em] flex items-center gap-2">
-                                                    {getIcon(project.category)}
-                                                    {project.category}
-                                                </div>
-                                                <div className="flex gap-3">
-                                                    <a
-                                                        href={project.github}
-                                                        target="_blank"
-                                                        rel="noopener noreferrer"
-                                                        className="p-2.5 rounded-xl bg-slate-900 text-slate-400 hover:text-white hover:bg-slate-800 transition-all"
-                                                    >
-                                                        <Github size={20} />
-                                                    </a>
-                                                    <a
-                                                        href={project.live}
-                                                        target="_blank"
-                                                        rel="noopener noreferrer"
-                                                        className="p-2.5 rounded-xl bg-slate-900 text-slate-400 hover:text-white hover:bg-slate-800 transition-all"
-                                                    >
-                                                        <ExternalLink size={20} />
-                                                    </a>
-                                                </div>
-                                            </div>
+                {/* Problem -> What I built -> Stack -> Reproducible Proof */}
+                <dl className="grid gap-6 md:grid-cols-2">
+                  <div>
+                    <dt
+                      className="font-mono-telemetry mb-1.5 text-[11px] uppercase tracking-[0.08em]"
+                      style={{ color: 'var(--text-muted)' }}
+                    >
+                      Problem
+                    </dt>
+                    <dd className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                      {project.problem}
+                    </dd>
+                  </div>
 
-                                            <h3 className="text-2xl font-black text-white mb-4 group-hover:text-cyan-400 transition-colors uppercase tracking-tight" style={{ transform: 'translateZ(40px)' }}>{project.title}</h3>
-                                            <p className="text-slate-400 text-sm leading-relaxed mb-6 flex-grow" style={{ transform: 'translateZ(30px)' }}>
-                                                {project.description}
-                                            </p>
+                  <div>
+                    <dt
+                      className="font-mono-telemetry mb-1.5 text-[11px] uppercase tracking-[0.08em]"
+                      style={{ color: 'var(--text-muted)' }}
+                    >
+                      What I Built
+                    </dt>
+                    <dd className="text-sm leading-relaxed" style={{ color: 'var(--text-primary)' }}>
+                      {project.built}
+                    </dd>
+                  </div>
 
-                                            {/* Project Impact Metrics */}
-                                            <div className="grid grid-cols-2 gap-4 mb-8" style={{ transform: 'translateZ(25px)' }}>
-                                                <div className="p-3 rounded-xl bg-slate-900/50 border border-slate-800 flex items-center gap-3">
-                                                    <TrendingUp className="text-cyan-400" size={16} />
-                                                    <div>
-                                                        <div className="text-[10px] text-slate-500 uppercase font-bold">Latency</div>
-                                                        <div className="text-xs font-bold text-white tracking-tight leading-tight">{project.impact.perfGain}</div>
-                                                    </div>
-                                                </div>
-                                                <div className="p-3 rounded-xl bg-slate-900/50 border border-slate-800 flex items-center gap-3">
-                                                    <Zap className="text-purple-400" size={16} />
-                                                    <div>
-                                                        <div className="text-[10px] text-slate-500 uppercase font-bold">Complexity</div>
-                                                        <div className="text-xs font-bold text-white tracking-tight leading-tight">Score: {project.impact.complexity}/100</div>
-                                                    </div>
-                                                </div>
-                                            </div>
+                  <div>
+                    <dt
+                      className="font-mono-telemetry mb-2 text-[11px] uppercase tracking-[0.08em]"
+                      style={{ color: 'var(--text-muted)' }}
+                    >
+                      Stack
+                    </dt>
+                    <dd className="flex flex-wrap gap-1.5">
+                      {project.stack.map((tech) => (
+                        <span
+                          key={tech}
+                          className="font-mono-telemetry rounded-[4px] border px-2 py-0.5 text-[11px]"
+                          style={{
+                            borderColor: 'var(--border-hairline)',
+                            backgroundColor: 'var(--bg-elevated)',
+                            color: 'var(--text-secondary)',
+                          }}
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </dd>
+                  </div>
 
-                                            <div className="flex flex-wrap gap-2 pt-6 border-t border-slate-900" style={{ transform: 'translateZ(25px)' }}>
-                                                {project.tech.map(t => (
-                                                    <span key={t} className="px-3 py-1 transparent text-[10px] font-bold text-cyan-500/80 border border-cyan-500/20 rounded-md uppercase">
-                                                        {t}
-                                                    </span>
-                                                ))}
-                                            </div>
-                                        </div>
-                                    </div>
-                                </TiltCard>
-                            </motion.div>
-                        ))}
-                    </AnimatePresence>
-                </motion.div>
+                  <div>
+                    <dt
+                      className="font-mono-telemetry mb-1.5 text-[11px] uppercase tracking-[0.08em]"
+                      style={{ color: 'var(--text-muted)' }}
+                    >
+                      Reproducible Proof
+                    </dt>
+                    <dd className="text-sm">
+                      {project.repoAvailable && project.proofUrl ? (
+                        <a
+                          href={project.proofUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 underline underline-offset-4"
+                          style={{ color: 'var(--accent-signal)' }}
+                        >
+                          {project.proofLabel}
+                          <ArrowUpRight size={14} aria-hidden="true" />
+                        </a>
+                      ) : (
+                        <span style={{ color: 'var(--text-muted)' }}>Repository unavailable</span>
+                      )}
+                    </dd>
+                  </div>
+                </dl>
 
-                {filteredProjects.length === 0 && (
-                    <div className="text-center py-20 text-slate-500 font-mono italic">
-                        No projects found matching your search.
-                    </div>
+                {/* Expandable Architecture & Engineering Case Study */}
+                {project.caseStudy && (
+                  <div className="mt-6 border-t pt-5" style={{ borderColor: 'var(--border-hairline)' }}>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setOpenCase((prev) => (prev === project.slug ? null : project.slug))
+                      }
+                      aria-expanded={openCase === project.slug}
+                      className="font-mono-telemetry inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.06em]"
+                      style={{ color: 'var(--accent-signal)' }}
+                    >
+                      {openCase === project.slug ? (
+                        <ChevronUp size={14} aria-hidden="true" />
+                      ) : (
+                        <ChevronDown size={14} aria-hidden="true" />
+                      )}
+                      {openCase === project.slug
+                        ? 'Hide Architecture & Trade-offs'
+                        : 'Inspect Architecture & Trade-offs'}
+                    </button>
+
+                    {openCase === project.slug && (
+                      <div className="mt-4 space-y-4">
+                        <ArchitectureDiagram
+                          steps={project.caseStudy.diagram}
+                          title={project.title}
+                        />
+                        <div className="grid gap-4 md:grid-cols-2">
+                          <div>
+                            <h4 className="font-mono-telemetry mb-1.5 text-[10px] uppercase tracking-[0.08em]" style={{ color: 'var(--text-muted)' }}>
+                              Constraints &amp; Decisions
+                            </h4>
+                            <p className="text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                              {project.caseStudy.constraints}
+                            </p>
+                            <ul className="mt-2.5 space-y-1 text-xs leading-relaxed" style={{ color: 'var(--text-primary)' }}>
+                              {project.caseStudy.bullets.map((b) => (
+                                <li key={b}>• {b}</li>
+                              ))}
+                            </ul>
+                          </div>
+                          <div>
+                            <h4 className="font-mono-telemetry mb-1.5 text-[10px] uppercase tracking-[0.08em]" style={{ color: 'var(--text-muted)' }}>
+                              Trade-offs &amp; Next Scale Step
+                            </h4>
+                            <p className="text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                              {project.caseStudy.tradeoff}
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                  </div>
                 )}
-            </div>
-        </section>
-    );
-};
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
 
-export default Projects;
+      {/* 04 / Secondary Archive */}
+      <section id="archive" className="section-rule py-16 sm:py-20">
+        <div className="container-console">
+          <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p
+                className="font-mono-telemetry mb-2 text-[11px] uppercase tracking-[0.08em]"
+                style={{ color: 'var(--accent-signal)' }}
+              >
+                04 / Secondary Archive
+              </p>
+              <h2
+                className="text-2xl sm:text-3xl font-bold tracking-[-0.025em]"
+                style={{ color: 'var(--text-primary)' }}
+              >
+                Additional Repositories
+              </h2>
+              <p className="font-mono-telemetry mt-1 text-[11px]" style={{ color: 'var(--text-muted)' }}>
+                Showing {filteredSecondary.length} of {secondaryProjects.length} repositories
+              </p>
+            </div>
+
+            <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filter secondary repositories by domain">
+              {domains.map((domain) => {
+                const active = activeDomain === domain;
+                return (
+                  <button
+                    key={domain}
+                    type="button"
+                    onClick={() => setActiveDomain(domain)}
+                    aria-pressed={active}
+                    className="font-mono-telemetry rounded-[4px] border px-2.5 py-1 text-[11px] uppercase tracking-[0.05em] transition-colors"
+                    style={{
+                      borderColor: active ? 'var(--accent-signal)' : 'var(--border-hairline)',
+                      backgroundColor: active ? 'var(--accent-signal-tint)' : 'var(--bg-surface)',
+                      color: active ? 'var(--accent-signal)' : 'var(--text-secondary)',
+                    }}
+                  >
+                    {domain}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div
+            className="overflow-x-auto rounded-[8px] border"
+            style={{
+              borderColor: 'var(--border-hairline)',
+              backgroundColor: 'var(--bg-surface)',
+            }}
+          >
+            <table className="w-full min-w-[680px] border-collapse text-left text-sm">
+              <thead>
+                <tr
+                  className="font-mono-telemetry border-b text-[11px] uppercase tracking-[0.06em]"
+                  style={{
+                    borderColor: 'var(--border-hairline)',
+                    color: 'var(--text-muted)',
+                  }}
+                >
+                  <th className="px-5 py-3 font-medium">Repository</th>
+                  <th className="px-5 py-3 font-medium">Domain</th>
+                  <th className="px-5 py-3 font-medium">Summary</th>
+                  <th className="px-5 py-3 font-medium">Activity</th>
+                  <th className="px-5 py-3 font-medium text-right">Source</th>
+                </tr>
+              </thead>
+              <tbody>
+                {filteredSecondary.map((project) => (
+                  <tr
+                    key={project.slug}
+                    className="border-b last:border-b-0"
+                    style={{ borderColor: 'var(--border-hairline)' }}
+                  >
+                    <td className="px-5 py-4 align-top">
+                      <div className="font-semibold" style={{ color: 'var(--text-primary)' }}>
+                        {project.title}
+                      </div>
+                      <div
+                        className="font-mono-telemetry mt-0.5 text-[11px]"
+                        style={{ color: 'var(--text-muted)' }}
+                      >
+                        {project.repoAvailable ? project.github.language : 'repo unavailable'}
+                      </div>
+                    </td>
+                    <td className="px-5 py-4 align-top font-mono-telemetry text-[11px]" style={{ color: 'var(--text-secondary)' }}>
+                      {project.domain}
+                    </td>
+                    <td className="max-w-md px-5 py-4 align-top leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                      {project.built}
+                    </td>
+                    <td className="px-5 py-4 align-top font-mono-telemetry text-[11px] whitespace-nowrap" style={{ color: 'var(--text-muted)' }}>
+                      {project.repoAvailable ? (
+                        <div className="flex flex-col gap-0.5">
+                          <span>
+                            {project.github.stars}★ · {project.github.forks} forks
+                          </span>
+                          <span>{formatShortDate(project.github.pushedAt)}</span>
+                        </div>
+                      ) : (
+                        <span style={{ color: 'var(--accent-alert)' }}>repo unavailable</span>
+                      )}
+                    </td>
+                    <td className="px-5 py-4 align-top text-right whitespace-nowrap">
+                      {project.repoAvailable && project.repoUrl ? (
+                        <a
+                          href={project.repoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-mono-telemetry inline-flex items-center gap-1 text-xs underline-offset-4 hover:underline"
+                          style={{ color: 'var(--accent-signal)' }}
+                        >
+                          Repo
+                          <ArrowUpRight size={13} aria-hidden="true" />
+                        </a>
+                      ) : (
+                        <span className="font-mono-telemetry text-xs" style={{ color: 'var(--text-muted)' }}>
+                          —
+                        </span>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

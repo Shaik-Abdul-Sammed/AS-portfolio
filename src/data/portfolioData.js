@@ -1,221 +1,205 @@
-import { Github, Linkedin, MessageSquare, Code2, Shield, Wallet, Stethoscope, Terminal, Award, Globe, Briefcase, GraduationCap, Mail, Phone, MapPin } from 'lucide-react';
+import { profile } from './profile';
+import githubSnapshot from './github.generated.json';
+
+export const GITHUB_BASE_URL = 'https://github.com/Shaik-Abdul-Sammed';
+export const repoUrl = (slug) => `${GITHUB_BASE_URL}/${slug}`;
+
+export const FEATURED = ['DEVOPS-Shield', 'CRIMENEXUS', 'SchemeSetu'];
+export const SECONDARY = [
+  'Vedascan-AI',
+  'FINFOLIO',
+  'Sentinel-A',
+  'GitFolioScore',
+  'cropyield-pro',
+];
+
+const HAS_RESUME = typeof __HAS_RESUME__ !== 'undefined' ? Boolean(__HAS_RESUME__) : false;
+export const RESUME_URL = HAS_RESUME ? `${import.meta.env.BASE_URL}resume.pdf` : null;
+
+const editorialProjects = {
+  'DEVOPS-Shield': {
+    title: 'DEVOPS-Shield',
+    domain: 'Security',
+    problem:
+      'CI/CD pipelines rarely validate commit-to-release integrity, leaving build steps exposed to malicious code injections and supply-chain tampering.',
+    built:
+      'A zero-trust supply-chain security tool (GitLab CodeForge Track) for CI/CD workflows combining anomaly scoring with an append-only audit trail to flag risky commits and pipeline events before release.',
+    stack: ['Python', 'React', 'HTML/CSS', 'GitHub Actions', 'Docker'],
+    proofLabel: 'Architecture, setup & source in README',
+    proofUrl: `${repoUrl('DEVOPS-Shield')}#readme`,
+    hasInteractiveInspector: true,
+    demoVideoUrl: null,
+    caseStudy: {
+      constraints: 'Must inspect pipeline events without slowing down normal PR feedback loops or requiring paid SaaS scanners.',
+      bullets: [
+        'Structured commit and workflow metadata ingestion for automated anomaly checks.',
+        'Combined heuristic rule evaluation with ML-assisted scoring before release promotion.',
+        'Added an append-only audit trail design to preserve event traceability.',
+      ],
+      tradeoff: 'Heuristic rules keep latency low and explainable; next scale step is signed SLSA provenance verification across multi-runner orgs.',
+      diagram: ['Commit / PR', 'Ingest API', 'Anomaly Engine', 'Audit Gate'],
+    },
+  },
+  CRIMENEXUS: {
+    title: 'CRIMENEXUS',
+    domain: 'Systems / ML',
+    problem:
+      'Law-enforcement telemetry across telecom, banking, and surveillance logs is typically siloed, slowing down cross-source entity linking.',
+    built:
+      'A TypeScript and FastAPI intelligence platform bridging data silos by fusing telecom, banking, and surveillance telemetry into real-time criminal syndicate graphs.',
+    stack: ['TypeScript', 'React 19', 'FastAPI', 'Neo4j', 'PostGIS', 'XGBoost', 'Docker'],
+    proofLabel: 'System overview & modules in README',
+    proofUrl: `${repoUrl('CRIMENEXUS')}#readme`,
+    hasInteractiveInspector: false,
+    demoVideoUrl: null,
+    caseStudy: {
+      constraints: 'Needs to connect heterogeneous record schemas (CDR, banking, ANPR, IoT) while preserving evidence auditability under BSA compliance.',
+      bullets: [
+        'Designed a multi-source ingestion layer normalizing disparate entity identifiers.',
+        'Modeled cross-entity relationships inside graph and geospatial stores (Neo4j / PostGIS).',
+        'Paired FastAPI ML modules (XGBoost) with a React 19 tactical graph interface.',
+      ],
+      tradeoff: 'Multi-store architecture increases local setup complexity; next scale step is containerized smoke-test fixtures and queue-backed batch ingestion.',
+      diagram: ['Telemetry Logs', 'FastAPI Ingest', 'Neo4j / PostGIS', 'React 19 Graph'],
+    },
+  },
+  SchemeSetu: {
+    title: 'SchemeSetu',
+    domain: 'Full-Stack',
+    problem:
+      'Informational, linguistic, and procedural barriers keep marginalized citizens from discovering and applying for government welfare schemes.',
+    built:
+      'A voice-first Progressive Web App and Mobile Application designed to guide citizens through Central and State welfare scheme discovery and eligibility.',
+    stack: ['JavaScript', 'React', 'Capacitor', 'React Native', 'PWA'],
+    proofLabel: 'Source & docs in README',
+    proofUrl: `${repoUrl('SchemeSetu')}#readme`,
+    hasInteractiveInspector: false,
+    demoVideoUrl: null,
+    caseStudy: {
+      constraints: 'Must stay usable on low-end Android devices and intermittent mobile networks while supporting non-English citizen queries.',
+      bullets: [
+        'Built a voice-first PWA and mobile wrapper (Capacitor / React Native) for broad device reach.',
+        'Structured deterministic eligibility routing to map citizen intent to relevant schemes.',
+        'Simplified application checklists to reduce procedural drop-off.',
+      ],
+      tradeoff: 'Client-side rule routing works reliably offline; next scale step is automated sync with official state portal schema updates.',
+      diagram: ['Voice / Text', 'Intent Router', 'Rule Engine', 'Scheme Guide'],
+    },
+  },
+  'Vedascan-AI': {
+    title: 'Vedascan-AI',
+    domain: 'Security',
+    problem:
+      'Running heavy SAST suites on every pull request slows feedback loops for smaller teams and student projects.',
+    built:
+      'A FastAPI scanning service paired with a Vite/React dashboard combining AST static analysis, binary feature extraction, and heuristics for CI/CD triage.',
+    stack: ['TypeScript', 'FastAPI', 'React', 'AST Analysis'],
+    proofLabel: 'Source & docs on GitHub',
+    proofUrl: `${repoUrl('Vedascan-AI')}#readme`,
+    demoVideoUrl: null,
+  },
+  FINFOLIO: {
+    title: 'FINFOLIO',
+    domain: 'Full-Stack',
+    problem:
+      'Basic expense trackers record past spending without modeling forward risk or financial resilience.',
+    built:
+      'A personal finance platform pairing deterministic planning workflows with risk-engine logic and macroeconomic benchmark comparisons.',
+    stack: ['TypeScript', 'React', 'Risk Engine'],
+    proofLabel: 'Source & docs on GitHub',
+    proofUrl: `${repoUrl('FINFOLIO')}#readme`,
+    demoVideoUrl: null,
+  },
+  'Sentinel-A': {
+    title: 'Sentinel-A',
+    domain: 'Security',
+    problem:
+      'Small self-hosted services often lack lightweight anomaly detection with readable incident context.',
+    built:
+      'An event-monitoring shield using Isolation Forests, rule heuristics, and structured LLM reasoning to classify suspicious telemetry.',
+    stack: ['Python', 'Isolation Forest', 'Telemetry Middleware'],
+    proofLabel: 'Source & docs on GitHub',
+    proofUrl: `${repoUrl('Sentinel-A')}#readme`,
+    demoVideoUrl: null,
+  },
+  GitFolioScore: {
+    title: 'GitFolioScore',
+    domain: 'Full-Stack',
+    problem:
+      'Recruiters scanning student GitHub profiles need quick signal on repository completeness and documentation.',
+    built:
+      'A repository evaluator that inspects public GitHub profiles and surfaces structured portfolio feedback.',
+    stack: ['JavaScript', 'GitHub API'],
+    proofLabel: 'Source & docs on GitHub',
+    proofUrl: `${repoUrl('GitFolioScore')}#readme`,
+    demoVideoUrl: null,
+  },
+  'cropyield-pro': {
+    title: 'cropyield-pro',
+    domain: 'Systems / ML',
+    problem:
+      'Smallholder farmers lack accessible, region-specific tools that combine weather, soil, and historical yield data.',
+    built:
+      'An agricultural advisory app that structures crop, weather, and soil inputs into actionable irrigation and fertilization suggestions.',
+    stack: ['TypeScript', 'ML', 'Weather & Soil Data'],
+    proofLabel: 'Source & docs on GitHub',
+    proofUrl: `${repoUrl('cropyield-pro')}#readme`,
+    demoVideoUrl: null,
+  },
+};
+
+const repos = Array.isArray(githubSnapshot?.repos) ? githubSnapshot.repos : [];
+const repoMap = new Map(repos.map((r) => [r.slug, r]));
+
+function mergeProject(slug, tier) {
+  const editorial = editorialProjects[slug];
+  const gh = repoMap.get(slug);
+  const repoAvailable = Boolean(gh);
+
+  return {
+    slug,
+    tier,
+    title: editorial?.title ?? slug,
+    domain: editorial?.domain ?? 'Software',
+    problem: editorial?.problem ?? 'Repository synced from GitHub.',
+    built: editorial?.built ?? (gh?.description || 'Description pending in README.'),
+    stack: editorial?.stack ?? (gh?.language ? [gh.language] : []),
+    proofLabel: editorial?.proofLabel ?? 'Source & README on GitHub',
+    proofUrl: repoAvailable ? `${gh.html_url}#readme` : null,
+    repoUrl: repoAvailable ? gh.html_url : null,
+    repoAvailable,
+    hasInteractiveInspector: Boolean(editorial?.hasInteractiveInspector),
+    demoVideoUrl: editorial?.demoVideoUrl ?? null,
+    caseStudy: editorial?.caseStudy ?? null,
+    github: repoAvailable
+      ? {
+          stars: gh.stargazers_count ?? 0,
+          forks: gh.forks_count ?? 0,
+          language: gh.language || 'Unknown',
+          pushedAt: gh.pushed_at || null,
+          topics: Array.isArray(gh.topics) ? gh.topics : [],
+        }
+      : {
+          stars: null,
+          forks: null,
+          language: null,
+          pushedAt: null,
+          topics: [],
+        },
+  };
+}
+
+export const featuredProjects = FEATURED.map((slug) => mergeProject(slug, 'featured'));
+export const secondaryProjects = SECONDARY.map((slug) => mergeProject(slug, 'secondary'));
 
 export const portfolioData = {
-    personal: {
-        name: "Shaik Abdul Sammed",
-        title: "Aspiring AI & Security Engineer",
-        email: "samm41236@gmail.com",
-        phone: "+91 9010150809",
-        location: "Permanent: Dhone, Nandyal Dist | Present: Rajiv Gandhi University of Knowledge Technologies, RK Valley",
-        summary: "E2 CSE Student at RGUKT RKV exploring DevOps Security and FinTech. Passionate about automating secure pipelines and building intelligent infrastructure.",
-        profileImage: "/assets/PASSPHOTO.jpg",
-        socials: [
-            { name: 'GitHub', icon: Github, href: 'https://github.com/Shaik-Abdul-Sammed' },
-            { name: 'LinkedIn', icon: Linkedin, href: 'https://linkedin.com/' },
-            { name: 'LeetCode', icon: Code2, href: 'https://leetcode.com/' },
-            { name: 'HackerRank', icon: Terminal, href: 'https://hackerrank.com/' }
-        ],
-        resumeLink: "https://drive.google.com/uc?export=view&id=10hG37eS_C_D_mV7dFEP3Y-nTe5UZTCvN",
-        dob: "22/09/2006",
-        hobbies: ["Cyber-research", "Open Source Contributing", "Tech Blogging", "Competitive Coding"],
-        languages: ["English", "Telugu", "Hindi"]
-    },
-    education: [
-        {
-            institution: "RGUKT RKV, Idupulapaya, Vempalli, YSR Kadapa, AP",
-            degree: "B.Tech CSE (E2)",
-            duration: "2024 – Present",
-            status: "Pursuing"
-        },
-        {
-            institution: "RGUKT Idupulapaya",
-            degree: "MBiPC PUC",
-            duration: "Nov 2022 – May 2024",
-            cgpa: "8.91"
-        }
-    ],
-    experience: [
-        {
-            company: "SkillCraft Technology",
-            role: "Web Development Intern",
-            duration: "May 2025 – Jun 2025",
-            desc: "Developed responsive web interfaces and optimized frontend performance."
-        },
-        {
-            company: "NayePankh Foundation",
-            role: "Crowdfunding Intern",
-            duration: "Aug 2025 – Sep 2025",
-            desc: "Managed digital fundraising campaigns and community engagement."
-        }
-    ],
-    skills: [
-        {
-            category: "Languages", items: [
-                { name: "C", level: 85 }, { name: "Java", level: 80 }, { name: "PHP", level: 75 },
-                { name: "JavaScript", level: 90 }, { name: "SQL", level: 85 }, { name: "Python", level: 88 }
-            ]
-        },
-        {
-            category: "Frameworks & Libs", items: [
-                { name: "React", level: 92 }, { name: "Next.js", level: 85 }, { name: "Node.js", level: 80 },
-                { name: "FastAPI", level: 78 }, { name: "TailwindCSS", level: 95 }
-            ]
-        },
-        {
-            category: "Tools & Infrastructure", items: [
-                { name: "Git", level: 90 }, { name: "GitHub", level: 95 }, { name: "Linux", level: 82 },
-                { name: "Docker", level: 75 }, { name: "MySQL", level: 80 }
-            ]
-        },
-        {
-            category: "Concepts", items: [
-                { name: "SDLC", level: 85 }, { name: "Cloud Basics", level: 70 },
-                { name: "DevOps Security", level: 82 }, { name: "AI/ML", level: 75 }
-            ]
-        }
-    ],
-    projects: [
-        {
-            title: "CAPSTACK",
-            description: "Smart financial safety net and dashboard with real-time risk assessment.",
-            tech: ["Next.js", "FastAPI", "PostgreSQL", "Scikit-learn"],
-            github: "https://github.com/Shaik-Abdul-Sammed/capstack",
-            live: "#",
-            category: "FinTech",
-            impact: {
-                stars: 12,
-                perfGain: "45% reduction in latency",
-                users: "Internal Audit Tool",
-                complexity: 88
-            }
-        },
-        {
-            title: "DevOps-Fraud-Shield",
-            description: "AI-driven anomaly detection for CI/CD pipelines to prevent supply chain attacks.",
-            tech: ["Python", "GitHub Actions", "Docker", "AI/ML"],
-            github: "https://github.com/Shaik-Abdul-Sammed/DevOps-Fraud-Shield",
-            live: "#",
-            category: "Security",
-            impact: {
-                stars: 25,
-                perfGain: "98.5% anomaly detection accuracy",
-                users: "Open Source Tool",
-                complexity: 92
-            }
-        },
-        {
-            title: "Stone Paper Scissors",
-            description: "A classic interactive game built with modern JavaScript and smooth CSS animations.",
-            tech: ["JavaScript", "HTML5", "CSS3"],
-            github: "https://github.com/Shaik-Abdul-Sammed/stone-paper-scissors",
-            live: "https://Shaik-Abdul-Sammed.github.io/stone-paper-scissors/",
-            category: "Mini Projects",
-            impact: {
-                stars: 2,
-                perfGain: "Instant interaction",
-                users: "Game Project",
-                complexity: 40
-            }
-        },
-        {
-            title: "Vedascan-AI",
-            description: "Medical AI diagnostic system for analyzing health records and predicting risks.",
-            tech: ["React", "FastAPI", "TensorFlow", "PostgreSQL"],
-            github: "https://github.com/Shaik-Abdul-Sammed/Vedascan-AI",
-            live: "#",
-            category: "Medical AI",
-            impact: {
-                stars: 18,
-                perfGain: "92% prediction accuracy",
-                users: "Researchers",
-                complexity: 94
-            }
-        },
-        {
-            title: "cropyield-pro",
-            description: "Agri-tech platform for predicting crop yields using satellite data and AI.",
-            tech: ["Python", "Flask", "Azure ML", "Leaflet"],
-            github: "https://github.com/Shaik-Abdul-Sammed/cropyield-pro",
-            live: "#",
-            category: "Agri-Tech",
-            impact: {
-                stars: 15,
-                perfGain: "30% yield optimization",
-                users: "Local Farmers Pilot",
-                complexity: 89
-            }
-        },
-        {
-            title: "GitFolioScore",
-            description: "DevOps tool to calculate repository health and contributor impact metrics.",
-            tech: ["Node.js", "GitHub API", "Redis", "Chart.js"],
-            github: "https://github.com/Shaik-Abdul-Sammed/GitFolioScore",
-            live: "#",
-            category: "DevOps",
-            impact: {
-                stars: 22,
-                perfGain: "Real-time health auditing",
-                users: "Maintainers",
-                complexity: 85
-            }
-        }
-    ],
-    analytics: {
-        strengthScore: 88,
-        marketDemandMatch: {
-            "Fullstack Developer": 92,
-            "DevOps Engineer": 85,
-            "AI Engineer": 78,
-            "Security Analyst": 82
-        },
-        radarData: [
-            { subject: 'Frontend', A: 95, B: 100, fullMark: 100 },
-            { subject: 'Backend', A: 85, B: 95, fullMark: 100 },
-            { subject: 'Security', A: 90, B: 100, fullMark: 100 },
-            { subject: 'DevOps', A: 82, B: 95, fullMark: 100 },
-            { subject: 'AI/ML', A: 75, B: 90, fullMark: 100 },
-            { subject: 'Database', A: 88, B: 95, fullMark: 100 },
-        ],
-        skillGaps: ["Cloud Optimization", "Container Orchestration", "Predictive Analytics"],
-        benchmarks: {
-            projects: 90,
-            skills: 85,
-            impact: 82,
-            presentation: 95
-        }
-    },
-    certifications: [
-        {
-            category: "Professional Development",
-            items: [
-                { name: "Microsoft Learn Git & GitHub", issuer: "Microsoft", date: "2024" },
-                { name: "Datanyx Hackathon Participation", issuer: "Datanyx", date: "2025" }
-            ]
-        },
-        {
-            category: "Technical Skills",
-            items: [
-                { name: "Udemy CSS/JS/PHP Mastery", issuer: "Udemy", date: "2024" },
-                { name: "FreeCodeCamp Responsive Web Design", issuer: "freeCodeCamp", date: "2024" }
-            ]
-        }
-    ],
-    achievements: [
-        { title: "GSSoC 2025 Exceptional Contributor", desc: "Recognized as an Exceptional Contributor for GirlScript Summer of Code 2025, contributing to critical open-source security modules." },
-        { title: "SIH 2025 Internal Hackathon Winner", desc: "Won the Internal Smart India Hackathon 2025 at RGUKT RKV among 200+ teams." },
-        { title: "NayePankh Recognition", desc: "Awarded for exceptional digital fundraising and community mobilization during the 2025 internship." }
-    ],
-    personalInsights: {
-        origin: "Dhone, Andhra Pradesh",
-        motivation: "Passionate about bridging the gap between secure infrastructure and intelligent AI systems, specifically for the FinTech sector.",
-        philosophy: "I believe that security should be proactive, not reactive. This drives my interest in AI-driven anomaly detection for DevOps.",
-        careerGoals: "Aiming to build a career as a DevOps Architect specializing in Secure AI infrastructure.",
-        interests: ["Cybersecurity", "Blockchain", "Open Source (GSSoC)", "Agricultural Technology"]
-    },
-    timeline: [
-        { date: '2025', title: 'NayePankh Intern', type: 'Experience' },
-        { date: '2025', title: 'SkillCraft Intern', type: 'Experience' },
-        { date: '2025', title: 'GSSoC Contributor', type: 'Achievement' },
-        { date: '2025', title: 'SIH Internal Winner', type: 'Achievement' },
-    ]
+  profile,
+  resumeUrl: RESUME_URL,
+  githubUser: githubSnapshot?.user ?? null,
+  githubSyncedAt: githubSnapshot?.synced_at ?? null,
+  featuredSlugs: FEATURED,
+  secondarySlugs: SECONDARY,
+  featuredProjects,
+  secondaryProjects,
+  projects: [...featuredProjects, ...secondaryProjects],
 };

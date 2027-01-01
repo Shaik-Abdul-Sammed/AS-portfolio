@@ -1,182 +1,277 @@
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Moon, Sun, Menu, X, FileText, Volume2, VolumeX, Terminal } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
-import Magnetic from './Magnetic';
-import Logo from './Logo';
 
-const Navbar = () => {
-    const [scrolled, setScrolled] = useState(false);
-    const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-    const [activeSection, setActiveSection] = useState('hero');
+const NAV_LINKS = [
+  { label: 'Work', href: '#work' },
+  { label: 'Pipeline', href: '#pipeline' },
+  { label: 'Experience', href: '#experience' },
+  { label: 'Contact', href: '#contact' },
+];
 
-    useEffect(() => {
-        const handleScroll = () => {
-            setScrolled(window.scrollY > 50);
+function formatIST(date) {
+  return new Intl.DateTimeFormat('en-IN', {
+    timeZone: 'Asia/Kolkata',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: false,
+  }).format(date);
+}
 
-            const sections = ['hero', 'about', 'skills', 'analytics', 'projects', 'blog', 'timeline', 'contact'];
-            const current = sections.find(section => {
-                const el = document.getElementById(section);
-                if (el) {
-                    const rect = el.getBoundingClientRect();
-                    return rect.top <= 200 && rect.bottom >= 200;
-                }
-                return false;
-            });
-            if (current) setActiveSection(current);
-        };
-        window.addEventListener('scroll', handleScroll);
-        return () => window.removeEventListener('scroll', handleScroll);
-    }, []);
+export default function Navbar({
+  mode = 'hud',
+  onModeChange,
+  theme = 'dark',
+  onToggleTheme,
+  audioEnabled = false,
+  onToggleAudio,
+  onOpenPalette,
+}) {
+  const { profile, resumeUrl } = portfolioData;
+  const [time, setTime] = useState(() => formatIST(new Date()));
+  const [menuOpen, setMenuOpen] = useState(false);
 
-    const navLinks = [
-        { name: 'Home', href: '#hero' },
-        { name: 'About', href: '#about' },
-        { name: 'Skills', href: '#skills' },
-        { name: 'Analytics', href: '#analytics' },
-        { name: 'Projects', href: '#projects' },
-        { name: 'Insights', href: '#blog' },
-        { name: 'Experience', href: '#timeline' },
-        { name: 'Contact', href: '#contact' },
-    ];
+  useEffect(() => {
+    const id = setInterval(() => setTime(formatIST(new Date())), 1000);
+    return () => clearInterval(id);
+  }, []);
 
-    const scrollTo = (href) => {
-        setMobileMenuOpen(false);
-        const id = href.slice(1);
-        const el = document.getElementById(id);
-        if (el) {
-            const offset = 80;
-            const bodyRect = document.body.getBoundingClientRect().top;
-            const elementRect = el.getBoundingClientRect().top;
-            const elementPosition = elementRect - bodyRect;
-            const offsetPosition = elementPosition - offset;
-
-            window.scrollTo({
-                top: offsetPosition,
-                behavior: 'smooth'
-            });
-        }
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setMenuOpen(false);
     };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [menuOpen]);
 
-    return (
-        <nav className={`fixed top-0 w-full z-50 transition-all duration-300 ${scrolled ? "bg-slate-950/80 backdrop-blur-md border-b border-slate-800 py-3 shadow-lg" : "bg-transparent py-5"
-            }`}>
-            <div className="max-w-7xl mx-auto px-6 flex justify-between items-center">
-                <Magnetic strength={0.3}>
-                    <motion.div
-                        initial={{ opacity: 0, x: -20 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        className="flex items-center gap-3 cursor-pointer group"
-                        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-                    >
-                        <div className="relative">
-                            <Logo />
-                            <div className="absolute -inset-1 bg-cyan-500 rounded-full blur opacity-0 group-hover:opacity-20 transition-opacity" />
-                        </div>
-                        <div className="flex flex-col -space-y-1">
-                            <span className="text-2xl font-black text-white group-hover:text-cyan-400 transition-colors tracking-widest uppercase">AS</span>
-                            <span className="text-[7px] font-black text-cyan-500 uppercase tracking-[0.4em]">Engineer</span>
-                        </div>
-                    </motion.div>
-                </Magnetic>
+  const toggleTheme = () => {
+    if (onToggleTheme) onToggleTheme();
+  };
 
-                {/* Desktop Nav */}
-                <div className="hidden md:flex gap-1 items-center bg-slate-900/40 p-1.5 rounded-full border border-slate-800/50">
-                    {navLinks.map((link) => (
-                        <Magnetic key={link.name} strength={0.1}>
-                            <button
-                                onClick={() => scrollTo(link.href)}
-                                className={`text-[11px] font-bold transition-all relative py-2.5 px-5 rounded-full z-20 ${activeSection === link.href.slice(1) ? "text-white" : "text-slate-400 hover:text-slate-200"
-                                    }`}
-                            >
-                                {link.name}
-                                {activeSection === link.href.slice(1) && (
-                                    <motion.div
-                                        layoutId="nav-pill"
-                                        className="absolute inset-0 bg-gradient-to-r from-cyan-600/80 to-purple-600/80 rounded-full -z-10 shadow-[0_0_15px_rgba(6,182,212,0.3)]"
-                                        transition={{ type: "spring", bounce: 0.25, duration: 0.5 }}
-                                    />
-                                )}
-                            </button>
-                        </Magnetic>
-                    ))}
-                </div>
+  return (
+    <header
+      className="sticky top-0 z-50 border-b backdrop-blur-sm"
+      style={{
+        backgroundColor: 'color-mix(in srgb, var(--bg-canvas) 88%, transparent)',
+        borderColor: 'var(--border-hairline)',
+        paddingTop: 'env(safe-area-inset-top, 0px)',
+      }}
+    >
+      <div className="container-console flex h-14 items-center justify-between gap-3">
+        <a
+          href="#top"
+          onClick={() => onModeChange && mode !== 'hud' && onModeChange('hud')}
+          className="flex items-center gap-2.5 text-sm font-semibold tracking-tight whitespace-nowrap"
+          style={{ color: 'var(--text-primary)' }}
+        >
+          <span
+            className="font-mono-telemetry inline-flex h-6 w-6 items-center justify-center rounded-[4px] border text-[11px] font-medium"
+            style={{
+              borderColor: 'var(--border-strong)',
+              color: 'var(--accent-signal)',
+              backgroundColor: 'var(--bg-surface)',
+            }}
+            aria-hidden="true"
+          >
+            {profile.shortMark}
+          </span>
+          <span className="hidden lg:inline">{profile.name}</span>
+        </a>
 
-                <div className="hidden md:flex items-center gap-2">
-                    {/* Quick Socials */}
-                    <div className="flex items-center gap-1 mr-2 border-r border-slate-800 pr-4">
-                        {portfolioData.personal.socials.map((social, i) => (
-                            <Magnetic key={i} strength={0.2}>
-                                <a
-                                    href={social.href}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="p-2 text-slate-500 hover:text-cyan-400 transition-colors"
-                                    title={social.name}
-                                >
-                                    <social.icon size={16} />
-                                </a>
-                            </Magnetic>
-                        ))}
-                    </div>
+        {/* Mode Switcher: RECRUITER HUD <-> PLAY OS */}
+        {onModeChange && (
+          <div
+            className="inline-flex items-center rounded-[4px] border p-0.5 font-mono-telemetry text-[10px] uppercase tracking-[0.06em]"
+            style={{
+              borderColor: 'var(--border-hairline)',
+              backgroundColor: 'var(--bg-surface)',
+            }}
+            role="group"
+            aria-label="Portfolio mode toggle"
+          >
+            <button
+              type="button"
+              onClick={() => onModeChange('hud')}
+              aria-pressed={mode === 'hud'}
+              className="rounded-[3px] px-2.5 py-1 transition-colors"
+              style={{
+                backgroundColor: mode === 'hud' ? 'var(--accent-signal-tint)' : 'transparent',
+                color: mode === 'hud' ? 'var(--accent-signal)' : 'var(--text-secondary)',
+              }}
+            >
+              Recruiter HUD
+            </button>
+            <button
+              type="button"
+              onClick={() => onModeChange('os')}
+              aria-pressed={mode === 'os'}
+              className="inline-flex items-center gap-1 rounded-[3px] px-2.5 py-1 transition-colors"
+              style={{
+                backgroundColor: mode === 'os' ? 'var(--accent-signal-tint)' : 'transparent',
+                color: mode === 'os' ? 'var(--accent-signal)' : 'var(--text-secondary)',
+              }}
+            >
+              <Terminal size={11} aria-hidden="true" />
+              Play OS
+            </button>
+          </div>
+        )}
 
-                    <Magnetic strength={0.3}>
-                        <a
-                            href={portfolioData.personal.resumeLink}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="px-5 py-2.5 rounded-full bg-slate-900 border border-slate-800 hover:border-cyan-500/50 text-white text-[10px] font-black uppercase tracking-widest transition-all hover:shadow-[0_0_20px_rgba(6,182,212,0.2)]"
-                        >
-                            Resume
-                        </a>
-                    </Magnetic>
-                </div>
+        {mode === 'hud' && (
+          <nav aria-label="Primary navigation" className="hidden xl:flex items-center gap-5">
+            {NAV_LINKS.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="font-mono-telemetry text-[11px] uppercase tracking-[0.06em]"
+                style={{ color: 'var(--text-secondary)' }}
+              >
+                {link.label}
+              </a>
+            ))}
+          </nav>
+        )}
 
-                {/* Mobile Toggle */}
-                <button
-                    className="md:hidden text-slate-300 p-2"
-                    onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                    aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+        <div className="flex items-center gap-2">
+          <div
+            className="font-mono-telemetry hidden md:flex items-center gap-1.5 rounded-[4px] border px-2 py-1 text-[11px]"
+            style={{
+              borderColor: 'var(--border-hairline)',
+              backgroundColor: 'var(--bg-surface)',
+              color: 'var(--text-secondary)',
+            }}
+            aria-label={`Current time in India Standard Time: ${time}`}
+          >
+            <span
+              className="h-1.5 w-1.5 rounded-full"
+              style={{ backgroundColor: 'var(--accent-signal)' }}
+              aria-hidden="true"
+            />
+            <span>{time}</span>
+            <span style={{ color: 'var(--text-muted)' }}>IST</span>
+          </div>
+
+          {onOpenPalette && (
+            <button
+              type="button"
+              onClick={onOpenPalette}
+              className="font-mono-telemetry hidden sm:inline-flex h-8 items-center gap-1 rounded-[4px] border px-2 text-[10px]"
+              style={{
+                borderColor: 'var(--border-hairline)',
+                backgroundColor: 'var(--bg-surface)',
+                color: 'var(--text-muted)',
+              }}
+              aria-label="Open command palette"
+              title="Command palette (/ or Ctrl+K)"
+            >
+              ⌘K
+            </button>
+          )}
+
+          {onToggleAudio && (
+            <button
+              type="button"
+              onClick={onToggleAudio}
+              className="inline-flex h-8 w-8 items-center justify-center rounded-[4px] border"
+              style={{
+                borderColor: audioEnabled ? 'var(--accent-signal)' : 'var(--border-hairline)',
+                backgroundColor: audioEnabled ? 'var(--accent-signal-tint)' : 'var(--bg-surface)',
+                color: audioEnabled ? 'var(--accent-signal)' : 'var(--text-secondary)',
+              }}
+              aria-label={audioEnabled ? 'Mute synth feedback audio' : 'Enable synth feedback audio'}
+              title={audioEnabled ? 'Audio ON' : 'Audio OFF'}
+            >
+              {audioEnabled ? <Volume2 size={14} /> : <VolumeX size={14} />}
+            </button>
+          )}
+
+          <button
+            type="button"
+            onClick={toggleTheme}
+            className="inline-flex h-8 w-8 items-center justify-center rounded-[4px] border"
+            style={{
+              borderColor: 'var(--border-hairline)',
+              backgroundColor: 'var(--bg-surface)',
+              color: 'var(--text-secondary)',
+            }}
+            aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+            title={theme === 'dark' ? 'Light mode' : 'Dark mode'}
+          >
+            {theme === 'dark' ? <Sun size={14} /> : <Moon size={14} />}
+          </button>
+
+          {resumeUrl && (
+            <a
+              href={resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-mono-telemetry hidden sm:inline-flex items-center gap-1.5 rounded-[4px] border px-2.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.06em]"
+              style={{
+                borderColor: 'var(--accent-signal)',
+                color: 'var(--accent-signal)',
+                backgroundColor: 'var(--accent-signal-tint)',
+              }}
+            >
+              <FileText size={13} aria-hidden="true" />
+              Resume
+            </a>
+          )}
+
+          <button
+            type="button"
+            onClick={() => setMenuOpen((v) => !v)}
+            className="inline-flex md:hidden h-8 w-8 items-center justify-center rounded-[4px] border"
+            style={{
+              borderColor: 'var(--border-hairline)',
+              backgroundColor: 'var(--bg-surface)',
+              color: 'var(--text-primary)',
+            }}
+            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={menuOpen}
+          >
+            {menuOpen ? <X size={16} /> : <Menu size={16} />}
+          </button>
+        </div>
+      </div>
+
+      {menuOpen && (
+        <div
+          className="md:hidden border-t"
+          style={{
+            backgroundColor: 'var(--bg-canvas)',
+            borderColor: 'var(--border-hairline)',
+          }}
+        >
+          <nav aria-label="Mobile navigation" className="container-console flex flex-col py-3 gap-1">
+            {mode === 'hud' &&
+              NAV_LINKS.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMenuOpen(false)}
+                  className="font-mono-telemetry py-2 text-xs uppercase tracking-[0.06em]"
+                  style={{ color: 'var(--text-secondary)' }}
                 >
-                    {mobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
-                </button>
-            </div>
-
-            {/* Mobile Menu */}
-            <AnimatePresence>
-                {mobileMenuOpen && (
-                    <motion.div
-                        initial={{ opacity: 0, x: '100%' }}
-                        animate={{ opacity: 1, x: 0 }}
-                        exit={{ opacity: 0, x: '100%' }}
-                        transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-                        className="fixed inset-0 top-[60px] bg-slate-950/95 backdrop-blur-xl md:hidden z-40"
-                    >
-                        <div className="flex flex-col items-center justify-center h-full gap-8 px-6 pb-20">
-                            {navLinks.map((link) => (
-                                <button
-                                    key={link.name}
-                                    onClick={() => scrollTo(link.href)}
-                                    className={`text-3xl font-bold transition-colors ${activeSection === link.href.slice(1) ? "text-cyan-400" : "text-slate-300 hover:text-white"
-                                        }`}
-                                >
-                                    {link.name}
-                                </button>
-                            ))}
-                            <a
-                                href={portfolioData.personal.resumeLink}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="w-full py-4 rounded-2xl bg-cyan-600 text-center text-white text-xl font-bold uppercase tracking-widest shadow-lg shadow-cyan-900/20"
-                            >
-                                Download Resume
-                            </a>
-                        </div>
-                    </motion.div>
-                )}
-            </AnimatePresence>
-        </nav>
-    );
-};
-
-export default Navbar;
+                  {link.label}
+                </a>
+              ))}
+            {resumeUrl && (
+              <a
+                href={resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setMenuOpen(false)}
+                className="font-mono-telemetry py-2 text-xs uppercase tracking-[0.06em]"
+                style={{ color: 'var(--accent-signal)' }}
+              >
+                Download Resume (PDF)
+              </a>
+            )}
+          </nav>
+        </div>
+      )}
+    </header>
+  );
+}

@@ -1,0 +1,560 @@
+{
+  "synced_at": "2027-01-01T04:11:32.423Z",
+  "user": {
+    "login": "Shaik-Abdul-Sammed",
+    "name": "Shaik Abdul Sammed",
+    "html_url": "https://github.com/Shaik-Abdul-Sammed",
+    "public_repos": 35,
+    "followers": 10,
+    "bio": "CS28"
+  },
+  "repos": [
+    {
+      "slug": "Shaik-Abdul-Sammed",
+      "name": "Shaik-Abdul-Sammed",
+      "description": "I am a Computer Science student at Rajiv Gandhi University of Knowledge Technologies with a passion for software engineering, web development, and cloud computing. I enjoy translating complex problems into scalable, user-centric solutions.",
+      "html_url": "https://github.com/Shaik-Abdul-Sammed/Shaik-Abdul-Sammed",
+      "language": null,
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "pushed_at": "2026-12-31T23:23:50Z",
+      "homepage": null,
+      "topics": [
+        "github-actions",
+        "github-config",
+        "github-pages",
+        "html-css-javascript"
+      ]
+    },
+    {
+      "slug": "EduFLowAI",
+      "name": "EduFLowAI",
+      "description": "EduFlow AI is an autonomous institutional automation operating system engineered specifically for Indian colleges and universities. Powered by a specialized multi-LLM engine, EduFlow AI eliminates administrative bottlenecks through five streaming autonomous AI Officers, turnkey accreditation analysis (NAAC/NBA)",
+      "html_url": "https://github.com/Shaik-Abdul-Sammed/EduFLowAI",
+      "language": "JavaScript",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "pushed_at": "2026-12-26T13:30:21Z",
+      "homepage": "https://eduflow-backend-jvn8.onrender.com",
+      "topics": [
+        "docker",
+        "flutter",
+        "nginx",
+        "nodejs",
+        "postgresql",
+        "python",
+        "react",
+        "redis",
+        "render"
+      ]
+    },
+    {
+      "slug": "GitFolioScore",
+      "name": "GitFolioScore",
+      "description": " GitFolioScore - A smart GitHub portfolio evaluator for recruiters and students",
+      "html_url": "https://github.com/Shaik-Abdul-Sammed/GitFolioScore",
+      "language": "JavaScript",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "pushed_at": "2026-12-07T16:21:13Z",
+      "homepage": null,
+      "topics": [
+        "github",
+        "github-actions",
+        "github-profile"
+      ]
+    },
+    {
+      "slug": "GridSense",
+      "name": "GridSense",
+      "description": "An enterprise-grade, autonomous energy management system (EMS) combining machine learning load forecasting, 3D digital twins, augmented reality field diagnostics, and resilient microgrid dispatch.",
+      "html_url": "https://github.com/Shaik-Abdul-Sammed/GridSense",
+      "language": "JavaScript",
+      "stargazers_count": 0,
+      "forks_count": 1,
+      "pushed_at": "2026-12-06T13:02:59Z",
+      "homepage": "https://gridsense-ui-zjbtthvz.onslate.in/",
+      "topics": [
+        "ai",
+        "catalyst",
+        "python",
+        "quickml",
+        "react",
+        "vite"
+      ]
+    },
+    {
+      "slug": "CRIMENEXUS",
+      "name": "CRIMENEXUS",
+      "description": "Sovereign AI-Powered Crime Network Intelligence & Tactical Operations Platform for Indian Law Enforcement. Real-time telemetry fusion (CDR, ANPR, Banking, FIR, IoT), 10 production ML engines, Cytoscape knowledge graphs, and Section 63 BSA evidence compliance under BNS, BNSS & BSA 2023.",
+      "html_url": "https://github.com/Shaik-Abdul-Sammed/CRIMENEXUS",
+      "language": "TypeScript",
+      "stargazers_count": 1,
+      "forks_count": 3,
+      "pushed_at": "2026-11-26T13:47:09Z",
+      "homepage": null,
+      "topics": [
+        "ai-intelligence",
+        "bns-bnss-bsa",
+        "crime-investigation",
+        "docker",
+        "fastapi",
+        "law-enforcement",
+        "neo4j",
+        "postgis",
+        "react19",
+        "xgboost"
+      ]
+    },
+    {
+      "slug": "Servora",
+      "name": "Servora",
+      "description": null,
+      "html_url": "https://github.com/Shaik-Abdul-Sammed/Servora",
+      "language": "TypeScript",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "pushed_at": "2026-11-22T14:10:34Z",
+      "homepage": null,
+      "topics": []
+    },
+    {
+      "slug": "SR-Foods",
+      "name": "SR-Foods",
+      "description": "A SR foods",
+      "html_url": "https://github.com/Shaik-Abdul-Sammed/SR-Foods",
+      "language": "Dart",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "pushed_at": "2026-11-19T10:43:15Z",
+      "homepage": null,
+      "topics": []
+    },
+    {
+      "slug": "SchemeSetu",
+      "name": "SchemeSetu",
+      "description": "SchemeSetu is a production-grade, voice-first Progressive Web App (PWA) and Mobile Application designed to eliminate informational, linguistic, and procedural barriers for marginalized citizens seeking government welfare and loan assistance schemes across Central and State Governments.",
+      "html_url": "https://github.com/Shaik-Abdul-Sammed/SchemeSetu",
+      "language": "JavaScript",
+      "stargazers_count": 0,
+      "forks_count": 2,
+      "pushed_at": "2026-11-02T07:38:53Z",
+      "homepage": "https://schemesetu-frontend-6rq2.onrender.com",
+      "topics": [
+        "capacitor",
+        "react-native",
+        "reactjs"
+      ]
+    },
+    {
+      "slug": "FINFOLIO",
+      "name": "FINFOLIO",
+      "description": "FINFOLIO is an enterprise-grade personal finance ecosystem and intelligence platform engineered to transform financial management from passive tracking into proactive resilience. By integrating deterministic financial planning, real-world macroeconomic benchmarks, machine-learning risk engines, and accountability protocols, ",
+      "html_url": "https://github.com/Shaik-Abdul-Sammed/FINFOLIO",
+      "language": "TypeScript",
+      "stargazers_count": 0,
+      "forks_count": 3,
+      "pushed_at": "2026-11-02T07:33:01Z",
+      "homepage": null,
+      "topics": [
+        "ai",
+        "ai-agents",
+        "android",
+        "react",
+        "reactjs"
+      ]
+    },
+    {
+      "slug": "MAKTAB_IDARA_E_DAWATUL_QURAN",
+      "name": "MAKTAB_IDARA_E_DAWATUL_QURAN",
+      "description": "An enterprise-grade, offline-first Maktab Quran School Management Platform designed for multi-device synchronization across mobile networks (4G/5G/Wi-Fi) at ₹0 / $0 monthly infrastructure cost.",
+      "html_url": "https://github.com/Shaik-Abdul-Sammed/MAKTAB_IDARA_E_DAWATUL_QURAN",
+      "language": "Dart",
+      "stargazers_count": 0,
+      "forks_count": 1,
+      "pushed_at": "2026-09-30T14:17:17Z",
+      "homepage": "https://maktab-idara-e-dawatul-quran.onrender.com",
+      "topics": [
+        "flutter",
+        "flutter-apps",
+        "flutter-package"
+      ]
+    },
+    {
+      "slug": "Safeguard",
+      "name": "Safeguard",
+      "description": null,
+      "html_url": "https://github.com/Shaik-Abdul-Sammed/Safeguard",
+      "language": "TypeScript",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "pushed_at": "2026-09-19T12:54:33Z",
+      "homepage": null,
+      "topics": []
+    },
+    {
+      "slug": "Sentinel-A",
+      "name": "Sentinel-A",
+      "description": "Sentinel-A is an autonomous, agent-orchestrated cyber shield engineered to detect, classify, and mitigate cyber attacks in sub-second timeframes. By integrating lightweight machine learning (Isolation Forests), heuristic and generative LLM reasoning (Google Gemini), and active push telemetry middleware.",
+      "html_url": "https://github.com/Shaik-Abdul-Sammed/Sentinel-A",
+      "language": "Python",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "pushed_at": "2026-09-19T12:43:06Z",
+      "homepage": null,
+      "topics": [
+        "ai",
+        "cybersecurity",
+        "llm-agents"
+      ]
+    },
+    {
+      "slug": "Sovereign-AI-WorkBench",
+      "name": "Sovereign-AI-WorkBench",
+      "description": null,
+      "html_url": "https://github.com/Shaik-Abdul-Sammed/Sovereign-AI-WorkBench",
+      "language": "JavaScript",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "pushed_at": "2026-09-19T11:43:24Z",
+      "homepage": null,
+      "topics": []
+    },
+    {
+      "slug": "LAKSHAN",
+      "name": "LAKSHAN",
+      "description": null,
+      "html_url": "https://github.com/Shaik-Abdul-Sammed/LAKSHAN",
+      "language": "Python",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "pushed_at": "2026-09-11T10:33:48Z",
+      "homepage": null,
+      "topics": [
+        "docker",
+        "node-js",
+        "reactjs"
+      ]
+    },
+    {
+      "slug": "SmartChainAI",
+      "name": "SmartChainAI",
+      "description": "SmartChainAI is an end-to-end logistics intelligence platform that combines real-time shipment operations, API-driven analytics, and AI forecasting into one production-ready stack.",
+      "html_url": "https://github.com/Shaik-Abdul-Sammed/SmartChainAI",
+      "language": "TypeScript",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "pushed_at": "2026-08-04T10:18:04Z",
+      "homepage": null,
+      "topics": [
+        "aiml",
+        "logistic-regression",
+        "react-router",
+        "reactjs",
+        "real-time"
+      ]
+    },
+    {
+      "slug": "Todo-Web-game",
+      "name": "Todo-Web-game",
+      "description": "Welcome to the Smart To-Do web application repository! This is a dynamic, browser-based task manager built with HTML, CSS, and JavaScript, designed to improve productivity and time management. ",
+      "html_url": "https://github.com/Shaik-Abdul-Sammed/Todo-Web-game",
+      "language": "JavaScript",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "pushed_at": "2026-06-06T21:11:02Z",
+      "homepage": null,
+      "topics": [
+        "css",
+        "html",
+        "javascript"
+      ]
+    },
+    {
+      "slug": "DEVOPS-Shield",
+      "name": "DEVOPS-Shield",
+      "description": "DevOps Shield is a zero-trust security layer for CI/CD pipelines that combines advanced AI-powered threat detection with blockchain-backed immutability. The platform provides real-time fraud detection, supply chain security, and comprehensive risk intelligence from commit to release.",
+      "html_url": "https://github.com/Shaik-Abdul-Sammed/DEVOPS-Shield",
+      "language": "Python",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "pushed_at": "2026-06-06T21:03:53Z",
+      "homepage": "https://devops-shield-rvzi.onrender.com/",
+      "topics": [
+        "css",
+        "html",
+        "reactjs"
+      ]
+    },
+    {
+      "slug": "cropyield-pro",
+      "name": "cropyield-pro",
+      "description": "Develop an AI-based platform to predict crop yields using historical agricultural data, weather patterns, and soil health metrics. The system should provide actionable recommendations for farmers to optimize irrigation, fertilization, and pest control, tailored to specific crops and regional conditions.",
+      "html_url": "https://github.com/Shaik-Abdul-Sammed/cropyield-pro",
+      "language": "TypeScript",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "pushed_at": "2026-06-06T21:02:34Z",
+      "homepage": null,
+      "topics": [
+        "nodejs",
+        "reactjs",
+        "typescript"
+      ]
+    },
+    {
+      "slug": "AS-portfolio",
+      "name": "AS-portfolio",
+      "description": "Professional portfolio website for Shaik Abdul Sammed, built with modern React tooling and focused on performance, analytics, and a polished user experience.",
+      "html_url": "https://github.com/Shaik-Abdul-Sammed/AS-portfolio",
+      "language": "JavaScript",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "pushed_at": "2026-06-06T20:51:34Z",
+      "homepage": "https://shaik-abdul-sammed.github.io/AS-portfolio/",
+      "topics": [
+        "node-js",
+        "reactjs"
+      ]
+    },
+    {
+      "slug": "VitalflowX",
+      "name": "VitalflowX",
+      "description": "A comprehensive full-stack application integrating a React/Vite frontend with a FastAPI backend for supply chain tracking, blockchain integration, and real-time monitoring.",
+      "html_url": "https://github.com/Shaik-Abdul-Sammed/VitalflowX",
+      "language": "JavaScript",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "pushed_at": "2026-06-06T20:11:33Z",
+      "homepage": null,
+      "topics": [
+        "javascript",
+        "python3"
+      ]
+    },
+    {
+      "slug": "Vedascan-AI",
+      "name": "Vedascan-AI",
+      "description": "VedaScan-AI is a lightweight, cloud-ready scanner that combines AST-based static analysis, ML-powered heuristics, and binary feature extraction to detect code vulnerabilities and malware. It ships as a FastAPI backend and a Vite/React dashboard and is optimized for fast integration into CI/CD pipelines (Render-friendly)",
+      "html_url": "https://github.com/Shaik-Abdul-Sammed/Vedascan-AI",
+      "language": "TypeScript",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "pushed_at": "2026-06-06T20:11:29Z",
+      "homepage": null,
+      "topics": [
+        "ci-cd",
+        "reactjs"
+      ]
+    },
+    {
+      "slug": "Tic-Tac-Toe_1-vs-Computer",
+      "name": "Tic-Tac-Toe_1-vs-Computer",
+      "description": "Welcome to the Tic Tac Toe web game repository! This version lets you challenge a smart computer opponent. It's built using HTML, CSS, and JavaScript, featuring modern UI, dark/light theme, score tracking, and fun sound effects – all in your browser without any backend setup!",
+      "html_url": "https://github.com/Shaik-Abdul-Sammed/Tic-Tac-Toe_1-vs-Computer",
+      "language": "JavaScript",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "pushed_at": "2026-06-06T20:11:17Z",
+      "homepage": null,
+      "topics": [
+        "html",
+        "html-css-javascript",
+        "html5"
+      ]
+    },
+    {
+      "slug": "Tic_Tac_Toe-1vs1",
+      "name": "Tic_Tac_Toe-1vs1",
+      "description": "Welcome to the ultimate two-player Tic Tac Toe experience! Challenge your friends locally in this beautifully crafted web game featuring stunning UI/UX design, smooth animations, and engaging multiplayer gameplay mechanics.",
+      "html_url": "https://github.com/Shaik-Abdul-Sammed/Tic_Tac_Toe-1vs1",
+      "language": "JavaScript",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "pushed_at": "2026-06-06T20:11:13Z",
+      "homepage": null,
+      "topics": [
+        "github-actions",
+        "github-pages",
+        "html-css-javascript"
+      ]
+    },
+    {
+      "slug": "Stopwatch",
+      "name": "Stopwatch",
+      "description": "This project helps users measure time intervals with precision. You can start, pause, reset the stopwatch, record lap times, export lap data as CSV, and switch between light and dark modes. All data is handled in-browser using localStorage.",
+      "html_url": "https://github.com/Shaik-Abdul-Sammed/Stopwatch",
+      "language": "JavaScript",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "pushed_at": "2026-06-06T20:10:59Z",
+      "homepage": null,
+      "topics": [
+        "github-actions",
+        "github-pages",
+        "html-css-javascript"
+      ]
+    },
+    {
+      "slug": "Stone-paper-scissor",
+      "name": "Stone-paper-scissor",
+      "description": "This game lets you play the classic Rock-Paper-Scissors against the computer. It's interactive, colorful, and a perfect project for those learning DOM manipulation and UI effects with JavaScript.",
+      "html_url": "https://github.com/Shaik-Abdul-Sammed/Stone-paper-scissor",
+      "language": "JavaScript",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "pushed_at": "2026-06-06T20:10:13Z",
+      "homepage": null,
+      "topics": [
+        "git",
+        "github",
+        "github-actions",
+        "github-pages",
+        "html-css-javascript"
+      ]
+    },
+    {
+      "slug": "speak-sense-ai",
+      "name": "speak-sense-ai",
+      "description": "Speak Sense AI is an AI-powered interview preparation platform with immersive 3D interviewers, real-time communication coaching, and market-aware career guidance.",
+      "html_url": "https://github.com/Shaik-Abdul-Sammed/speak-sense-ai",
+      "language": "JavaScript",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "pushed_at": "2026-06-06T20:10:04Z",
+      "homepage": null,
+      "topics": [
+        "nodejs",
+        "reactjs"
+      ]
+    },
+    {
+      "slug": "Pong-game",
+      "name": "Pong-game",
+      "description": "A modern, feature-rich Pong game built with pure HTML, CSS, and JavaScript. The left paddle is controlled by the player (mouse or keyboard), and the right paddle is controlled by a challenging AI. Includes collision detection, scorekeeping, speed/difficulty scaling, theme switching, and responsive design.",
+      "html_url": "https://github.com/Shaik-Abdul-Sammed/Pong-game",
+      "language": "JavaScript",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "pushed_at": "2026-06-06T20:01:43Z",
+      "homepage": null,
+      "topics": [
+        "css",
+        "html",
+        "javascript"
+      ]
+    },
+    {
+      "slug": "Quantum-Job-Tracker",
+      "name": "Quantum-Job-Tracker",
+      "description": "A comprehensive quantum computing job tracking and management platform developed for the Quantum Valley Internal Hackathon. This application provides real-time monitoring, analytics, and management of quantum computing jobs with advanced visualization capabilities.",
+      "html_url": "https://github.com/Shaik-Abdul-Sammed/Quantum-Job-Tracker",
+      "language": "Python",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "pushed_at": "2026-06-06T20:00:54Z",
+      "homepage": null,
+      "topics": [
+        "quantum-algorithms",
+        "quantum-computing",
+        "quantum-mechanics"
+      ]
+    },
+    {
+      "slug": "quantum-finance-swaption-pricing",
+      "name": "quantum-finance-swaption-pricing",
+      "description": "Our platform leverages Quantum Neural Networks (QNN) from Qiskit to calculate final swaption prices with unprecedented accuracy and speed, overcoming the limitations of traditional pricing methods.",
+      "html_url": "https://github.com/Shaik-Abdul-Sammed/quantum-finance-swaption-pricing",
+      "language": "Python",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "pushed_at": "2026-06-06T20:00:50Z",
+      "homepage": null,
+      "topics": [
+        "quantum-computing",
+        "reactjs"
+      ]
+    },
+    {
+      "slug": "Projects",
+      "name": "Projects",
+      "description": "Welcome to my Projects Repo! Here, you'll find a collection of mini projects that I have created using HTML, CSS, and JavaScript. Each project demonstrates my learning journey and skills in front-end web development.",
+      "html_url": "https://github.com/Shaik-Abdul-Sammed/Projects",
+      "language": "HTML",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "pushed_at": "2026-06-06T20:00:09Z",
+      "homepage": null,
+      "topics": [
+        "html-css-javascript",
+        "html-css-js",
+        "html5",
+        "html5-css3"
+      ]
+    },
+    {
+      "slug": "Omniflow",
+      "name": "Omniflow",
+      "description": "OmniFlow is an enterprise-grade, voice-first workflow automation system that transforms natural voice notes into intelligent automated actions. Purpose-built for the SpeakSpace Annual Hackathon 2025, it demonstrates how voice interfaces can move beyond passive recording to active task execution.",
+      "html_url": "https://github.com/Shaik-Abdul-Sammed/Omniflow",
+      "language": "Python",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "pushed_at": "2026-06-06T19:59:54Z",
+      "homepage": null,
+      "topics": [
+        "ai",
+        "llm-agents",
+        "reactjs"
+      ]
+    },
+    {
+      "slug": "EXPLORING-THE-CODES",
+      "name": "EXPLORING-THE-CODES",
+      "description": null,
+      "html_url": "https://github.com/Shaik-Abdul-Sammed/EXPLORING-THE-CODES",
+      "language": "HTML",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "pushed_at": "2026-06-06T19:59:22Z",
+      "homepage": null,
+      "topics": []
+    },
+    {
+      "slug": "EduBridge-Admissions",
+      "name": "EduBridge-Admissions",
+      "description": "EduLink is a premium, enterprise-grade B2B Admission Management CRM and Student Portal. It is architected as a high-performance, full-stack bridge connecting verified Partner Institutions directly with students, featuring a strictly decoupled Role-Based Access Control (RBAC) engine.",
+      "html_url": "https://github.com/Shaik-Abdul-Sammed/EduBridge-Admissions",
+      "language": "PHP",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "pushed_at": "2026-06-06T19:59:01Z",
+      "homepage": null,
+      "topics": []
+    },
+    {
+      "slug": "GSoC-Org-Finder-",
+      "name": "GSoC-Org-Finder-",
+      "description": "Find your perfect GSoC 2026 organization- filter all 184 selected orgs by your tech stack, language, and domain. No install needed.",
+      "html_url": "https://github.com/Shaik-Abdul-Sammed/GSoC-Org-Finder-",
+      "language": null,
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "pushed_at": "2026-06-06T19:06:11Z",
+      "homepage": "https://findmygsoc.vercel.app/",
+      "topics": []
+    },
+    {
+      "slug": "gsocorganizations",
+      "name": "gsocorganizations",
+      "description": null,
+      "html_url": "https://github.com/Shaik-Abdul-Sammed/gsocorganizations",
+      "language": null,
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "pushed_at": "2023-04-29T10:35:57Z",
+      "homepage": "https://gsocorg.netlify.app/",
+      "topics": []
+    }
+  ]
+}

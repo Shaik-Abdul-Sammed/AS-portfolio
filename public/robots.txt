@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://shaik-abdul-sammed.github.io/AS-portfolio/sitemap.xml

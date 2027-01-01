@@ -1,37 +1,78 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 
 <head>
   <meta charset="UTF-8" />
-  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shaik Abdul Sammed | Portfolio</title>
+  <title>Shaik Abdul Sammed — Backend, Security & AI Systems</title>
   <meta name="description"
-    content="Shaik Abdul Sammed - Computer Science Student at RGUKT RK Valley. Specializing in secure AI systems, DevOps, and FinTech. Building the future of intelligent infrastructure." />
+    content="3rd-year B.Tech CSE student at RGUKT RK Valley (CGPA 8.0) and Anomaly Detection Trainee at Zetheta Algorithms. Building backend, CI/CD security, and ML systems." />
 
-  <!-- OpenGraph / Facebook -->
+  <!-- Non-blocking Google Fonts (max 2 families: Inter + JetBrains Mono) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- OpenGraph -->
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://abdul-sammed.com/" />
-  <meta property="og:title" content="Shaik Abdul Sammed | Building Secure AI Systems" />
+  <meta property="og:url" content="https://shaik-abdul-sammed.github.io/AS-portfolio/" />
+  <meta property="og:title" content="Shaik Abdul Sammed — SYSTEM OS // Zero-Trust Mainframe" />
   <meta property="og:description"
-    content="CSE Student at RGUKT RKV focusing on DevOps Security and FinTech. Automating secure pipelines and building intelligent financial infrastructures." />
-  <meta property="og:image" content="https://abdul-sammed.com/og-image.png" />
+    content="3rd-year B.Tech CSE at RGUKT RK Valley (CGPA 8.0). Auditable backend, CI/CD security, and ML systems." />
+  <meta property="og:image" content="https://shaik-abdul-sammed.github.io/AS-portfolio/profile.jpg" />
 
   <!-- Twitter -->
-  <meta property="twitter:card" content="summary_large_image" />
-  <meta property="twitter:url" content="https://abdul-sammed.com/" />
-  <meta property="twitter:title" content="Shaik Abdul Sammed | Building Secure AI Systems" />
-  <meta property="twitter:description" content="CSE Student at RGUKT RKV focusing on DevOps Security and FinTech." />
-  <meta property="twitter:image" content="https://abdul-sammed.com/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Shaik Abdul Sammed — Backend, Security & AI Systems" />
+  <meta name="twitter:description"
+    content="3rd-year B.Tech CSE at RGUKT RK Valley. Auditable backend, CI/CD security, and ML systems." />
+  <meta name="twitter:image" content="https://shaik-abdul-sammed.github.io/AS-portfolio/profile.jpg" />
 
-  <!-- SEO & PWA -->
   <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://abdul-sammed.com/" />
-  <link rel="manifest" href="/manifest.json" />
-  <meta name="theme-color" content="#0f172a" />
+  <link rel="canonical" href="https://shaik-abdul-sammed.github.io/AS-portfolio/" />
+  <meta name="theme-color" content="#0A0B0D" />
+
+  <!-- Structured Data: Person -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Shaik Abdul Sammed",
+      "url": "https://shaik-abdul-sammed.github.io/AS-portfolio/",
+      "image": "https://shaik-abdul-sammed.github.io/AS-portfolio/profile.jpg",
+      "jobTitle": "Anomaly Detection Project Trainee & B.Tech CSE Student",
+      "email": "mailto:samm41236@gmail.com",
+      "affiliation": {
+        "@type": "CollegeOrUniversity",
+        "name": "Rajiv Gandhi University of Knowledge Technologies, RK Valley"
+      },
+      "sameAs": [
+        "https://github.com/Shaik-Abdul-Sammed",
+        "https://www.linkedin.com/in/abdul-sammed-720443323/",
+        "https://leetcode.com/u/AbdulSammed/",
+        "https://www.hackerrank.com/profile/AbdulSammed"
+      ]
+    }
+  </script>
+
+  <!-- Prevent theme flash: default dark, respect stored preference or system light -->
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('as-theme');
+        var theme = stored || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (_) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
 </head>
 
-<body class="bg-slate-950 text-slate-50 selection:bg-indigo-500/30">
+<body>
   <div id="root"></div>
   <script type="module" src="/src/main.jsx"></script>
 </body>

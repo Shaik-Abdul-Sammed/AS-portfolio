@@ -1,211 +1,301 @@
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Mail, Phone, MapPin, Send, Github, Linkedin, Twitter, Copy, Check, Loader2 } from 'lucide-react';
+import { useState } from 'react';
+import { Copy, Check, Mail, Phone, MessageSquare, ArrowUpRight, FileText } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
-import toast, { Toaster } from 'react-hot-toast';
-import Magnetic from './Magnetic';
 
-const Contact = () => {
-    const { personal } = portfolioData;
-    const [loading, setLoading] = useState(false);
-    const [formData, setFormData] = useState({ name: '', email: '', message: '' });
-    const [errors, setErrors] = useState({});
-    const [copied, setCopied] = useState(false);
+export default function Contact() {
+  const { profile, resumeUrl } = portfolioData;
+  const [copied, setCopied] = useState(false);
+  const [form, setForm] = useState({ name: '', email: '', message: '' });
+  const [status, setStatus] = useState({ type: '', text: '' });
 
-    const copyToClipboard = (text) => {
-        navigator.clipboard.writeText(text);
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2000);
-    };
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(profile.contact.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
+  };
 
-    const validate = () => {
-        let newErrors = {};
-        if (!formData.name.trim()) newErrors.name = "Name is required";
-        if (!formData.email.match(/^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$/)) newErrors.email = "Invalid email";
-        if (formData.message.length < 10) newErrors.message = "Message too short";
-        setErrors(newErrors);
-        return Object.keys(newErrors).length === 0;
-    };
-
-    const handleSubmit = async (e) => {
-        e.preventDefault();
-        if (!validate()) return;
-        setLoading(true);
-
-        try {
-            const subject = encodeURIComponent(`Portfolio Contact: ${formData.name}`);
-            const body = encodeURIComponent(
-                `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
-            );
-            const mailtoLink = `mailto:${personal.email}?subject=${subject}&body=${body}`;
-            window.location.href = mailtoLink;
-
-            toast.success('Opening your email client...', {
-                style: {
-                    background: '#0f172a',
-                    color: '#fff',
-                    border: '1px solid #1e293b'
-                }
-            });
-            setFormData({ name: '', email: '', message: '' });
-        } catch (err) {
-            toast.error('Failed to send message.');
-        } finally {
-            setLoading(false);
-        }
-    };
-
-    return (
-        <section id="contact" className="py-32 bg-slate-950 relative overflow-hidden">
-            <Toaster position="bottom-right" />
-
-            <div className="max-w-7xl mx-auto px-6 relative z-10">
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    className="text-center mb-20"
-                >
-                    <h2 className="text-4xl md:text-5xl font-black mb-6 text-white tracking-tight">Get In <span className="text-cyan-500 underline decoration-2 underline-offset-8">Touch</span></h2>
-                    <p className="max-w-2xl mx-auto text-slate-400 leading-relaxed">
-                        Ready to secure the future of AI and DevOps. Drop a message to discuss collaborations or opportunities.
-                    </p>
-                </motion.div>
-
-                <div className="grid lg:grid-cols-2 gap-16 items-start">
-                    <motion.div
-                        initial={{ opacity: 0, x: -30 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                    >
-                        <div className="space-y-10">
-                            <div className="flex gap-6 items-center p-8 rounded-3xl bg-slate-900/50 border border-slate-800 hover:border-cyan-500/30 transition-all group">
-                                <div className="flex items-center gap-4 group/item">
-                                    <div className="p-3 rounded-xl bg-cyan-500/10 text-cyan-500 group-hover/item:bg-cyan-500 group-hover/item:text-white transition-all">
-                                        <Mail size={20} />
-                                    </div>
-                                    <div>
-                                        <div className="text-[10px] text-slate-500 uppercase font-black">Email Me</div>
-                                        <div className="flex items-center gap-2">
-                                            <div className="text-slate-300 font-bold">{personal.email}</div>
-                                            <button
-                                                onClick={() => copyToClipboard(personal.email)}
-                                                className="p-1 rounded-md hover:bg-slate-800 text-slate-500 hover:text-cyan-400 transition-all"
-                                            >
-                                                {copied ? <Check size={14} /> : <Copy size={14} />}
-                                            </button>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div className="flex gap-6 items-center p-8 rounded-3xl bg-slate-900/50 border border-slate-800 hover:border-cyan-500/30 transition-all group">
-                                <div className="p-4 rounded-2xl bg-purple-600/10 text-purple-400 border border-purple-500/20 group-hover:scale-110 transition-transform">
-                                    <Phone size={24} />
-                                </div>
-                                <div>
-                                    <h4 className="text-sm font-bold text-slate-500 uppercase tracking-widest mb-1">Phone</h4>
-                                    <p className="text-lg font-bold text-white tracking-tight">{personal.phone}</p>
-                                </div>
-                            </div>
-
-                            <div className="flex gap-6 items-center p-8 rounded-3xl bg-slate-900/50 border border-slate-800 hover:border-pink-500/30 transition-all group relative overflow-hidden">
-                                <div className="absolute inset-0 bg-gradient-to-r from-pink-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-                                <div className="p-4 rounded-2xl bg-pink-600/10 text-pink-400 border border-pink-500/20 group-hover:scale-110 transition-transform relative z-10">
-                                    <MapPin size={24} />
-                                </div>
-                                <div className="relative z-10">
-                                    <h4 className="text-sm font-bold text-slate-500 uppercase tracking-widest mb-1">Location</h4>
-                                    <p className="text-lg font-bold text-white tracking-tight">{personal.location}</p>
-                                </div>
-                            </div>
-
-                            {/* Dynamically reveal socials from portfolioData */}
-                            <div className="grid grid-cols-4 gap-4 mt-8">
-                                {personal.socials.map((social, i) => (
-                                    <Magnetic key={i} strength={0.3}>
-                                        <a
-                                            href={social.href}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="p-5 rounded-2xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-white hover:border-cyan-500/50 transition-all flex items-center justify-center group"
-                                            title={social.name}
-                                        >
-                                            <social.icon size={24} className="group-hover:scale-125 transition-transform" />
-                                        </a>
-                                    </Magnetic>
-                                ))}
-                            </div>
-                        </div>
-                    </motion.div>
-
-                    <motion.form
-                        initial={{ opacity: 0, x: 30 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        onSubmit={handleSubmit}
-                        className="p-10 rounded-3xl bg-slate-900/30 border border-slate-800 space-y-6"
-                    >
-                        <div className="space-y-2">
-                            <label className="text-xs font-black text-slate-500 uppercase tracking-widest ml-1">Full Name</label>
-                            <input
-                                type="text"
-                                value={formData.name}
-                                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                                className={`w-full px-6 py-4 bg-slate-950 border ${errors.name ? 'border-red-500/50' : 'border-slate-800'} rounded-2xl focus:ring-2 focus:ring-cyan-500 outline-none transition-all text-white`}
-                                placeholder="Enter your name"
-                            />
-                            {errors.name && <p className="text-[10px] text-red-500 font-bold ml-1 uppercase">{errors.name}</p>}
-                        </div>
-
-                        <div className="space-y-2">
-                            <label className="text-xs font-black text-slate-500 uppercase tracking-widest ml-1">Email Address</label>
-                            <input
-                                type="email"
-                                value={formData.email}
-                                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                                className={`w-full px-6 py-4 bg-slate-950 border ${errors.email ? 'border-red-500/50' : 'border-slate-800'} rounded-2xl focus:ring-2 focus:ring-cyan-500 outline-none transition-all text-white`}
-                                placeholder="you@example.com"
-                            />
-                            {errors.email && <p className="text-[10px] text-red-500 font-bold ml-1 uppercase">{errors.email}</p>}
-                        </div>
-
-                        <div className="space-y-2">
-                            <label className="text-xs font-black text-slate-500 uppercase tracking-widest ml-1">Message</label>
-                            <textarea
-                                rows={5}
-                                value={formData.message}
-                                onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                                className={`w-full px-6 py-4 bg-slate-950 border ${errors.message ? 'border-red-500/50' : 'border-slate-800'} rounded-2xl focus:ring-2 focus:ring-cyan-500 outline-none transition-all text-white resize-none`}
-                                placeholder="How can I help you?"
-                            />
-                            {errors.message && <p className="text-[10px] text-red-500 font-bold ml-1 uppercase">{errors.message}</p>}
-                        </div>
-
-                        <Magnetic strength={0.2}>
-                            <button
-                                type="submit"
-                                disabled={loading}
-                                className="w-full py-4 rounded-2xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold uppercase tracking-[0.2em] transition-all flex items-center justify-center gap-3 disabled:opacity-50 shadow-xl shadow-cyan-900/20"
-                            >
-                                {loading ? (
-                                    <>
-                                        <Loader2 className="animate-spin" size={20} />
-                                        Processing...
-                                    </>
-                                ) : (
-                                    <>
-                                        <Send size={20} />
-                                        Send Message
-                                    </>
-                                )}
-                            </button>
-                        </Magnetic>
-                    </motion.form>
-                </div>
-            </div>
-        </section>
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim());
+    if (!form.name.trim()) {
+      setStatus({ type: 'error', text: 'Please enter your name.' });
+      return;
+    }
+    if (!emailOk) {
+      setStatus({ type: 'error', text: 'Please enter a valid email address.' });
+      return;
+    }
+    if (form.message.trim().length < 10) {
+      setStatus({ type: 'error', text: 'Please write a short message (10+ characters).' });
+      return;
+    }
+    const subject = encodeURIComponent(`Portfolio Inquiry — ${form.name.trim()}`);
+    const body = encodeURIComponent(
+      `Name: ${form.name.trim()}\nEmail: ${form.email.trim()}\n\n${form.message.trim()}`
     );
-};
+    window.location.href = `${profile.contact.emailHref}?subject=${subject}&body=${body}`;
+    setStatus({ type: 'success', text: 'Opening your email client with this message prefilled.' });
+    setForm({ name: '', email: '', message: '' });
+  };
 
-export default Contact;
+  const channels = [
+    {
+      label: 'Email',
+      value: profile.contact.email,
+      href: profile.contact.emailHref,
+      icon: Mail,
+    },
+    {
+      label: 'Phone',
+      value: profile.contact.phone,
+      href: profile.contact.phoneHref,
+      icon: Phone,
+    },
+    {
+      label: 'WhatsApp',
+      value: 'Chat on WhatsApp',
+      href: profile.contact.whatsappHref,
+      icon: MessageSquare,
+      external: true,
+    },
+  ];
+
+  const profiles = [
+    { label: 'GitHub', href: profile.social.github },
+    { label: 'LinkedIn', href: profile.social.linkedin },
+    { label: 'LeetCode', href: profile.social.leetcode },
+    { label: 'HackerRank', href: profile.social.hackerrank },
+  ];
+
+  return (
+    <section id="contact" className="section-rule py-16 sm:py-24">
+      <div className="container-console">
+        <div className="mb-10 max-w-2xl">
+          <p
+            className="font-mono-telemetry mb-2 text-[11px] uppercase tracking-[0.08em]"
+            style={{ color: 'var(--accent-signal)' }}
+          >
+            06 / Contact
+          </p>
+          <h2
+            className="mb-3 text-[clamp(1.75rem,3.5vw,2.5rem)] font-bold leading-tight tracking-[-0.025em]"
+            style={{ color: 'var(--text-primary)' }}
+          >
+            Open for Internships &amp; Collaborations
+          </h2>
+          <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+            Reach out directly for SDE, backend, or data engineering roles, security tooling reviews,
+            or open-source collaboration. I reply fastest via email.
+          </p>
+        </div>
+
+        <div className="grid gap-8 lg:grid-cols-2">
+          <div className="space-y-4">
+            <div
+              className="divide-y rounded-[8px] border"
+              style={{
+                borderColor: 'var(--border-hairline)',
+                backgroundColor: 'var(--bg-surface)',
+              }}
+            >
+              {channels.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <div
+                    key={item.label}
+                    className="flex items-center justify-between gap-4 p-4 sm:p-5"
+                    style={{ borderColor: 'var(--border-hairline)' }}
+                  >
+                    <div className="flex items-center gap-3 min-w-0">
+                      <Icon size={16} style={{ color: 'var(--accent-signal)' }} aria-hidden="true" />
+                      <div className="min-w-0">
+                        <div className="font-mono-telemetry text-[10px] uppercase tracking-[0.08em]" style={{ color: 'var(--text-muted)' }}>
+                          {item.label}
+                        </div>
+                        <a
+                          href={item.href}
+                          target={item.external ? '_blank' : undefined}
+                          rel={item.external ? 'noopener noreferrer' : undefined}
+                          className="block truncate text-sm font-medium hover:underline"
+                          style={{ color: 'var(--text-primary)' }}
+                        >
+                          {item.value}
+                        </a>
+                      </div>
+                    </div>
+
+                    {item.label === 'Email' && (
+                      <button
+                        type="button"
+                        onClick={copyEmail}
+                        className="font-mono-telemetry inline-flex shrink-0 items-center gap-1 rounded-[4px] border px-2.5 py-1 text-[11px]"
+                        style={{
+                          borderColor: 'var(--border-hairline)',
+                          backgroundColor: 'var(--bg-elevated)',
+                          color: copied ? 'var(--accent-signal)' : 'var(--text-secondary)',
+                        }}
+                        aria-label="Copy email address"
+                      >
+                        {copied ? <Check size={12} aria-hidden="true" /> : <Copy size={12} aria-hidden="true" />}
+                        {copied ? 'Copied' : 'Copy'}
+                      </button>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className="flex flex-wrap gap-2">
+              {profiles.map((p) => (
+                <a
+                  key={p.label}
+                  href={p.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-mono-telemetry inline-flex items-center gap-1 rounded-[4px] border px-3 py-2 text-xs transition-colors hover:opacity-90"
+                  style={{
+                    borderColor: 'var(--border-hairline)',
+                    backgroundColor: 'var(--bg-surface)',
+                    color: 'var(--text-primary)',
+                  }}
+                >
+                  {p.label}
+                  <ArrowUpRight size={13} aria-hidden="true" />
+                </a>
+              ))}
+
+              {resumeUrl && (
+                <a
+                  href={resumeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-mono-telemetry inline-flex items-center gap-1.5 rounded-[4px] border px-3 py-2 text-xs"
+                  style={{
+                    borderColor: 'var(--accent-signal)',
+                    backgroundColor: 'var(--accent-signal-tint)',
+                    color: 'var(--accent-signal)',
+                  }}
+                >
+                  <FileText size={13} aria-hidden="true" />
+                  Resume (PDF)
+                </a>
+              )}
+            </div>
+          </div>
+
+          <form
+            onSubmit={handleSubmit}
+            className="space-y-4 rounded-[8px] border p-5 sm:p-6"
+            style={{
+              borderColor: 'var(--border-hairline)',
+              backgroundColor: 'var(--bg-surface)',
+            }}
+            noValidate
+          >
+            <div>
+              <label
+                htmlFor="contact-name"
+                className="font-mono-telemetry mb-1.5 block text-[11px] uppercase tracking-[0.08em]"
+                style={{ color: 'var(--text-muted)' }}
+              >
+                Name
+              </label>
+              <input
+                id="contact-name"
+                type="text"
+                autoComplete="name"
+                required
+                value={form.name}
+                onChange={(e) => setForm({ ...form, name: e.target.value })}
+                className="w-full rounded-[4px] border px-3 py-2 text-sm"
+                style={{
+                  borderColor: 'var(--border-hairline)',
+                  backgroundColor: 'var(--bg-canvas)',
+                  color: 'var(--text-primary)',
+                }}
+                placeholder="Your name"
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="contact-email"
+                className="font-mono-telemetry mb-1.5 block text-[11px] uppercase tracking-[0.08em]"
+                style={{ color: 'var(--text-muted)' }}
+              >
+                Email
+              </label>
+              <input
+                id="contact-email"
+                type="email"
+                autoComplete="email"
+                required
+                value={form.email}
+                onChange={(e) => setForm({ ...form, email: e.target.value })}
+                className="w-full rounded-[4px] border px-3 py-2 text-sm"
+                style={{
+                  borderColor: 'var(--border-hairline)',
+                  backgroundColor: 'var(--bg-canvas)',
+                  color: 'var(--text-primary)',
+                }}
+                placeholder="you@company.com"
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="contact-message"
+                className="font-mono-telemetry mb-1.5 block text-[11px] uppercase tracking-[0.08em]"
+                style={{ color: 'var(--text-muted)' }}
+              >
+                Message
+              </label>
+              <textarea
+                id="contact-message"
+                rows={4}
+                required
+                value={form.message}
+                onChange={(e) => setForm({ ...form, message: e.target.value })}
+                className="w-full resize-y rounded-[4px] border px-3 py-2 text-sm"
+                style={{
+                  borderColor: 'var(--border-hairline)',
+                  backgroundColor: 'var(--bg-canvas)',
+                  color: 'var(--text-primary)',
+                }}
+                placeholder="Role, team, or project details..."
+              />
+            </div>
+
+            <button
+              type="submit"
+              className="w-full rounded-[4px] px-4 py-2.5 text-sm font-medium transition-opacity hover:opacity-90"
+              style={{
+                backgroundColor: 'var(--accent-signal)',
+                color: 'var(--bg-canvas)',
+              }}
+            >
+              Compose Email
+            </button>
+
+            {status.text && (
+              <p
+                role="status"
+                aria-live="polite"
+                className="font-mono-telemetry text-[11px]"
+                style={{
+                  color: status.type === 'error' ? 'var(--accent-alert)' : 'var(--accent-signal)',
+                }}
+              >
+                {status.text}
+              </p>
+            )}
+          </form>
+        </div>
+      </div>
+    </section>
+  );
+}
