@@ -23,6 +23,7 @@ const CinematicWorld3D = lazy(() => import('./components/three/CinematicWorld3D'
 const PipelineInspector = lazy(() => import('./components/PipelineInspector'));
 const MissionDeck = lazy(() => import('./components/MissionDeck'));
 const CommandPalette = lazy(() => import('./components/CommandPalette'));
+const VoiceAssistant = lazy(() => import('./components/VoiceAssistant'));
 
 const NODE_INDEX = {
   identity: 0,
@@ -259,6 +260,12 @@ export default function App() {
         </main>
 
         <Footer />
+
+        <ErrorBoundary fallbackMessage="">
+          <Suspense fallback={null}>
+            <VoiceAssistant onNavigateOs={() => handleModeChange('os')} />
+          </Suspense>
+        </ErrorBoundary>
 
         {paletteOpen && (
           <ErrorBoundary fallbackMessage="Command palette failed to open.">

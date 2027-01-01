@@ -408,6 +408,53 @@ function ArchiveArmory() {
   );
 }
 
+/* Floating 3D Animated Cartoon Robot Companion (NOVA-7 3D Drone) */
+function NovaDrone3D() {
+  const ref = useRef(null);
+  const haloRef = useRef(null);
+
+  useFrame(({ clock }) => {
+    const t = clock.getElapsedTime();
+    if (ref.current) {
+      ref.current.position.x = -3.4 + Math.sin(t * 0.55) * 0.6;
+      ref.current.position.y = 1.6 + Math.sin(t * 1.6) * 0.35;
+      ref.current.rotation.y = Math.sin(t * 0.8) * 0.45;
+    }
+    if (haloRef.current) {
+      haloRef.current.rotation.z = t * 1.8;
+    }
+  });
+
+  return (
+    <group ref={ref} position={[-3.4, 1.6, 1.2]} scale={0.72}>
+      {/* Head capsule */}
+      <mesh>
+        <boxGeometry args={[1.1, 0.85, 0.85]} />
+        <meshStandardMaterial color="#0f172a" metalness={0.8} roughness={0.2} emissive={CYAN} emissiveIntensity={0.25} />
+      </mesh>
+      {/* Glowing cartoon visor eyes */}
+      <mesh position={[-0.24, 0.08, 0.44]}>
+        <sphereGeometry args={[0.11, 16, 16]} />
+        <meshBasicMaterial color={CYAN} toneMapped={false} />
+      </mesh>
+      <mesh position={[0.24, 0.08, 0.44]}>
+        <sphereGeometry args={[0.11, 16, 16]} />
+        <meshBasicMaterial color={CYAN} toneMapped={false} />
+      </mesh>
+      {/* Orbiting golden antenna halo */}
+      <mesh ref={haloRef} position={[0, 0.68, 0]} rotation={[Math.PI / 2, 0, 0]}>
+        <torusGeometry args={[0.42, 0.035, 8, 32]} />
+        <meshBasicMaterial color={GOLD} toneMapped={false} />
+      </mesh>
+      {/* Floating body pod */}
+      <mesh position={[0, -0.72, 0]}>
+        <octahedronGeometry args={[0.38, 1]} />
+        <meshStandardMaterial color={AMBER} emissive={AMBER} emissiveIntensity={1.6} toneMapped={false} />
+      </mesh>
+    </group>
+  );
+}
+
 /* Boot Tunnel of Golden-Cyan Rune Rings */
 function BootTunnel() {
   const ref = useRef(null);
@@ -498,6 +545,7 @@ export default function CinematicWorld3D({
         <ParticleStorm count={particleCount} />
         <Sparkles count={tier === 'ULTRA' ? 120 : 50} scale={18} size={2.2} speed={0.4} color={GOLD} />
         <ShockwaveBurst trigger={clickPulse || fxEvent?.ts} />
+        <NovaDrone3D />
 
         {sector === 'boot' && <BootTunnel />}
         {sector === 'identity' && <IdentitySanctum />}
