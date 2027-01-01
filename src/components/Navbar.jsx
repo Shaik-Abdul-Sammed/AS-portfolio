@@ -31,6 +31,16 @@ export default function Navbar({
   const { profile, resumeUrl } = portfolioData;
   const [time, setTime] = useState(() => formatIST(new Date()));
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrollPct, setScrollPct] = useState(0);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      setScrollPct(Math.min(1, Math.max(0, window.scrollY / max)));
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     const id = setInterval(() => setTime(formatIST(new Date())), 1000);
@@ -125,7 +135,7 @@ export default function Navbar({
               <a
                 key={link.href}
                 href={link.href}
-                className="font-mono-telemetry text-[11px] uppercase tracking-[0.06em]"
+                className="nav-underline font-mono-telemetry text-[11px] uppercase tracking-[0.06em]"
                 style={{ color: 'var(--text-secondary)' }}
               >
                 {link.label}
@@ -145,7 +155,7 @@ export default function Navbar({
             aria-label={`Current time in India Standard Time: ${time}`}
           >
             <span
-              className="h-1.5 w-1.5 rounded-full"
+              className="beacon-ring h-1.5 w-1.5 rounded-full"
               style={{ backgroundColor: 'var(--accent-signal)' }}
               aria-hidden="true"
             />
@@ -272,6 +282,16 @@ export default function Navbar({
           </nav>
         </div>
       )}
+      {/* Hairline scroll progress rail */}
+      <div
+        aria-hidden="true"
+        className="h-[1px] w-full origin-left"
+        style={{
+          backgroundColor: 'var(--accent-signal)',
+          transform: `scaleX(${scrollPct})`,
+          opacity: scrollPct > 0.01 ? 0.85 : 0,
+        }}
+      />
     </header>
   );
 }

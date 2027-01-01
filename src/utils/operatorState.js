@@ -30,6 +30,11 @@ export const ACHIEVEMENTS = [
     label: 'Full Clearance',
     detail: 'Clear all 3 interactive mainframe sectors.',
   },
+  {
+    id: 'overclocked',
+    label: 'Overclocked Operator',
+    detail: 'Unlock the hidden Konami / terminal overclock code.',
+  },
 ];
 
 export const EMPTY_OPERATOR_STATE = {
@@ -54,6 +59,18 @@ export function getOperatorRank(totalScore = 0) {
     }
   }
   return current;
+}
+
+export function getNextRankProgress(totalScore = 0) {
+  const current = getOperatorRank(totalScore);
+  const idx = RANKS.findIndex((r) => r.code === current.code);
+  const next = RANKS[idx + 1];
+  if (!next) {
+    return { current, next: null, pct: 100 };
+  }
+  const span = Math.max(1, next.minScore - current.minScore);
+  const pct = Math.min(100, Math.max(0, Math.round(((totalScore - current.minScore) / span) * 100)));
+  return { current, next, pct };
 }
 
 export function isClearanceVerified(completedMissions = []) {

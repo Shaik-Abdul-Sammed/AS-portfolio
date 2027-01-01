@@ -131,6 +131,151 @@
   border-top: 1px solid var(--border-hairline);
 }
 
+/* Telemetry Motion System (GPU transform/opacity only) */
+@keyframes pulse-beacon {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+
+@keyframes console-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes xp-float {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(0.95);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-28px) scale(1.06);
+  }
+}
+
+@keyframes scan-sweep {
+  from {
+    transform: translateX(-120%);
+  }
+  to {
+    transform: translateX(220%);
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.beacon-ring {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.beacon-ring::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 9999px;
+  background-color: var(--accent-signal);
+  animation: pulse-beacon 2.2s var(--ease-console) infinite;
+  pointer-events: none;
+}
+
+.console-card {
+  position: relative;
+  overflow: hidden;
+  transition:
+    border-color var(--dur-base) var(--ease-console),
+    transform var(--dur-fast) var(--ease-console);
+}
+
+.console-card:hover {
+  border-color: var(--border-strong);
+}
+
+.console-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 1px;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, var(--accent-signal), transparent);
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+
+.console-card:hover::before {
+  animation: scan-sweep 650ms var(--ease-console) forwards;
+}
+
+.console-rise {
+  animation: console-rise var(--dur-enter) var(--ease-console) both;
+}
+
+.console-btn {
+  transition:
+    transform var(--dur-fast) var(--ease-console),
+    border-color var(--dur-fast) var(--ease-console),
+    opacity var(--dur-fast) var(--ease-console);
+}
+
+.console-btn:active {
+  transform: scale(0.97);
+}
+
+.xp-float-badge {
+  animation: xp-float 900ms var(--ease-console) forwards;
+  pointer-events: none;
+}
+
+.toast-banner {
+  animation: toast-in 240ms var(--ease-console) both;
+}
+
+.nav-underline {
+  position: relative;
+}
+
+.nav-underline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 1px;
+  background-color: var(--accent-signal);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-base) var(--ease-console);
+}
+
+.nav-underline:hover::after,
+.nav-underline:focus-visible::after {
+  transform: scaleX(1);
+}
+
 /* Skip link for keyboard navigation */
 .skip-link {
   position: absolute;

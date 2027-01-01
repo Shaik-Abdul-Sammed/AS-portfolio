@@ -115,10 +115,11 @@ export default function Projects() {
             {featuredProjects.map((project, idx) => (
               <article
                 key={project.slug}
-                className="rounded-[8px] border p-6 sm:p-8"
+                className="console-card console-rise rounded-[8px] border p-6 sm:p-8"
                 style={{
                   borderColor: 'var(--border-hairline)',
                   backgroundColor: 'var(--bg-surface)',
+                  animationDelay: `${idx * 70}ms`,
                 }}
               >
                 <div className="mb-6 flex flex-wrap items-start justify-between gap-4 border-b pb-5" style={{ borderColor: 'var(--border-hairline)' }}>

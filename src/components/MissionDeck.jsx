@@ -6,6 +6,7 @@ import {
   RANKS,
   buildDebriefPayload,
   getDailySeedKey,
+  getNextRankProgress,
   getOperatorRank,
   isClearanceVerified,
 } from '../utils/operatorState';
@@ -85,6 +86,7 @@ export default function MissionDeck({
 
   const { profile, resumeUrl } = portfolioData;
   const rank = getOperatorRank(operatorState.totalScore);
+  const rankProgress = getNextRankProgress(operatorState.totalScore);
   const verified = isClearanceVerified(operatorState.completedMissions);
   const completedSet = new Set(operatorState.completedMissions);
   const completionPct = Math.round((completedSet.size / 3) * 100);
@@ -214,6 +216,28 @@ export default function MissionDeck({
         </div>
       </div>
 
+      {/* XP Progress Rail toward next Rank */}
+      <div className="mb-6 rounded-[6px] border px-4 py-2.5" style={{ borderColor: 'var(--border-hairline)', backgroundColor: 'var(--bg-surface)' }}>
+        <div className="font-mono-telemetry mb-1.5 flex items-center justify-between text-[10px] uppercase tracking-[0.06em]">
+          <span style={{ color: 'var(--text-secondary)' }}>
+            {rank.code} · {rank.label}
+          </span>
+          <span style={{ color: 'var(--accent-signal)' }}>
+            {rankProgress.next ? `Next: ${rankProgress.next.code} (${rankProgress.next.minScore} XP)` : 'MAX CLEARANCE'} · {rankProgress.pct}%
+          </span>
+        </div>
+        <div className="h-1.5 w-full overflow-hidden rounded-full" style={{ backgroundColor: 'var(--bg-elevated)' }}>
+          <div
+            className="h-full rounded-full"
+            style={{
+              width: `${rankProgress.pct}%`,
+              backgroundColor: 'var(--accent-signal)',
+              transition: 'width 420ms cubic-bezier(0.22, 1, 0.36, 1)',
+            }}
+          />
+        </div>
+      </div>
+
       {/* 5-Sector Interactive Map */}
       <div
         role="tablist"
@@ -230,7 +254,7 @@ export default function MissionDeck({
               role="tab"
               aria-selected={active}
               onClick={() => selectNode(node.id, idx)}
-              className="rounded-[6px] border p-3.5 text-left transition-colors"
+              className="console-card console-btn rounded-[6px] border p-3.5 text-left transition-colors"
               style={{
                 borderColor: active ? 'var(--accent-signal)' : 'var(--border-hairline)',
                 backgroundColor: active ? 'var(--accent-signal-tint)' : 'var(--bg-surface)',

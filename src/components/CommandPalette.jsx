@@ -21,6 +21,7 @@ export default function CommandPalette({
   onOpenHud,
   onToggleAudio,
   onToggleTheme,
+  onUnlockOverclock,
   onResetProgress,
   audioEnabled = false,
 }) {
@@ -103,7 +104,12 @@ export default function CommandPalette({
     setQuery('');
 
     if (cmd === 'help') {
-      pushLog('Commands: help | scan | sector 1..5 | deploy | contact | hud | audio | theme | reset');
+      pushLog('Commands: help | scan | sector 1..5 | deploy | contact | hud | audio | theme | overclock | reset');
+      return;
+    }
+    if (cmd === 'overclock' && onUnlockOverclock) {
+      onUnlockOverclock();
+      pushLog('OVERCLOCK PROTOCOL ACTIVE: Secret Operator badge unlocked.');
       return;
     }
     if (cmd === 'theme' && onToggleTheme) {

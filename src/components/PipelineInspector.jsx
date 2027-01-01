@@ -723,8 +723,15 @@ export default function PipelineInspector({ onComplete, audioEnabled = false, em
                           {feedback.headline}
                         </span>
                         {feedback.correct && (
-                          <span style={{ color: 'var(--accent-signal)' }}>
+                          <span className="relative inline-flex items-center" style={{ color: 'var(--accent-signal)' }}>
                             +{feedback.points} pts {feedback.multiplier > 1 ? `(${feedback.multiplier}x)` : ''}
+                            <span
+                              key={`${eventIdx}-${feedback.points}`}
+                              className="xp-float-badge absolute -top-5 right-0 text-[10px] font-semibold whitespace-nowrap"
+                              aria-hidden="true"
+                            >
+                              +{feedback.points} XP
+                            </span>
                           </span>
                         )}
                       </div>

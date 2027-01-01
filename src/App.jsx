@@ -54,10 +54,30 @@ export default function App() {
   const [activeNode, setActiveNode] = useState('identity');
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [operatorState, setOperatorState] = useState(loadOperatorState);
+  const [toastMsg, setToastMsg] = useState('');
   const [theme, setTheme] = useState(() => {
     if (typeof document === 'undefined') return 'dark';
     return document.documentElement.getAttribute('data-theme') || 'dark';
   });
+
+  const showToast = (msg) => {
+    setToastMsg(msg);
+    setTimeout(() => setToastMsg((prev) => (prev === msg ? '' : prev)), 3200);
+  };
+
+  const handleUnlockOverclock = () => {
+    setOperatorState((prev) => {
+      if (prev.achievements?.includes('overclocked')) return prev;
+      const next = {
+        ...prev,
+        achievements: [...(prev.achievements || []), 'overclocked'],
+      };
+      saveOperatorState(next);
+      return next;
+    });
+    playBlip('rankup', operatorState.audioEnabled);
+    showToast('OVERCLOCKED OPERATOR UNLOCKED');
+  };
 
   const handleToggleTheme = () => {
     const next = theme === 'dark' ? 'light' : 'dark';
@@ -105,13 +125,19 @@ export default function App() {
       saveOperatorState(next);
       if (nextRank !== prevRank) {
         playBlip('rankup', prev.audioEnabled);
+        showToast(`Rank Up: ${nextRank} ${getOperatorRank(next.totalScore).label}`);
+      } else {
+        showToast(`Sector Cleared: ${missionId.toUpperCase()} (${score} pts)`);
       }
       return next;
     });
   };
 
-  // Global keyboard shortcuts: Ctrl+K / "/" opens Command Palette, "H" jumps to Recruiter HUD
+  // Global keyboard shortcuts: Ctrl+K / "/", "H" for Recruiter HUD, and Konami code
   useEffect(() => {
+    const konami = ['arrowup', 'arrowup', 'arrowdown', 'arrowdown', 'arrowleft', 'arrowright', 'arrowleft', 'arrowright', 'b', 'a'];
+    let buffer = [];
+
     const onKeyDown = (e) => {
       const tag = e.target?.tagName;
       const isTyping =
@@ -131,6 +157,14 @@ export default function App() {
         return;
       }
       if (isTyping || paletteOpen) return;
+
+      buffer.push(e.key.toLowerCase());
+      if (buffer.length > konami.length) buffer.shift();
+      if (buffer.length === konami.length && konami.every((k, i) => k === buffer[i])) {
+        buffer = [];
+        handleUnlockOverclock();
+        return;
+      }
 
       if (e.key === '/') {
         e.preventDefault();
@@ -211,11 +245,27 @@ export default function App() {
                 onOpenHud={() => handleModeChange('hud')}
                 onToggleAudio={handleToggleAudio}
                 onToggleTheme={handleToggleTheme}
+                onUnlockOverclock={handleUnlockOverclock}
                 onResetProgress={handleResetProgress}
                 audioEnabled={operatorState.audioEnabled}
               />
             </Suspense>
           </ErrorBoundary>
+        )}
+
+        {toastMsg && (
+          <div
+            role="status"
+            aria-live="polite"
+            className="toast-banner font-mono-telemetry fixed right-4 bottom-4 z-[90] rounded-[6px] border px-4 py-2.5 text-xs uppercase tracking-[0.06em]"
+            style={{
+              borderColor: 'var(--accent-signal)',
+              backgroundColor: 'var(--bg-surface)',
+              color: 'var(--accent-signal)',
+            }}
+          >
+            {toastMsg}
+          </div>
         )}
       </div>
     </MotionConfig>
