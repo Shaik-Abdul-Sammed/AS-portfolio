@@ -127,6 +127,19 @@ export default function VoiceAssistant({ onNavigateOs }) {
   }, [messages, open]);
 
   useEffect(() => {
+    return () => {
+      try {
+        recRef.current?.stop();
+      } catch {
+        // Ignore stop errors on unmount
+      }
+      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+    };
+  }, []);
+
+  useEffect(() => {
     if (!open) return undefined;
     const onKey = (e) => {
       if (e.key === 'Escape') setOpen(false);

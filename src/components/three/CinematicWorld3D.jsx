@@ -506,6 +506,8 @@ export default function CinematicWorld3D({
 }) {
   const [clickPulse, setClickPulse] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [contextLost, setContextLost] = useState(false);
+  const chromaOffset = useMemo(() => new THREE.Vector2(0.0008, 0.0008), []);
 
   useEffect(() => {
     const onVis = () => setPaused(document.visibilityState !== 'visible');
@@ -518,7 +520,7 @@ export default function CinematicWorld3D({
     };
   }, []);
 
-  if (tier === 'LITE') return null;
+  if (tier === 'LITE' || contextLost) return null;
 
   const particleCount = tier === 'ULTRA' ? 1800 : 750;
   const dpr = tier === 'ULTRA' ? [1, 1.8] : [1, 1.35];
@@ -533,6 +535,12 @@ export default function CinematicWorld3D({
         dpr={dpr}
         frameloop={paused ? 'never' : 'always'}
         gl={{ antialias: tier === 'ULTRA', powerPreference: 'high-performance' }}
+        onCreated={({ gl }) => {
+          gl.domElement.addEventListener('webglcontextlost', (e) => {
+            e.preventDefault();
+            setContextLost(true);
+          });
+        }}
       >
         <color attach="background" args={['#04060a']} />
         <fog attach="fog" args={['#04060a', 10, 34]} />
@@ -566,7 +574,7 @@ export default function CinematicWorld3D({
           {tier === 'ULTRA' && (
             <ChromaticAberration
               blendFunction={BlendFunction.NORMAL}
-              offset={[0.0008, 0.0008]}
+              offset={chromaOffset}
             />
           )}
         </EffectComposer>

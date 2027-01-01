@@ -30,7 +30,9 @@ export function getBrowserQualityTier() {
   let webgl2 = false;
   try {
     const canvas = document.createElement('canvas');
-    webgl2 = Boolean(canvas.getContext('webgl2'));
+    const gl = canvas.getContext('webgl2');
+    webgl2 = Boolean(gl);
+    gl?.getExtension('WEBGL_lose_context')?.loseContext();
   } catch {
     webgl2 = false;
   }

@@ -16,6 +16,9 @@ export default class ErrorBoundary extends React.Component {
 
   render() {
     if (this.state.hasError) {
+      if ('fallback' in this.props) {
+        return this.props.fallback;
+      }
       return (
         <section className="section-rule py-16">
           <div className="container-console">

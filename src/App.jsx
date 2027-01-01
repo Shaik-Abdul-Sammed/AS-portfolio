@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useState } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
@@ -24,6 +24,7 @@ const PipelineInspector = lazy(() => import('./components/PipelineInspector'));
 const MissionDeck = lazy(() => import('./components/MissionDeck'));
 const CommandPalette = lazy(() => import('./components/CommandPalette'));
 const VoiceAssistant = lazy(() => import('./components/VoiceAssistant'));
+const WeddingCardResume = lazy(() => import('./components/WeddingCardResume'));
 
 const NODE_INDEX = {
   identity: 0,
@@ -56,6 +57,7 @@ export default function App() {
   const [mode, setMode] = useState('hud');
   const [activeNode, setActiveNode] = useState('identity');
   const [paletteOpen, setPaletteOpen] = useState(false);
+  const [weddingCardOpen, setWeddingCardOpen] = useState(false);
   const [fxEvent, setFxEvent] = useState(null);
   const [operatorState, setOperatorState] = useState(loadOperatorState);
   const [toastMsg, setToastMsg] = useState('');
@@ -64,7 +66,7 @@ export default function App() {
     return document.documentElement.getAttribute('data-theme') || 'dark';
   });
 
-  const cinematicTier = getCinematicTier(getBrowserQualityTier());
+  const cinematicTier = useMemo(() => getCinematicTier(getBrowserQualityTier()), []);
   const activeSector = mode === 'os' ? activeNode : 'identity';
 
   const showToast = (msg) => {
@@ -198,7 +200,7 @@ export default function App() {
         {cinematicTier === 'LITE' || theme === 'light' ? (
           <TelemetryCanvas activeIndex={NODE_INDEX[activeNode] ?? 0} />
         ) : (
-          <ErrorBoundary fallbackMessage="">
+          <ErrorBoundary fallback={<TelemetryCanvas activeIndex={NODE_INDEX[activeNode] ?? 0} />}>
             <Suspense fallback={<TelemetryCanvas activeIndex={NODE_INDEX[activeNode] ?? 0} />}>
               <CinematicWorld3D
                 sector={activeSector}
@@ -226,7 +228,10 @@ export default function App() {
         <main id="main-content" className="relative z-10">
           {mode === 'hud' ? (
             <>
-              <Hero onEnterOs={() => handleModeChange('os')} />
+              <Hero
+                onEnterOs={() => handleModeChange('os')}
+                onOpenWeddingCard={() => setWeddingCardOpen(true)}
+              />
               <Projects />
               <ErrorBoundary fallbackMessage="The interactive security game could not load. Check your connection and retry.">
                 <Suspense fallback={<SectionFallback label="interactive security game" />}>
@@ -261,11 +266,22 @@ export default function App() {
 
         <Footer />
 
-        <ErrorBoundary fallbackMessage="">
+        <ErrorBoundary fallback={null}>
           <Suspense fallback={null}>
             <VoiceAssistant onNavigateOs={() => handleModeChange('os')} />
           </Suspense>
         </ErrorBoundary>
+
+        {weddingCardOpen && (
+          <ErrorBoundary fallback={null}>
+            <Suspense fallback={null}>
+              <WeddingCardResume
+                open={weddingCardOpen}
+                onClose={() => setWeddingCardOpen(false)}
+              />
+            </Suspense>
+          </ErrorBoundary>
+        )}
 
         {paletteOpen && (
           <ErrorBoundary fallbackMessage="Command palette failed to open.">

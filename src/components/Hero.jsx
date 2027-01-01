@@ -59,7 +59,7 @@ function useScrambleText(target, active = true) {
   return text;
 }
 
-export default function Hero({ onEnterOs, compact = false }) {
+export default function Hero({ onEnterOs, onOpenWeddingCard, compact = false }) {
   const { profile, resumeUrl, githubUser } = portfolioData;
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
@@ -225,6 +225,21 @@ export default function Hero({ onEnterOs, compact = false }) {
                 <FileText size={15} aria-hidden="true" />
                 Resume (PDF)
               </a>
+            )}
+            {onOpenWeddingCard && (
+              <button
+                type="button"
+                onClick={onOpenWeddingCard}
+                className="console-btn font-mono-telemetry inline-flex items-center gap-2 rounded-[4px] border px-3.5 py-2.5 text-xs uppercase tracking-[0.05em]"
+                style={{
+                  borderColor: '#fbbf24',
+                  backgroundColor: 'rgba(251, 191, 36, 0.08)',
+                  color: '#fbbf24',
+                }}
+              >
+                <FileText size={14} aria-hidden="true" />
+                Royal Card
+              </button>
             )}
           </div>
 
