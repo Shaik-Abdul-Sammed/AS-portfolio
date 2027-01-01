@@ -11,6 +11,7 @@ import {
   isClearanceVerified,
 } from '../utils/operatorState';
 import { playBlip } from '../utils/synthAudio';
+import { getBrowserQualityTier } from '../utils/qualityTier';
 import Hero from './Hero';
 import Projects from './Projects';
 import Experience from './Experience';
@@ -63,6 +64,7 @@ export default function MissionDeck({
   });
   const [bootLine, setBootLine] = useState(1);
   const [shareStatus, setShareStatus] = useState('');
+  const qualityTier = getBrowserQualityTier();
 
   const handleShareDebrief = async () => {
     const text = buildDebriefPayload(operatorState, portfolioData.profile.name);
@@ -182,6 +184,12 @@ export default function MissionDeck({
           <span style={{ color: 'var(--text-secondary)' }}>
             {completionPct}% cleared
           </span>
+          <span
+            className="rounded-[3px] border px-1.5 py-0.5 text-[10px]"
+            style={{ borderColor: 'var(--border-hairline)', color: 'var(--text-muted)' }}
+          >
+            TIER: {qualityTier}
+          </span>
         </div>
 
         <div className="flex flex-wrap items-center gap-2 font-mono-telemetry text-[11px]">
@@ -238,11 +246,11 @@ export default function MissionDeck({
         </div>
       </div>
 
-      {/* 5-Sector Interactive Map */}
+      {/* 5-Sector Interactive Spatial Chamber */}
       <div
         role="tablist"
         aria-label="Mainframe campaign sectors"
-        className="mb-6 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5"
+        className="spatial-chamber mb-6 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5"
       >
         {DECK_NODES.map((node, idx) => {
           const active = activeNode === node.id;
@@ -254,7 +262,7 @@ export default function MissionDeck({
               role="tab"
               aria-selected={active}
               onClick={() => selectNode(node.id, idx)}
-              className="console-card console-btn rounded-[6px] border p-3.5 text-left transition-colors"
+              className="spatial-slab console-card console-btn rounded-[6px] border p-3.5 text-left transition-colors"
               style={{
                 borderColor: active ? 'var(--accent-signal)' : 'var(--border-hairline)',
                 backgroundColor: active ? 'var(--accent-signal-tint)' : 'var(--bg-surface)',

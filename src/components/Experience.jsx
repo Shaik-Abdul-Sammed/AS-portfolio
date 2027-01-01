@@ -181,9 +181,58 @@ export default function Experience() {
             </ul>
           </div>
         )}
+
+        {/* Currently Upskilling / Next */}
+        {profile.upskilling?.length > 0 && (
+          <div className="mt-8 rounded-[8px] border p-5" style={{ borderColor: 'var(--border-hairline)', backgroundColor: 'var(--bg-surface)' }}>
+            <h3 className="font-mono-telemetry mb-2 text-[11px] uppercase tracking-[0.08em]" style={{ color: 'var(--text-muted)' }}>
+              Currently Upskilling / Next
+            </h3>
+            <p className="mb-3 text-xs" style={{ color: 'var(--text-secondary)' }}>
+              Listed separately from verified repo proof — actively building fluency next:
+            </p>
+            <ul className="flex flex-wrap gap-1.5">
+              {profile.upskilling.map((item) => (
+                <li
+                  key={item}
+                  className="font-mono-telemetry rounded-[4px] border border-dashed px-2.5 py-1 text-[11px]"
+                  style={{ borderColor: 'var(--border-strong)', color: 'var(--text-muted)' }}
+                >
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
           </div>
         </div>
       </div>
+
+      {/* Target Roles / Capability Matrix */}
+      {profile.targetRoles?.length > 0 && (
+        <div className="container-console mt-12">
+          <h3 className="font-mono-telemetry mb-4 text-xs uppercase tracking-[0.08em]" style={{ color: 'var(--text-muted)' }}>
+            Target Roles &amp; Capability Matrix
+          </h3>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {profile.targetRoles.map((item) => (
+              <div
+                key={item.role}
+                className="console-card rounded-[6px] border p-4"
+                style={{ borderColor: 'var(--border-hairline)', backgroundColor: 'var(--bg-surface)' }}
+              >
+                <div className="text-sm font-semibold" style={{ color: 'var(--text-primary)' }}>
+                  {item.role}
+                </div>
+                <p className="mt-1 text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                  {item.focus}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
     </section>
   );
 }

@@ -1,5 +1,5 @@
 {
-  "synced_at": "2027-01-01T04:11:32.423Z",
+  "synced_at": "2027-01-01T04:48:56.697Z",
   "user": {
     "login": "Shaik-Abdul-Sammed",
     "name": "Shaik Abdul Sammed",
@@ -9,6 +9,21 @@
     "bio": "CS28"
   },
   "repos": [
+    {
+      "slug": "AS-portfolio",
+      "name": "AS-portfolio",
+      "description": "Professional portfolio website for Shaik Abdul Sammed, built with modern React tooling and focused on performance, analytics, and a polished user experience.",
+      "html_url": "https://github.com/Shaik-Abdul-Sammed/AS-portfolio",
+      "language": "JavaScript",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "pushed_at": "2027-01-01T04:42:51Z",
+      "homepage": "https://shaik-abdul-sammed.github.io/AS-portfolio/",
+      "topics": [
+        "node-js",
+        "reactjs"
+      ]
+    },
     {
       "slug": "Shaik-Abdul-Sammed",
       "name": "Shaik-Abdul-Sammed",
@@ -300,21 +315,6 @@
         "nodejs",
         "reactjs",
         "typescript"
-      ]
-    },
-    {
-      "slug": "AS-portfolio",
-      "name": "AS-portfolio",
-      "description": "Professional portfolio website for Shaik Abdul Sammed, built with modern React tooling and focused on performance, analytics, and a polished user experience.",
-      "html_url": "https://github.com/Shaik-Abdul-Sammed/AS-portfolio",
-      "language": "JavaScript",
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "pushed_at": "2026-06-06T20:51:34Z",
-      "homepage": "https://shaik-abdul-sammed.github.io/AS-portfolio/",
-      "topics": [
-        "node-js",
-        "reactjs"
       ]
     },
     {

@@ -632,7 +632,7 @@ export default function PipelineInspector({ onComplete, audioEnabled = false, em
                   </div>
                 </div>
               ) : (
-                <div className="p-5 sm:p-6 space-y-5">
+                <div className={`p-5 sm:p-6 space-y-5 ${showClues ? 'braindance-overlay' : ''}`}>
                   {/* Event Header */}
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
@@ -716,7 +716,7 @@ export default function PipelineInspector({ onComplete, audioEnabled = false, em
                     >
                       <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2 font-mono-telemetry text-xs font-medium">
                         <span
-                          className="inline-flex items-center gap-1.5 uppercase tracking-[0.06em]"
+                          className={`inline-flex items-center gap-1.5 uppercase tracking-[0.06em] ${!feedback.correct ? 'anomaly-glitch' : ''}`}
                           style={{ color: feedback.correct ? 'var(--accent-signal)' : 'var(--accent-alert)' }}
                         >
                           {feedback.correct ? <CheckCircle2 size={15} aria-hidden="true" /> : <AlertTriangle size={15} aria-hidden="true" />}

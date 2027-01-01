@@ -3,11 +3,13 @@ import {
   EMPTY_OPERATOR_STATE,
   buildDebriefPayload,
   getDailySeedKey,
+  getNextRankProgress,
   getOperatorRank,
   isClearanceVerified,
   recordMissionResult,
   seededShuffle,
 } from '../utils/operatorState';
+import { detectQualityTier } from '../utils/qualityTier';
 
 describe('Operator OS Progression & Scoring', () => {
   it('computes operator ranks from total XP accurately', () => {
@@ -79,5 +81,19 @@ describe('Operator OS Progression & Scoring', () => {
     expect(text).toContain('L2 Security Engineer');
     expect(text).toContain('Total XP: 420');
     expect(text).toContain('https://shaik-abdul-sammed.github.io/AS-portfolio/');
+  });
+
+  it('selects quality tier accurately and respects reduced motion', () => {
+    expect(detectQualityTier({ reducedMotion: true, webgl2: true, hardwareConcurrency: 8 })).toBe('LOW');
+    expect(detectQualityTier({ reducedMotion: false, webgl2: true, hardwareConcurrency: 8 })).toBe('HIGH');
+    expect(detectQualityTier({ reducedMotion: false, webgl2: false, hardwareConcurrency: 4 })).toBe('MEDIUM');
+    expect(detectQualityTier({ reducedMotion: false, webgl2: true, hardwareConcurrency: 2 })).toBe('MEDIUM');
+  });
+
+  it('computes progress percentage toward the next rank', () => {
+    expect(getNextRankProgress(0).pct).toBe(0);
+    expect(getNextRankProgress(150).pct).toBe(50);
+    expect(getNextRankProgress(1200).next).toBeNull();
+    expect(getNextRankProgress(1200).pct).toBe(100);
   });
 });

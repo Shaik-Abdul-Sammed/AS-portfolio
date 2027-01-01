@@ -105,4 +105,13 @@ export const profile = {
       items: ['Linux', 'Git / Version Control', 'GitHub Actions', 'Docker', 'Catalyst', 'SDLC'],
     },
   ],
+  targetRoles: [
+    { role: 'MLOps & AI Platform', focus: 'Pipeline automation, anomaly scoring, Dockerized inference' },
+    { role: 'Cloud / DevOps Associate', focus: 'CI/CD workflows, GitHub Actions, Linux, containerization' },
+    { role: 'Junior AI/ML Engineer', focus: 'Anomaly detection (Zetheta), Scikit-learn, FastAPI services' },
+    { role: 'DevSecOps / Cloud Security', focus: 'Supply-chain checks (DEVOPS-Shield), AST scanning (Vedascan-AI)' },
+    { role: 'Python Backend Engineer', focus: 'FastAPI, REST APIs, PostgreSQL, MySQL' },
+    { role: 'Forward Deployed Engineer', focus: 'Rapid prototyping across web, mobile PWA, and ML systems' },
+  ],
+  upskilling: ['Pandas', 'NumPy', 'MLflow', 'Airflow', 'Terraform', 'Grafana', 'RAG'],
 };

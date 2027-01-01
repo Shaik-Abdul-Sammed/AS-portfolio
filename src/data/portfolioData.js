@@ -9,6 +9,7 @@ export const SECONDARY = [
   'Vedascan-AI',
   'FINFOLIO',
   'Sentinel-A',
+  'GridSense',
   'GitFolioScore',
   'cropyield-pro',
 ];
@@ -144,6 +145,18 @@ const editorialProjects = {
     stack: ['TypeScript', 'ML', 'Weather & Soil Data'],
     proofLabel: 'Source & docs on GitHub',
     proofUrl: `${repoUrl('cropyield-pro')}#readme`,
+    demoVideoUrl: null,
+  },
+  GridSense: {
+    title: 'GridSense',
+    domain: 'Systems / ML',
+    problem:
+      'Distributed microgrids lack accessible interfaces combining load forecasting, diagnostics, and dispatch planning.',
+    built:
+      'An energy management prototype integrating ML load forecasting, Python services, and a Vite/React operational interface.',
+    stack: ['JavaScript', 'Python', 'React', 'Vite', 'Catalyst'],
+    proofLabel: 'Source & docs on GitHub',
+    proofUrl: `${repoUrl('GridSense')}#readme`,
     demoVideoUrl: null,
   },
 };

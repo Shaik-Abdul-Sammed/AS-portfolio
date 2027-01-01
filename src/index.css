@@ -356,6 +356,49 @@
   box-shadow: 0 0 0 1px var(--accent-signal), 0 0 32px -4px var(--accent-signal);
 }
 
+/* Spatial 3D Chamber, Braindance Inspect Scanline & Amber Anomaly Shift */
+.spatial-chamber {
+  perspective: 1100px;
+  transform-style: preserve-3d;
+}
+
+.spatial-slab {
+  transform: translateZ(0);
+  transition:
+    transform var(--dur-base) var(--ease-console),
+    border-color var(--dur-base) var(--ease-console);
+}
+
+.spatial-slab:hover {
+  transform: translateY(-3px) rotateX(2deg) translateZ(6px);
+}
+
+.braindance-overlay {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(34, 211, 238, 0.04) 0px,
+    rgba(34, 211, 238, 0.04) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+}
+
+@keyframes anomaly-shift {
+  0%, 100% {
+    text-shadow: none;
+  }
+  25% {
+    text-shadow: -1.5px 0 rgba(245, 158, 11, 0.65), 1.5px 0 rgba(34, 211, 238, 0.35);
+  }
+  50% {
+    text-shadow: 1px 0 rgba(245, 158, 11, 0.5);
+  }
+}
+
+.anomaly-glitch {
+  animation: anomaly-shift 320ms var(--ease-console) 1;
+}
+
 /* Skip link for keyboard navigation */
 .skip-link {
   position: absolute;

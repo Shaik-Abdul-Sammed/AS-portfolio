@@ -1,12 +1,12 @@
-import { useState, useMemo } from 'react';
-import { ArrowUpRight, CheckCircle2, AlertTriangle, RotateCcw } from 'lucide-react';
+import { useEffect, useState, useMemo, useRef } from 'react';
+import { ArrowUpRight, CheckCircle2, AlertTriangle, RotateCcw, Pause, Play } from 'lucide-react';
 import { repoUrl } from '../../data/portfolioData';
 import { playBlip } from '../../utils/synthAudio';
 
 /**
- * Mission 03: CRIMENEXUS // Link Analysis Inspector
- * Pure SVG interactive knowledge-graph puzzle tied to CRIMENEXUS repo.
- * Toggle telemetry layers (CDR, Banking, ANPR, IoT) and identify the highest-risk cluster.
+ * Sector 03: CRIMENEXUS 3D // Rotatable Multi-Source Link Analysis Graph
+ * True 3D vec3 projection (mouse/touch drag + arrow keys + auto-orbit toggle).
+ * Toggle telemetry layers (CDR, Banking, ANPR, IoT) and isolate the highest-risk cluster.
  * All data is synthetic walkthrough telemetry.
  */
 
@@ -17,16 +17,16 @@ const LAYERS = [
   { id: 'iot', label: 'IoT / CCTV' },
 ];
 
-const NODES = [
-  { id: 'A1', label: 'Tower-04', cluster: 'north', x: 95, y: 70 },
-  { id: 'A2', label: 'SIM-882', cluster: 'north', x: 185, y: 55 },
-  { id: 'A3', label: 'Acct-19F', cluster: 'north', x: 145, y: 145 },
-  { id: 'B1', label: 'Node-X1', cluster: 'corridor', x: 355, y: 65 },
-  { id: 'B2', label: 'Mule-09', cluster: 'corridor', x: 465, y: 60 },
-  { id: 'B3', label: 'Veh-AP09', cluster: 'corridor', x: 390, y: 165 },
-  { id: 'B4', label: 'SIM-404', cluster: 'corridor', x: 505, y: 155 },
-  { id: 'C1', label: 'Shop-12', cluster: 'south', x: 255, y: 235 },
-  { id: 'C2', label: 'Cam-07', cluster: 'south', x: 375, y: 250 },
+const NODES_3D = [
+  { id: 'A1', label: 'Tower-04', cluster: 'north', x: -1.45, y: -0.45, z: -0.35 },
+  { id: 'A2', label: 'SIM-882', cluster: 'north', x: -0.95, y: -0.65, z: 0.45 },
+  { id: 'A3', label: 'Acct-19F', cluster: 'north', x: -1.15, y: 0.25, z: -0.1 },
+  { id: 'B1', label: 'Node-X1', cluster: 'corridor', x: 0.45, y: -0.55, z: 0.25 },
+  { id: 'B2', label: 'Mule-09', cluster: 'corridor', x: 1.25, y: -0.45, z: -0.45 },
+  { id: 'B3', label: 'Veh-AP09', cluster: 'corridor', x: 0.72, y: 0.35, z: 0.55 },
+  { id: 'B4', label: 'SIM-404', cluster: 'corridor', x: 1.4, y: 0.28, z: 0.15 },
+  { id: 'C1', label: 'Shop-12', cluster: 'south', x: -0.35, y: 0.78, z: -0.5 },
+  { id: 'C2', label: 'Cam-07', cluster: 'south', x: 0.32, y: 0.85, z: -0.25 },
 ];
 
 const EDGES = [
@@ -42,37 +42,77 @@ const EDGES = [
 ];
 
 const CLUSTERS = [
-  {
-    id: 'north',
-    label: 'Cluster A · Tower-04 Ring',
-    detail: '2 links across CDR and Banking. Standard retail pattern with no ANPR or IoT corroboration.',
-    risk: 'LOW',
-  },
-  {
-    id: 'corridor',
-    label: 'Cluster B · Corridor Syndicate',
-    detail: '5 cross-layer links spanning all 4 telemetry sources (CDR, Banking, ANPR, IoT). Highest convergence.',
-    risk: 'HIGH',
-  },
-  {
-    id: 'south',
-    label: 'Cluster C · South Perimeter',
-    detail: 'Isolated CCTV proximity edge with single transient vehicle overlap.',
-    risk: 'MODERATE',
-  },
+  { id: 'north', label: 'Cluster A · Tower-04 Ring' },
+  { id: 'corridor', label: 'Cluster B · Corridor Syndicate' },
+  { id: 'south', label: 'Cluster C · South Perimeter' },
 ];
+
+function project3D(p, rotX, rotY) {
+  const cy = Math.cos(rotY);
+  const sy = Math.sin(rotY);
+  const cx = Math.cos(rotX);
+  const sx = Math.sin(rotX);
+  const x1 = p.x * cy + p.z * sy;
+  const z1 = -p.x * sy + p.z * cy;
+  const y2 = p.y * cx - z1 * sx;
+  const z2 = p.y * sx + z1 * cx;
+  const fov = 340;
+  const depth = 3.7 + z2;
+  const scale = fov / Math.max(1.2, depth);
+  return {
+    x: 295 + x1 * scale,
+    y: 145 + y2 * scale,
+    z: z2,
+    r: Math.max(5.5, Math.min(11, scale * 0.085)),
+  };
+}
 
 export default function CrimeNexusMission({ onComplete, audioEnabled = false }) {
   const [activeLayers, setActiveLayers] = useState(['cdr', 'bank']);
   const [selectedCluster, setSelectedCluster] = useState(null);
   const [result, setResult] = useState(null);
+  const [rot, setRot] = useState({ x: 0.18, y: 0.25 });
+  const [autoOrbit, setAutoOrbit] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    return !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  });
+  const dragRef = useRef(null);
 
-  const nodeMap = useMemo(() => new Map(NODES.map((n) => [n.id, n])), []);
+  useEffect(() => {
+    if (!autoOrbit) return undefined;
+    let rafId = null;
+    const tick = () => {
+      setRot((prev) => ({ x: prev.x, y: prev.y + 0.0045 }));
+      rafId = requestAnimationFrame(tick);
+    };
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, [autoOrbit]);
+
+  const projectedMap = useMemo(() => {
+    const map = new Map();
+    for (const n of NODES_3D) {
+      map.set(n.id, { ...n, ...project3D(n, rot.x, rot.y) });
+    }
+    return map;
+  }, [rot]);
 
   const visibleEdges = useMemo(
     () => EDGES.filter((e) => activeLayers.includes(e.layer)),
     [activeLayers]
   );
+
+  const clusterScores = useMemo(() => {
+    const counts = { north: 0, corridor: 0, south: 0 };
+    for (const edge of visibleEdges) {
+      const a = projectedMap.get(edge.from);
+      const b = projectedMap.get(edge.to);
+      if (a && b && a.cluster === b.cluster) {
+        counts[a.cluster] += edge.weight;
+      }
+    }
+    return counts;
+  }, [visibleEdges, projectedMap]);
 
   const toggleLayer = (id) => {
     playBlip('tap', audioEnabled);
@@ -81,17 +121,24 @@ export default function CrimeNexusMission({ onComplete, audioEnabled = false }) 
     );
   };
 
-  const clusterScores = useMemo(() => {
-    const counts = { north: 0, corridor: 0, south: 0 };
-    for (const edge of visibleEdges) {
-      const a = nodeMap.get(edge.from);
-      const b = nodeMap.get(edge.to);
-      if (a && b && a.cluster === b.cluster) {
-        counts[a.cluster] += edge.weight;
-      }
-    }
-    return counts;
-  }, [visibleEdges, nodeMap]);
+  const handlePointerDown = (e) => {
+    dragRef.current = { x: e.clientX, y: e.clientY, rx: rot.x, ry: rot.y };
+  };
+
+  const handlePointerMove = (e) => {
+    if (!dragRef.current) return;
+    const dx = e.clientX - dragRef.current.x;
+    const dy = e.clientY - dragRef.current.y;
+    setAutoOrbit(false);
+    setRot({
+      x: Math.max(-0.9, Math.min(0.9, dragRef.current.rx + dy * 0.007)),
+      y: dragRef.current.ry + dx * 0.008,
+    });
+  };
+
+  const handlePointerUp = () => {
+    dragRef.current = null;
+  };
 
   const submitCluster = () => {
     if (!selectedCluster) return;
@@ -111,43 +158,62 @@ export default function CrimeNexusMission({ onComplete, audioEnabled = false }) 
         : 'Enable all 4 telemetry layers to spot the 5-edge convergence in Cluster B (Corridor Syndicate).',
     });
 
-    if (isCorrect && onComplete) {
-      onComplete(earned);
-    }
+    if (isCorrect && onComplete) onComplete(earned);
   };
 
   const reset = () => {
     setSelectedCluster(null);
     setResult(null);
     setActiveLayers(['cdr', 'bank']);
+    setRot({ x: 0.18, y: 0.25 });
   };
+
+  const sortedNodes = useMemo(
+    () => Array.from(projectedMap.values()).sort((a, b) => b.z - a.z),
+    [projectedMap]
+  );
 
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <p className="font-mono-telemetry mb-1 text-[11px] uppercase tracking-[0.08em]" style={{ color: 'var(--accent-signal)' }}>
-            Mission 03 // Link Analysis
+            Sector 03 // 3D Link Analysis
           </p>
           <h3 className="text-xl font-bold" style={{ color: 'var(--text-primary)' }}>
-            CRIMENEXUS — Multi-Source Cluster Detection
+            CRIMENEXUS 3D — Multi-Source Cluster Detection
           </h3>
           <p className="mt-1 max-w-[60ch] text-sm" style={{ color: 'var(--text-secondary)' }}>
-            Toggle telemetry layers to fuse isolated records, then flag the highest-risk syndicate cluster.{' '}
+            Drag or use arrows to orbit the 3D syndicate graph, toggle telemetry layers, and flag the highest-risk cluster.{' '}
             <span style={{ color: 'var(--text-muted)' }}>Synthetic walkthrough data.</span>
           </p>
         </div>
 
-        <a
-          href={repoUrl('CRIMENEXUS')}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="font-mono-telemetry inline-flex items-center gap-1 text-xs underline-offset-4 hover:underline"
-          style={{ color: 'var(--accent-signal)' }}
-        >
-          CRIMENEXUS repo
-          <ArrowUpRight size={13} aria-hidden="true" />
-        </a>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setAutoOrbit((v) => !v)}
+            className="font-mono-telemetry inline-flex items-center gap-1.5 rounded-[4px] border px-2.5 py-1 text-[11px] uppercase"
+            style={{
+              borderColor: autoOrbit ? 'var(--accent-signal)' : 'var(--border-hairline)',
+              color: autoOrbit ? 'var(--accent-signal)' : 'var(--text-secondary)',
+              backgroundColor: 'var(--bg-canvas)',
+            }}
+          >
+            {autoOrbit ? <Pause size={12} aria-hidden="true" /> : <Play size={12} aria-hidden="true" />}
+            {autoOrbit ? 'Orbit On' : 'Orbit Off'}
+          </button>
+          <a
+            href={repoUrl('CRIMENEXUS')}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-mono-telemetry inline-flex items-center gap-1 text-xs underline-offset-4 hover:underline"
+            style={{ color: 'var(--accent-signal)' }}
+          >
+            Repo
+            <ArrowUpRight size={13} aria-hidden="true" />
+          </a>
+        </div>
       </div>
 
       {/* Telemetry Layer Toggles */}
@@ -163,7 +229,7 @@ export default function CrimeNexusMission({ onComplete, audioEnabled = false }) 
               type="button"
               onClick={() => toggleLayer(layer.id)}
               aria-pressed={active}
-              className="font-mono-telemetry rounded-[4px] border px-2.5 py-1 text-[11px] transition-colors"
+              className="console-btn font-mono-telemetry rounded-[4px] border px-2.5 py-1 text-[11px]"
               style={{
                 borderColor: active ? 'var(--accent-signal)' : 'var(--border-hairline)',
                 backgroundColor: active ? 'var(--accent-signal-tint)' : 'var(--bg-canvas)',
@@ -176,39 +242,39 @@ export default function CrimeNexusMission({ onComplete, audioEnabled = false }) 
         })}
       </div>
 
-      {/* Pure SVG Knowledge Graph */}
+      {/* 3D Interactive SVG Viewport */}
       <div
-        className="overflow-x-auto rounded-[8px] border p-3"
+        className="overflow-hidden rounded-[8px] border p-2 select-none"
         style={{
           borderColor: 'var(--border-hairline)',
           backgroundColor: 'var(--bg-canvas)',
+          cursor: dragRef.current ? 'grabbing' : 'grab',
+          touchAction: 'none',
+        }}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        onPointerLeave={handlePointerUp}
+        onKeyDown={(e) => {
+          if (e.key === 'ArrowLeft') { e.preventDefault(); setAutoOrbit(false); setRot((r) => ({ ...r, y: r.y - 0.14 })); }
+          if (e.key === 'ArrowRight') { e.preventDefault(); setAutoOrbit(false); setRot((r) => ({ ...r, y: r.y + 0.14 })); }
+          if (e.key === 'ArrowUp') { e.preventDefault(); setAutoOrbit(false); setRot((r) => ({ ...r, x: Math.max(-0.9, r.x - 0.12) })); }
+          if (e.key === 'ArrowDown') { e.preventDefault(); setAutoOrbit(false); setRot((r) => ({ ...r, x: Math.min(0.9, r.x + 0.12) })); }
         }}
       >
         <svg
           viewBox="0 0 590 290"
-          className="h-auto w-full min-w-[520px]"
+          className="h-auto w-full"
           role="img"
-          aria-label="Synthetic multi-source link analysis graph with three clusters"
+          aria-label="Rotatable 3D multi-source link analysis graph with three clusters"
         >
-          {/* Cluster halos */}
-          <ellipse cx="142" cy="94" rx="88" ry="74" fill="none" stroke="var(--border-hairline)" strokeDasharray="4 4" />
-          <ellipse
-            cx="430"
-            cy="112"
-            rx="115"
-            ry="84"
-            fill={selectedCluster === 'corridor' ? 'rgba(245,158,11,0.08)' : 'none'}
-            stroke={selectedCluster === 'corridor' ? 'var(--accent-alert)' : 'var(--border-strong)'}
-            strokeDasharray="4 4"
-          />
-          <ellipse cx="315" cy="242" rx="95" ry="36" fill="none" stroke="var(--border-hairline)" strokeDasharray="4 4" />
-
           {/* Edges */}
           {visibleEdges.map((edge, idx) => {
-            const a = nodeMap.get(edge.from);
-            const b = nodeMap.get(edge.to);
+            const a = projectedMap.get(edge.from);
+            const b = projectedMap.get(edge.to);
             if (!a || !b) return null;
-            const highRiskEdge = a.cluster === 'corridor' && b.cluster === 'corridor';
+            const highRisk = a.cluster === 'corridor' && b.cluster === 'corridor';
+            const avgZ = (a.z + b.z) * 0.5;
             return (
               <line
                 key={`${edge.from}-${edge.to}-${idx}`}
@@ -216,16 +282,17 @@ export default function CrimeNexusMission({ onComplete, audioEnabled = false }) 
                 y1={a.y}
                 x2={b.x}
                 y2={b.y}
-                stroke={highRiskEdge ? 'var(--accent-alert)' : 'var(--accent-signal)'}
-                strokeWidth={highRiskEdge ? 2 : 1.5}
-                strokeOpacity={0.85}
+                stroke={highRisk ? 'var(--accent-alert)' : 'var(--accent-signal)'}
+                strokeWidth={highRisk ? 2 : 1.4}
+                strokeOpacity={Math.max(0.28, Math.min(0.95, (1.5 - avgZ) / 2.2))}
               />
             );
           })}
 
-          {/* Nodes */}
-          {NODES.map((node) => {
+          {/* Depth-sorted 3D nodes */}
+          {sortedNodes.map((node) => {
             const isSelected = selectedCluster === node.cluster;
+            const isHigh = node.cluster === 'corridor' && activeLayers.length === 4;
             return (
               <g
                 key={node.id}
@@ -248,10 +315,10 @@ export default function CrimeNexusMission({ onComplete, audioEnabled = false }) 
                 <circle
                   cx={node.x}
                   cy={node.y}
-                  r={isSelected ? 10 : 8}
+                  r={isSelected ? node.r + 2 : node.r}
                   fill="var(--bg-surface)"
                   stroke={
-                    node.cluster === 'corridor' && activeLayers.length === 4
+                    isHigh
                       ? 'var(--accent-alert)'
                       : isSelected
                         ? 'var(--accent-signal)'
@@ -261,7 +328,7 @@ export default function CrimeNexusMission({ onComplete, audioEnabled = false }) 
                 />
                 <text
                   x={node.x}
-                  y={node.y + 22}
+                  y={node.y + node.r + 12}
                   textAnchor="middle"
                   fill="var(--text-secondary)"
                   fontSize="10"
@@ -288,7 +355,7 @@ export default function CrimeNexusMission({ onComplete, audioEnabled = false }) 
                 setSelectedCluster(cluster.id);
               }}
               aria-pressed={active}
-              className="rounded-[6px] border p-4 text-left transition-colors"
+              className="console-btn rounded-[6px] border p-4 text-left"
               style={{
                 borderColor: active ? 'var(--accent-signal)' : 'var(--border-hairline)',
                 backgroundColor: active ? 'var(--accent-signal-tint)' : 'var(--bg-canvas)',
@@ -338,7 +405,7 @@ export default function CrimeNexusMission({ onComplete, audioEnabled = false }) 
           type="button"
           onClick={submitCluster}
           disabled={!selectedCluster}
-          className="font-mono-telemetry rounded-[4px] px-4 py-2.5 text-xs font-medium uppercase tracking-[0.06em] disabled:opacity-40"
+          className="console-btn font-mono-telemetry rounded-[4px] px-4 py-2.5 text-xs font-medium uppercase tracking-[0.06em] disabled:opacity-40"
           style={{ backgroundColor: 'var(--accent-signal)', color: 'var(--bg-canvas)' }}
         >
           Flag Selected Cluster
