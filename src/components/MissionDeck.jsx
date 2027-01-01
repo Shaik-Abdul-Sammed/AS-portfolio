@@ -16,6 +16,7 @@ import Hero from './Hero';
 import Projects from './Projects';
 import Experience from './Experience';
 import Contact from './Contact';
+import MascotSquad from './MascotSquad';
 
 const PipelineInspector = lazy(() => import('./PipelineInspector'));
 const CrimeNexusMission = lazy(() => import('./missions/CrimeNexusMission'));
@@ -128,28 +129,11 @@ export default function MissionDeck({
           role="status"
           aria-live="polite"
         >
-          <div className="mb-4 flex items-center justify-between gap-4">
-            <svg width="46" height="46" viewBox="0 0 64 64" fill="none" aria-hidden="true" className="animate-bounce" style={{ animationDuration: '1.8s' }}>
-              <line x1="32" y1="6" x2="32" y2="16" stroke="#22d3ee" strokeWidth="2.5" strokeLinecap="round" />
-              <circle cx="32" cy="6" r="3.5" fill="#fbbf24" />
-              <rect x="12" y="16" width="40" height="34" rx="12" fill="#0f172a" stroke="#22d3ee" strokeWidth="2" />
-              <rect x="17" y="23" width="30" height="17" rx="7" fill="#04060a" />
-              <circle cx="25" cy="31" r="3.2" fill="#22d3ee" />
-              <circle cx="39" cy="31" r="3.2" fill="#22d3ee" />
-              <path d="M26 43 Q32 47 38 43" stroke="#22d3ee" strokeWidth="2" strokeLinecap="round" fill="none" />
-            </svg>
+          <div className="mb-4 flex flex-col items-center gap-3">
+            <MascotSquad />
             <p className="font-mono-telemetry text-[11px] uppercase tracking-[0.08em]" style={{ color: 'var(--accent-signal)' }}>
               Initializing Operator Clearance
             </p>
-            <svg width="46" height="46" viewBox="0 0 64 64" fill="none" aria-hidden="true" className="animate-bounce" style={{ animationDuration: '2.1s' }}>
-              <line x1="32" y1="6" x2="32" y2="16" stroke="#f59e0b" strokeWidth="2.5" strokeLinecap="round" />
-              <circle cx="32" cy="6" r="3.5" fill="#22d3ee" />
-              <rect x="12" y="16" width="40" height="34" rx="12" fill="#0f172a" stroke="#f59e0b" strokeWidth="2" />
-              <rect x="17" y="23" width="30" height="17" rx="7" fill="#04060a" />
-              <circle cx="25" cy="31" r="3.2" fill="#f59e0b" />
-              <circle cx="39" cy="31" r="3.2" fill="#f59e0b" />
-              <path d="M26 43 Q32 47 38 43" stroke="#f59e0b" strokeWidth="2" strokeLinecap="round" fill="none" />
-            </svg>
           </div>
           <div className="font-mono-telemetry space-y-2 text-xs leading-relaxed">
             {BOOT_LINES.slice(0, bootLine).map((line) => (

@@ -13,6 +13,7 @@ import {
   MessageSquare,
 } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
+import MascotSquad from './MascotSquad';
 
 const CONSOLE_EASE = [0.22, 1, 0.36, 1];
 const GLYPHS = '01/#<>[]_';
@@ -147,8 +148,9 @@ export default function Hero({ onEnterOs, onOpenWeddingCard, compact = false }) 
 
           {/* Live HUD Telemetry Strip */}
           {!compact && (
+            <>
             <div
-              className="mb-7 grid grid-cols-3 gap-px overflow-hidden rounded-[6px] border font-mono-telemetry"
+              className="mb-4 grid grid-cols-3 gap-px overflow-hidden rounded-[6px] border font-mono-telemetry"
               style={{
                 borderColor: 'var(--border-hairline)',
                 backgroundColor: 'var(--border-hairline)',
@@ -179,6 +181,10 @@ export default function Hero({ onEnterOs, onOpenWeddingCard, compact = false }) 
                 </div>
               </div>
             </div>
+            <div className="mb-6">
+              <MascotSquad compact />
+            </div>
+            </>
           )}
 
           <div className="mb-8 flex flex-wrap items-center gap-3">
