@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Copy, Check, Mail, Phone, MessageSquare, ArrowUpRight, FileText } from 'lucide-react';
+import { Copy, Check, Mail, Phone, MessageSquare, ArrowUpRight, FileText, Download } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
 
 export default function Contact() {
@@ -16,6 +16,26 @@ export default function Contact() {
     } catch {
       setCopied(false);
     }
+  };
+
+  const downloadVCard = () => {
+    const vcard = [
+      'BEGIN:VCARD',
+      'VERSION:3.0',
+      `FN:${profile.name}`,
+      `TITLE:${profile.role}`,
+      `EMAIL:${profile.contact.email}`,
+      `TEL:${profile.contact.phone}`,
+      'URL:https://shaik-abdul-sammed.github.io/AS-portfolio/',
+      'END:VCARD',
+    ].join('\n');
+    const blob = new Blob([vcard], { type: 'text/vcard' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'Shaik-Abdul-Sammed.vcf';
+    a.click();
+    URL.revokeObjectURL(url);
   };
 
   const handleSubmit = (e) => {
@@ -184,6 +204,19 @@ export default function Contact() {
                   Resume (PDF)
                 </a>
               )}
+              <button
+                type="button"
+                onClick={downloadVCard}
+                className="font-mono-telemetry inline-flex items-center gap-1.5 rounded-[4px] border px-3 py-2 text-xs"
+                style={{
+                  borderColor: 'var(--border-hairline)',
+                  backgroundColor: 'var(--bg-surface)',
+                  color: 'var(--text-primary)',
+                }}
+              >
+                <Download size={13} aria-hidden="true" />
+                Save Contact (.vcf)
+              </button>
             </div>
           </div>
 

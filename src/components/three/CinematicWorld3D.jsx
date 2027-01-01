@@ -478,17 +478,43 @@ function BootTunnel() {
   );
 }
 
-/* Smooth Damped Camera Rig */
-function CameraRig({ sector }) {
+/* Smooth Damped Camera Rig + Impact Camera Shake + FPS Watchdog */
+function CameraRig({ sector, fxEvent, onLowFps }) {
   const { camera, pointer } = useThree();
   const targetVec = useMemo(() => new THREE.Vector3(), []);
   const lookVec = useMemo(() => new THREE.Vector3(), []);
+  const shakeRef = useRef(0);
+  const fpsRef = useRef({ frames: 0, elapsed: 0, downgraded: false });
 
-  useFrame(() => {
+  useEffect(() => {
+    if (fxEvent?.type === 'block') {
+      shakeRef.current = 0.28;
+    }
+  }, [fxEvent]);
+
+  useFrame((_, delta) => {
+    // Lightweight FPS watchdog (auto-downgrades ULTRA -> HIGH if sustained < 32fps)
+    if (onLowFps && !fpsRef.current.downgraded) {
+      fpsRef.current.frames += 1;
+      fpsRef.current.elapsed += delta;
+      if (fpsRef.current.elapsed >= 2.5) {
+        const avgFps = fpsRef.current.frames / fpsRef.current.elapsed;
+        if (avgFps < 32) {
+          fpsRef.current.downgraded = true;
+          onLowFps();
+        }
+        fpsRef.current.frames = 0;
+        fpsRef.current.elapsed = 0;
+      }
+    }
+
     const preset = CAMERA_TARGETS[sector] || CAMERA_TARGETS.identity;
+    shakeRef.current *= 0.88;
+    const sx = (Math.random() - 0.5) * shakeRef.current;
+    const sy = (Math.random() - 0.5) * shakeRef.current;
     targetVec.set(
-      preset.pos[0] + pointer.x * 1.15,
-      preset.pos[1] + pointer.y * 0.65,
+      preset.pos[0] + pointer.x * 1.15 + sx,
+      preset.pos[1] + pointer.y * 0.65 + sy,
       preset.pos[2]
     );
     camera.position.lerp(targetVec, 0.045);
@@ -507,7 +533,12 @@ export default function CinematicWorld3D({
   const [clickPulse, setClickPulse] = useState(0);
   const [paused, setPaused] = useState(false);
   const [contextLost, setContextLost] = useState(false);
+  const [effectiveTier, setEffectiveTier] = useState(tier);
   const chromaOffset = useMemo(() => new THREE.Vector2(0.0008, 0.0008), []);
+
+  useEffect(() => {
+    setEffectiveTier(tier);
+  }, [tier]);
 
   useEffect(() => {
     const onVis = () => setPaused(document.visibilityState !== 'visible');
@@ -520,10 +551,10 @@ export default function CinematicWorld3D({
     };
   }, []);
 
-  if (tier === 'LITE' || contextLost) return null;
+  if (effectiveTier === 'LITE' || contextLost) return null;
 
-  const particleCount = tier === 'ULTRA' ? 1800 : 750;
-  const dpr = tier === 'ULTRA' ? [1, 1.8] : [1, 1.35];
+  const particleCount = effectiveTier === 'ULTRA' ? 1800 : 750;
+  const dpr = effectiveTier === 'ULTRA' ? [1, 1.8] : [1, 1.35];
 
   return (
     <div
@@ -562,16 +593,20 @@ export default function CinematicWorld3D({
         {sector === 'schemesetu' && <SchemeSetuBridge />}
         {sector === 'archive' && <ArchiveArmory />}
 
-        <CameraRig sector={sector} />
+        <CameraRig
+          sector={sector}
+          fxEvent={fxEvent}
+          onLowFps={effectiveTier === 'ULTRA' ? () => setEffectiveTier('HIGH') : undefined}
+        />
 
         <EffectComposer multisampling={0}>
           <Bloom
             mipmapBlur
             luminanceThreshold={0.85}
-            intensity={tier === 'ULTRA' ? 0.65 : 0.42}
+            intensity={effectiveTier === 'ULTRA' ? 0.65 : 0.42}
           />
           <Vignette eskil={false} offset={0.28} darkness={0.55} />
-          {tier === 'ULTRA' && (
+          {effectiveTier === 'ULTRA' && (
             <ChromaticAberration
               blendFunction={BlendFunction.NORMAL}
               offset={chromaOffset}

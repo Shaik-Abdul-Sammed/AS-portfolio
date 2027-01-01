@@ -54,7 +54,11 @@ function SectionFallback({ label }) {
 }
 
 export default function App() {
-  const [mode, setMode] = useState('hud');
+  const [mode, setMode] = useState(() => {
+    if (typeof window === 'undefined') return 'hud';
+    const param = new URLSearchParams(window.location.search).get('mode');
+    return param === 'os' ? 'os' : 'hud';
+  });
   const [activeNode, setActiveNode] = useState('identity');
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [weddingCardOpen, setWeddingCardOpen] = useState(false);

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { X, FileText, Printer, Sparkles, ArrowUpRight } from 'lucide-react';
+import { X, FileText, Printer, Sparkles, ArrowUpRight, Copy, Check } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
 
 /* Cute Animated Cartoon Presenters (pure SVG, zero external assets) */
@@ -38,23 +38,43 @@ function CartoonHost({ accent = '#22d3ee', wave = false, label }) {
 export default function WeddingCardResume({ open, onClose }) {
   const { profile, featuredProjects, resumeUrl } = portfolioData;
   const [unfolded, setUnfolded] = useState(false);
+  const [sealBroken, setSealBroken] = useState(false);
+  const [cardTheme, setCardTheme] = useState('gold');
+  const [copiedSummary, setCopiedSummary] = useState(false);
+  const accent = cardTheme === 'gold' ? '#fbbf24' : '#22d3ee';
+  const secondary = cardTheme === 'gold' ? '#22d3ee' : '#f59e0b';
+
+  const handleCopySummary = async () => {
+    const text = `${profile.name} — ${profile.role} at RGUKT RK Valley (CGPA 8.0) | Anomaly Detection Trainee @ Zetheta Algorithms | SIH 2025 & 2026 Top 50 | GSSoC 2025 Exceptional Contributor | ${profile.contact.email}`;
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedSummary(true);
+      setTimeout(() => setCopiedSummary(false), 2000);
+    } catch {
+      setCopiedSummary(false);
+    }
+  };
 
   useEffect(() => {
     if (!open) {
       setUnfolded(false);
+      setSealBroken(false);
       return undefined;
     }
     const reduced =
       typeof window !== 'undefined' &&
       window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     if (reduced) {
+      setSealBroken(true);
       setUnfolded(true);
-    } else {
-      const t = setTimeout(() => setUnfolded(true), 220);
-      return () => clearTimeout(t);
     }
     return undefined;
   }, [open]);
+
+  const breakSeal = () => {
+    setSealBroken(true);
+    setTimeout(() => setUnfolded(true), 120);
+  };
 
   useEffect(() => {
     if (!open) return undefined;
@@ -91,10 +111,40 @@ export default function WeddingCardResume({ open, onClose }) {
         </div>
 
         {/* 3D Folding Wedding-Style Resume Card */}
+        {!sealBroken ? (
+          <div
+            className="relative rounded-[12px] border-2 p-10 text-center"
+            style={{
+              borderColor: accent,
+              backgroundColor: '#0b0e14',
+              boxShadow: `0 0 40px -10px ${accent}`,
+            }}
+          >
+            <p className="font-mono-telemetry mb-3 text-[10px] uppercase tracking-[0.22em]" style={{ color: accent }}>
+              Sealed Engineering Invitation
+            </p>
+            <h2 className="mb-6 text-xl font-bold" style={{ color: '#f3f4f6' }}>
+              {profile.name}
+            </h2>
+            <button
+              type="button"
+              onClick={breakSeal}
+              className="cta-glow console-btn mx-auto flex h-24 w-24 flex-col items-center justify-center rounded-full border-2 font-mono-telemetry text-[10px] font-bold uppercase tracking-[0.1em]"
+              style={{
+                borderColor: accent,
+                backgroundColor: 'rgba(251,191,36,0.14)',
+                color: accent,
+              }}
+            >
+              <Sparkles size={18} className="mb-1" aria-hidden="true" />
+              Break Seal
+            </button>
+          </div>
+        ) : (
         <div
           className="relative overflow-hidden rounded-[12px] border-2 p-6 sm:p-8"
           style={{
-            borderColor: '#fbbf24',
+            borderColor: accent,
             backgroundColor: '#0b0e14',
             backgroundImage:
               'radial-gradient(circle at top, rgba(251,191,36,0.12), transparent 55%), radial-gradient(circle at bottom, rgba(34,211,238,0.10), transparent 55%)',
@@ -103,7 +153,7 @@ export default function WeddingCardResume({ open, onClose }) {
               : 'perspective(1200px) rotateX(-24deg) scale(0.92)',
             opacity: unfolded ? 1 : 0.6,
             transition: 'transform 620ms cubic-bezier(0.22, 1, 0.36, 1), opacity 420ms ease',
-            boxShadow: '0 0 40px -10px rgba(251, 191, 36, 0.35)',
+            boxShadow: `0 0 40px -10px ${accent}`,
           }}
         >
           {/* Ornate inner golden hairline border */}
@@ -203,13 +253,31 @@ export default function WeddingCardResume({ open, onClose }) {
               type="button"
               onClick={() => window.print()}
               className="console-btn font-mono-telemetry inline-flex items-center gap-1.5 rounded-[6px] border px-4 py-2 text-xs uppercase tracking-[0.06em]"
-              style={{ borderColor: '#22d3ee', color: '#22d3ee', backgroundColor: 'rgba(34,211,238,0.08)' }}
+              style={{ borderColor: secondary, color: secondary, backgroundColor: 'rgba(34,211,238,0.08)' }}
             >
               <Printer size={14} aria-hidden="true" />
               Print Card
             </button>
+            <button
+              type="button"
+              onClick={handleCopySummary}
+              className="console-btn font-mono-telemetry inline-flex items-center gap-1.5 rounded-[6px] border px-3.5 py-2 text-xs uppercase tracking-[0.06em]"
+              style={{ borderColor: 'var(--border-strong)', color: '#e5e7eb', backgroundColor: 'rgba(15,23,42,0.75)' }}
+            >
+              {copiedSummary ? <Check size={13} aria-hidden="true" /> : <Copy size={13} aria-hidden="true" />}
+              {copiedSummary ? 'Copied' : 'Copy Summary'}
+            </button>
+            <button
+              type="button"
+              onClick={() => setCardTheme((t) => (t === 'gold' ? 'cyan' : 'gold'))}
+              className="console-btn font-mono-telemetry rounded-[6px] border px-3 py-2 text-[10px] uppercase tracking-[0.06em]"
+              style={{ borderColor: accent, color: accent }}
+            >
+              {cardTheme === 'gold' ? 'Cyan Theme' : 'Gold Theme'}
+            </button>
           </div>
         </div>
+        )}
       </div>
     </div>
   );

@@ -29,6 +29,17 @@ export default defineConfig({
         skipWaiting: true,
         clientsClaim: true,
         cleanupOutdatedCaches: true,
+        globIgnores: ['**/CinematicWorld3D-*.js', '**/three-*.js'],
+        runtimeCaching: [
+          {
+            urlPattern: /\/assets\/(CinematicWorld3D|three)-.*\.js$/,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'as-3d-engine',
+              expiration: { maxEntries: 6, maxAgeSeconds: 60 * 60 * 24 * 30 },
+            },
+          },
+        ],
       },
       includeAssets: ['profile.jpg'],
       manifest: {

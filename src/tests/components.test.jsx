@@ -5,6 +5,7 @@ import ErrorBoundary from '../components/ErrorBoundary';
 import Contact from '../components/Contact';
 import CrimeNexusMission from '../components/missions/CrimeNexusMission';
 import CommandPalette from '../components/CommandPalette';
+import { answerQuery } from '../components/VoiceAssistant';
 
 describe('Component Smoke & Accessibility Tests', () => {
   it('renders CrimeNexusMission graph nodes with keyboard button semantics', () => {
@@ -49,5 +50,11 @@ describe('Component Smoke & Accessibility Tests', () => {
       </ErrorBoundary>
     );
     expect(screen.getByText('Healthy Content')).toBeInTheDocument();
+  });
+
+  it('answers NOVA-7 voice queries accurately from live portfolio data', () => {
+    expect(answerQuery('Who is Shaik?')).toContain('RGUKT RK Valley');
+    expect(answerQuery('Tell me about DEVOPS-Shield')).toContain('CI/CD');
+    expect(answerQuery('How to contact?')).toContain('samm41236@gmail.com');
   });
 });

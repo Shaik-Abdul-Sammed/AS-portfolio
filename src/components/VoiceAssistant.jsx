@@ -17,7 +17,7 @@ const QUICK_PROMPTS = [
   'Contact & resume',
 ];
 
-function answerQuery(raw) {
+export function answerQuery(raw) {
   const q = raw.toLowerCase();
   const { profile, featuredProjects, secondaryProjects, githubUser } = portfolioData;
 
@@ -113,12 +113,40 @@ export default function VoiceAssistant({ onNavigateOs }) {
   const [voiceOut, setVoiceOut] = useState(false);
   const [listening, setListening] = useState(false);
   const [speaking, setSpeaking] = useState(false);
-  const [messages, setMessages] = useState([
-    {
-      role: 'bot',
-      text: "Hi! I'm NOVA-7, Shaik's AI portfolio guide. Ask or tap the mic to explore his 3D worlds, projects, Zetheta internship, or resume!",
-    },
-  ]);
+  const [messages, setMessages] = useState(() => {
+    try {
+      const saved = sessionStorage.getItem('as-nova-chat');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      }
+    } catch {
+      // Ignore storage errors
+    }
+    return [
+      {
+        role: 'bot',
+        text: "Hi! I'm NOVA-7, Shaik's AI portfolio guide. Ask or tap the mic to explore his 3D worlds, projects, Zetheta internship, or resume!",
+      },
+    ];
+  });
+  const [blink, setBlink] = useState(false);
+
+  useEffect(() => {
+    const id = setInterval(() => {
+      setBlink(true);
+      setTimeout(() => setBlink(false), 140);
+    }, 3800);
+    return () => clearInterval(id);
+  }, []);
+
+  useEffect(() => {
+    try {
+      sessionStorage.setItem('as-nova-chat', JSON.stringify(messages.slice(-10)));
+    } catch {
+      // Ignore storage errors
+    }
+  }, [messages]);
   const endRef = useRef(null);
   const recRef = useRef(null);
 
@@ -147,6 +175,17 @@ export default function VoiceAssistant({ onNavigateOs }) {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [open]);
+
+  useEffect(() => {
+    const onAltN = (e) => {
+      if (e.altKey && e.key.toLowerCase() === 'n') {
+        e.preventDefault();
+        setOpen((v) => !v);
+      }
+    };
+    window.addEventListener('keydown', onAltN);
+    return () => window.removeEventListener('keydown', onAltN);
+  }, []);
 
   const speakText = (text) => {
     if (!voiceOut || typeof window === 'undefined' || !('speechSynthesis' in window)) return;
@@ -237,7 +276,7 @@ export default function VoiceAssistant({ onNavigateOs }) {
             }}
           >
             <div className="flex items-center gap-2">
-              <NovaMascot size={34} mood={speaking || listening ? 'speaking' : 'idle'} />
+              <NovaMascot size={34} mood={speaking || listening ? 'speaking' : blink ? 'alert' : 'idle'} />
               <div>
                 <div className="font-mono-telemetry flex items-center gap-1 text-xs font-semibold" style={{ color: 'var(--text-primary)' }}>
                   NOVA-7 <Sparkles size={11} style={{ color: '#fbbf24' }} aria-hidden="true" />

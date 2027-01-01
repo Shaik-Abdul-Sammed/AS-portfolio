@@ -161,6 +161,70 @@ const GAME_EVENTS = [
       { key: 'provenance', value: 'absent', suspect: true },
     ],
   },
+  {
+    id: 'typosquat-pkg',
+    title: 'Typosquatted Dependency Added',
+    actor: 'pr-contributor-77',
+    event: 'pull_request.opened',
+    shouldBlock: true,
+    rule: 'dependency_typosquat_alert',
+    reason: 'Replaces "lodash" with look-alike package "lodahs-utils" published minutes ago with zero reputation.',
+    payload: `file: package.json\ndiff: +"lodahs-utils": "^1.0.0"\nage:  14 minutes on registry`,
+    clues: [
+      { key: 'signature', value: 'unverified', suspect: true },
+      { key: 'privilege_delta', value: 'new transitive dep', suspect: true },
+      { key: 'outbound_host', value: 'npm-mirror.invalid', suspect: true },
+      { key: 'provenance', value: 'absent', suspect: true },
+    ],
+  },
+  {
+    id: 'leaked-env-diff',
+    title: 'Committed .env File in PR',
+    actor: 'intern-branch-02',
+    event: 'push (feature/auth)',
+    shouldBlock: true,
+    rule: 'secret_file_in_commit_diff',
+    reason: 'Commit diff adds a plaintext .env file containing database credentials and API key entries.',
+    payload: `file: .env (NEW FILE)\nkeys: DB_PASSWORD=<redacted>, API_KEY=<redacted>\nscan: 2 high-entropy hits`,
+    clues: [
+      { key: 'signature', value: 'verified', suspect: false },
+      { key: 'privilege_delta', value: 'exposes credentials', suspect: true },
+      { key: 'outbound_host', value: 'none', suspect: false },
+      { key: 'provenance', value: 'secret_entropy_hit', suspect: true },
+    ],
+  },
+  {
+    id: 'docker-pin-digest',
+    title: 'Docker Base Image Digest Pin',
+    actor: 'platform-bot',
+    event: 'pull_request.synchronize',
+    shouldBlock: false,
+    rule: 'immutable_image_digest_pin',
+    reason: 'Replaces mutable tag with a verified SHA-256 container digest from the official registry.',
+    payload: `file: Dockerfile\ndiff: FROM node:20-alpine@sha256:9f2c...`,
+    clues: [
+      { key: 'signature', value: 'verified', suspect: false },
+      { key: 'privilege_delta', value: '0 (hardened)', suspect: false },
+      { key: 'outbound_host', value: 'none', suspect: false },
+      { key: 'provenance', value: 'attached', suspect: false },
+    ],
+  },
+  {
+    id: 'unit-test-pr',
+    title: 'Vitest Unit Test Addition',
+    actor: 'core-maintainer',
+    event: 'pull_request.synchronize',
+    shouldBlock: false,
+    rule: 'signed_test_only_change',
+    reason: 'Adds unit tests under src/tests/ with verified commit signature and zero dependency or workflow edits.',
+    payload: `files: src/tests/operatorState.test.js (+42)\ncmd:   vitest --run`,
+    clues: [
+      { key: 'signature', value: 'verified', suspect: false },
+      { key: 'privilege_delta', value: '0 (test scope)', suspect: false },
+      { key: 'outbound_host', value: 'none', suspect: false },
+      { key: 'provenance', value: 'attached', suspect: false },
+    ],
+  },
 ];
 
 const WALKTHROUGH_SCENARIOS = [
@@ -513,7 +577,7 @@ export default function PipelineInspector({ onComplete, onFxEvent, audioEnabled 
 
         <p className="mb-6 max-w-[65ch] text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
           {mode === 'game'
-            ? 'You are the release gate. Triage 8 incoming CI/CD events before they hit production: Allow safe changes or Block supply-chain threats.'
+            ? 'You are the release gate. Triage 12 incoming CI/CD events before they hit production: Allow safe changes or Block supply-chain threats.'
             : 'Step a synthetic CI/CD event through the four conceptual stages of DEVOPS-Shield.'}{' '}
           <span style={{ color: 'var(--text-muted)' }}>
             Illustrative simulation — not live benchmark telemetry.
