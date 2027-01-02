@@ -38,6 +38,14 @@ export default function App() {
     if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return false;
     return !sessionStorage.getItem('as-welcome-done');
   });
+  const [loadPct, setLoadPct] = useState(12);
+  const [showTop, setShowTop] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setShowTop(window.scrollY > 520);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -45,7 +53,11 @@ export default function App() {
 
   useEffect(() => {
     if (!loading) return undefined;
+    const p = setInterval(() => {
+      setLoadPct((prev) => Math.min(100, prev + 22));
+    }, 180);
     const t = setTimeout(() => {
+      setLoadPct(100);
       setLoading(false);
       try {
         sessionStorage.setItem('as-welcome-done', '1');
@@ -53,7 +65,10 @@ export default function App() {
         // Ignore storage errors
       }
     }, 1050);
-    return () => clearTimeout(t);
+    return () => {
+      clearInterval(p);
+      clearTimeout(t);
+    };
   }, [loading]);
 
   const handleToggleTheme = () => {
@@ -86,7 +101,7 @@ export default function App() {
           >
             <LoadingBot />
             <p className="font-mono-telemetry text-xs uppercase tracking-[0.2em]" style={{ color: 'var(--accent-signal)' }}>
-              Loading Shaik Abdul Sammed
+              Loading Portfolio · {loadPct}%
             </p>
             <div className="h-1 w-48 overflow-hidden rounded-full" style={{ backgroundColor: 'var(--bg-elevated)' }}>
               <div
@@ -119,6 +134,22 @@ export default function App() {
         </main>
 
         <Footer />
+
+        {showTop && (
+          <button
+            type="button"
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            aria-label="Back to top"
+            className="console-btn font-mono-telemetry fixed right-4 bottom-4 z-40 rounded-[6px] border px-3 py-2 text-[11px] uppercase print:hidden"
+            style={{
+              borderColor: 'var(--border-strong)',
+              backgroundColor: 'var(--bg-surface)',
+              color: 'var(--accent-signal)',
+            }}
+          >
+            ↑ Top
+          </button>
+        )}
       </div>
     </MotionConfig>
   );

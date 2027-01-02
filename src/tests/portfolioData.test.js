@@ -115,4 +115,15 @@ describe('Portfolio Data & Link-Integrity Guards', () => {
     const serialized = JSON.stringify(portfolioData);
     expect(serialized).not.toContain('samm41236@gmail.com');
   });
+
+  it('validates github.generated.json repository schema', () => {
+    expect(Array.isArray(githubSnapshot.repos)).toBe(true);
+    expect(githubSnapshot.repos.length).toBeGreaterThan(0);
+    for (const repo of githubSnapshot.repos) {
+      expect(typeof repo.slug).toBe('string');
+      expect(repo.html_url).toMatch(/^https:\/\/github\.com\//);
+      expect(repo.stargazers_count).toBeGreaterThanOrEqual(0);
+      expect(repo.forks_count).toBeGreaterThanOrEqual(0);
+    }
+  });
 });

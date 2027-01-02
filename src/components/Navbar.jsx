@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { motion } from 'framer-motion';
 import { Moon, Sun, Menu, X, FileText } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
 
@@ -22,10 +23,35 @@ export default function Navbar({ theme = 'dark', onToggleTheme }) {
   const { profile, resumeUrl } = portfolioData;
   const [time, setTime] = useState(() => formatIST(new Date()));
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrollPct, setScrollPct] = useState(0);
+  const [activeId, setActiveId] = useState('work');
 
   useEffect(() => {
     const id = setInterval(() => setTime(formatIST(new Date())), 30000);
     return () => clearInterval(id);
+  }, []);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      setScrollPct(Math.min(1, Math.max(0, window.scrollY / max)));
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    const sections = NAV_LINKS.map((l) => document.getElementById(l.href.slice(1))).filter(Boolean);
+    if (sections.length === 0 || typeof IntersectionObserver === 'undefined') return undefined;
+    const obs = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.find((e) => e.isIntersecting);
+        if (visible?.target?.id) setActiveId(visible.target.id);
+      },
+      { rootMargin: '-35% 0px -55% 0px' }
+    );
+    sections.forEach((el) => obs.observe(el));
+    return () => obs.disconnect();
   }, []);
 
   useEffect(() => {
@@ -67,16 +93,27 @@ export default function Navbar({ theme = 'dark', onToggleTheme }) {
         </a>
 
         <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-6">
-          {NAV_LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="nav-underline font-mono-telemetry text-xs uppercase tracking-[0.06em]"
-              style={{ color: 'var(--text-secondary)' }}
-            >
-              {link.label}
-            </a>
-          ))}
+          {NAV_LINKS.map((link) => {
+            const isActive = activeId === link.href.slice(1);
+            return (
+              <a
+                key={link.href}
+                href={link.href}
+                className="relative py-1 font-mono-telemetry text-xs uppercase tracking-[0.06em]"
+                style={{ color: isActive ? 'var(--accent-signal)' : 'var(--text-secondary)' }}
+              >
+                {link.label}
+                {isActive && (
+                  <motion.span
+                    layoutId="nav-active-line"
+                    className="absolute right-0 bottom-0 left-0 h-[1.5px]"
+                    style={{ backgroundColor: 'var(--accent-signal)' }}
+                    transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                  />
+                )}
+              </a>
+            );
+          })}
         </nav>
 
         <div className="flex items-center gap-2">
@@ -178,6 +215,15 @@ export default function Navbar({ theme = 'dark', onToggleTheme }) {
           </nav>
         </div>
       )}
+      <div
+        aria-hidden="true"
+        className="h-[2px] w-full origin-left"
+        style={{
+          backgroundColor: 'var(--accent-signal)',
+          transform: `scaleX(${scrollPct})`,
+          opacity: scrollPct > 0.01 ? 0.9 : 0,
+        }}
+      />
     </header>
   );
 }

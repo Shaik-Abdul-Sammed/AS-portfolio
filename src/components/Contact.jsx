@@ -6,7 +6,9 @@ export default function Contact() {
   const { profile, resumeUrl } = portfolioData;
   const [copied, setCopied] = useState(false);
   const [form, setForm] = useState({ name: '', email: '', message: '' });
+  const [subjectTag, setSubjectTag] = useState('Internship');
   const [status, setStatus] = useState({ type: '', text: '' });
+  const subjects = ['Internship', 'Full-Time', 'Collaboration', 'Other'];
 
   const copyEmail = async () => {
     try {
@@ -53,7 +55,7 @@ export default function Contact() {
       setStatus({ type: 'error', text: 'Please write a short message (10+ characters).' });
       return;
     }
-    const subject = encodeURIComponent(`Portfolio Inquiry — ${form.name.trim()}`);
+    const subject = encodeURIComponent(`[${subjectTag}] Portfolio Inquiry — ${form.name.trim()}`);
     const body = encodeURIComponent(
       `Name: ${form.name.trim()}\nEmail: ${form.email.trim()}\n\n${form.message.trim()}`
     );
@@ -229,6 +231,32 @@ export default function Contact() {
             noValidate
           >
             <div>
+              <span
+                className="font-mono-telemetry mb-1.5 block text-[11px] uppercase tracking-[0.08em]"
+                style={{ color: 'var(--text-muted)' }}
+              >
+                Topic
+              </span>
+              <div className="flex flex-wrap gap-1.5">
+                {subjects.map((tag) => (
+                  <button
+                    key={tag}
+                    type="button"
+                    onClick={() => setSubjectTag(tag)}
+                    aria-pressed={subjectTag === tag}
+                    className="font-mono-telemetry rounded-[4px] border px-2.5 py-1 text-[11px]"
+                    style={{
+                      borderColor: subjectTag === tag ? 'var(--accent-signal)' : 'var(--border-hairline)',
+                      backgroundColor: subjectTag === tag ? 'var(--accent-signal-tint)' : 'var(--bg-canvas)',
+                      color: subjectTag === tag ? 'var(--accent-signal)' : 'var(--text-secondary)',
+                    }}
+                  >
+                    {tag}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div>
               <label
                 htmlFor="contact-name"
                 className="font-mono-telemetry mb-1.5 block text-[11px] uppercase tracking-[0.08em]"
@@ -279,13 +307,18 @@ export default function Contact() {
             </div>
 
             <div>
-              <label
-                htmlFor="contact-message"
-                className="font-mono-telemetry mb-1.5 block text-[11px] uppercase tracking-[0.08em]"
-                style={{ color: 'var(--text-muted)' }}
-              >
-                Message
-              </label>
+              <div className="mb-1.5 flex items-center justify-between">
+                <label
+                  htmlFor="contact-message"
+                  className="font-mono-telemetry block text-[11px] uppercase tracking-[0.08em]"
+                  style={{ color: 'var(--text-muted)' }}
+                >
+                  Message
+                </label>
+                <span className="font-mono-telemetry text-[10px]" style={{ color: 'var(--text-muted)' }}>
+                  {form.message.length} chars
+                </span>
+              </div>
               <textarea
                 id="contact-message"
                 rows={4}

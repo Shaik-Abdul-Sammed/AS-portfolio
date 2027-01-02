@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, GitFork, Star, AlertTriangle, ChevronDown, ChevronUp, Sparkles } from 'lucide-react';
+import { ArrowUpRight, GitFork, Star, AlertTriangle, ChevronDown, ChevronUp, Sparkles, Search } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
 
 const EASE = [0.22, 1, 0.36, 1];
@@ -54,8 +54,17 @@ function ArchitectureDiagram({ steps, title }) {
                   x2={x + boxW + gap}
                   y2={34}
                   stroke="var(--accent-signal)"
-                  strokeWidth={1.25}
-                />
+                  strokeWidth={1.5}
+                  strokeDasharray="4 4"
+                >
+                  <animate
+                    attributeName="stroke-dashoffset"
+                    from="8"
+                    to="0"
+                    dur="0.8s"
+                    repeatCount="indefinite"
+                  />
+                </line>
               )}
             </g>
           );
@@ -76,6 +85,8 @@ export default function Projects() {
   const { featuredProjects, secondaryProjects, githubSyncedAt } = portfolioData;
   const [activeDomain, setActiveDomain] = useState('All');
   const [featuredDomain, setFeaturedDomain] = useState('All');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [sortBy, setSortBy] = useState('recent');
   const [openCase, setOpenCase] = useState('DEVOPS-Shield');
 
   const featuredDomains = useMemo(
@@ -94,9 +105,27 @@ export default function Projects() {
   );
 
   const filteredSecondary = useMemo(() => {
-    if (activeDomain === 'All') return secondaryProjects;
-    return secondaryProjects.filter((p) => p.domain === activeDomain);
-  }, [activeDomain, secondaryProjects]);
+    const q = searchQuery.trim().toLowerCase();
+    const list = secondaryProjects.filter((p) => {
+      const domainOk = activeDomain === 'All' || p.domain === activeDomain;
+      if (!domainOk) return false;
+      if (!q) return true;
+      return (
+        p.title.toLowerCase().includes(q) ||
+        p.built.toLowerCase().includes(q) ||
+        p.stack.some((s) => s.toLowerCase().includes(q))
+      );
+    });
+    if (sortBy === 'stars') {
+      return [...list].sort((a, b) => (b.github.stars ?? 0) - (a.github.stars ?? 0));
+    }
+    if (sortBy === 'forks') {
+      return [...list].sort((a, b) => (b.github.forks ?? 0) - (a.github.forks ?? 0));
+    }
+    return [...list].sort((a, b) =>
+      String(b.github.pushedAt || '').localeCompare(String(a.github.pushedAt || ''))
+    );
+  }, [activeDomain, searchQuery, sortBy, secondaryProjects]);
 
   return (
     <>
@@ -465,6 +494,50 @@ export default function Projects() {
           </div>
           </div>
 
+          <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div className="relative w-full sm:max-w-xs">
+              <Search
+                size={14}
+                aria-hidden="true"
+                className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2"
+                style={{ color: 'var(--text-muted)' }}
+              />
+              <input
+                type="search"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search repos or stack..."
+                aria-label="Search additional repositories"
+                className="w-full rounded-[4px] border py-1.5 pr-3 pl-8 text-xs outline-none"
+                style={{
+                  borderColor: 'var(--border-hairline)',
+                  backgroundColor: 'var(--bg-surface)',
+                  color: 'var(--text-primary)',
+                }}
+              />
+            </div>
+
+            <div className="flex items-center gap-1.5 font-mono-telemetry text-[10px] uppercase">
+              <span style={{ color: 'var(--text-muted)' }}>Sort:</span>
+              {['recent', 'stars', 'forks'].map((mode) => (
+                <button
+                  key={mode}
+                  type="button"
+                  onClick={() => setSortBy(mode)}
+                  aria-pressed={sortBy === mode}
+                  className="rounded-[4px] border px-2 py-1 uppercase"
+                  style={{
+                    borderColor: sortBy === mode ? 'var(--accent-signal)' : 'var(--border-hairline)',
+                    color: sortBy === mode ? 'var(--accent-signal)' : 'var(--text-secondary)',
+                    backgroundColor: sortBy === mode ? 'var(--accent-signal-tint)' : 'var(--bg-surface)',
+                  }}
+                >
+                  {mode}
+                </button>
+              ))}
+            </div>
+          </div>
+
           <div
             className="overflow-x-auto rounded-[8px] border"
             style={{
@@ -489,6 +562,24 @@ export default function Projects() {
                 </tr>
               </thead>
               <tbody>
+                {filteredSecondary.length === 0 && (
+                  <tr>
+                    <td colSpan={5} className="px-5 py-8 text-center text-xs" style={{ color: 'var(--text-muted)' }}>
+                      No repositories match your filter.{' '}
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setActiveDomain('All');
+                          setSearchQuery('');
+                        }}
+                        className="underline underline-offset-4"
+                        style={{ color: 'var(--accent-signal)' }}
+                      >
+                        Reset filters
+                      </button>
+                    </td>
+                  </tr>
+                )}
                 {filteredSecondary.map((project) => (
                   <tr
                     key={project.slug}
