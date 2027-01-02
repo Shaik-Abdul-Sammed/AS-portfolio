@@ -57,6 +57,61 @@ export function GizmoBot({ size = 48 }) {
   );
 }
 
+export function SectionHost({ character = 'shinobu', eyebrow, title, quote }) {
+  const map = {
+    shinobu: { name: 'SHINOBU', role: 'Security Sentinel', accent: '#22d3ee', node: <ShinobuBot size={52} /> },
+    bochi: { name: 'BOCHI', role: 'Energy Buddy', accent: '#fbbf24', node: <BochiBot size={52} /> },
+    gizmo: { name: 'GIZMO', role: 'Gadget Guide', accent: '#38bdf8', node: <GizmoBot size={52} /> },
+  };
+  const host = map[character] || map.shinobu;
+
+  return (
+    <div className="host-banner mb-8 flex flex-col gap-4 rounded-[10px] border p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
+      <div className="flex items-start gap-3.5 sm:items-center">
+        <div
+          className="inline-flex shrink-0 animate-bounce rounded-[10px] border p-1.5"
+          style={{
+            borderColor: host.accent,
+            backgroundColor: 'rgba(10, 11, 13, 0.78)',
+            animationDuration: '2.6s',
+          }}
+        >
+          {host.node}
+        </div>
+        <div>
+          <p
+            className="font-mono-telemetry mb-1 text-[10px] uppercase tracking-[0.1em]"
+            style={{ color: host.accent }}
+          >
+            {eyebrow}
+          </p>
+          <h2
+            className="text-xl sm:text-2xl font-bold leading-tight tracking-[-0.02em]"
+            style={{ color: 'var(--text-primary)' }}
+          >
+            {title}
+          </h2>
+        </div>
+      </div>
+
+      {/* Comic / Cyber Speech Bubble */}
+      <div
+        className="host-bubble font-mono-telemetry relative max-w-sm rounded-[8px] border px-3.5 py-2 text-[11px] leading-relaxed"
+        style={{
+          borderColor: host.accent,
+          backgroundColor: 'rgba(10, 11, 13, 0.75)',
+          color: 'var(--text-primary)',
+        }}
+      >
+        <span className="mr-1.5 font-semibold" style={{ color: host.accent }}>
+          {host.name}:
+        </span>
+        “{quote}”
+      </div>
+    </div>
+  );
+}
+
 export default function MascotSquad({ compact = false }) {
   const size = compact ? 36 : 48;
   const items = [

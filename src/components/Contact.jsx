@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Copy, Check, Mail, Phone, MessageSquare, ArrowUpRight, FileText, Download } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
+import { SectionHost } from './MascotSquad';
 
 export default function Contact() {
   const { profile, resumeUrl } = portfolioData;
@@ -94,24 +95,12 @@ export default function Contact() {
   return (
     <section id="contact" className="section-rule py-16 sm:py-24">
       <div className="container-console">
-        <div className="mb-10 max-w-2xl">
-          <p
-            className="font-mono-telemetry mb-2 text-[11px] uppercase tracking-[0.08em]"
-            style={{ color: 'var(--accent-signal)' }}
-          >
-            06 / Contact
-          </p>
-          <h2
-            className="mb-3 text-[clamp(1.75rem,3.5vw,2.5rem)] font-bold leading-tight tracking-[-0.025em]"
-            style={{ color: 'var(--text-primary)' }}
-          >
-            Open for Internships &amp; Collaborations
-          </h2>
-          <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-            Reach out directly for SDE, backend, or data engineering roles, security tooling reviews,
-            or open-source collaboration. I reply fastest via email.
-          </p>
-        </div>
+        <SectionHost
+          character="gizmo"
+          eyebrow="06 / Contact Portal"
+          title="Open for Internships & Collaborations"
+          quote="Copy email, save contact (.vcf), or drop a message — replies fastest by email!"
+        />
 
         <div className="grid gap-8 lg:grid-cols-2">
           <div className="space-y-4">

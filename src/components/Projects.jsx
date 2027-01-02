@@ -1,6 +1,7 @@
 import { useState, useMemo } from 'react';
 import { ArrowUpRight, GitFork, Star, AlertTriangle, Activity, ChevronDown, ChevronUp } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
+import { SectionHost } from './MascotSquad';
 
 function ArchitectureDiagram({ steps, title }) {
   if (!Array.isArray(steps) || steps.length === 0) return null;
@@ -89,27 +90,12 @@ export default function Projects() {
       {/* 02 / Featured Work */}
       <section id="work" className="section-rule py-16 sm:py-24">
         <div className="container-console">
-          <div className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <p
-                className="font-mono-telemetry mb-2 text-[11px] uppercase tracking-[0.08em]"
-                style={{ color: 'var(--accent-signal)' }}
-              >
-                02 / Selected Work
-              </p>
-              <h2
-                className="text-[clamp(1.75rem,3.5vw,2.5rem)] font-bold leading-tight tracking-[-0.025em]"
-                style={{ color: 'var(--text-primary)' }}
-              >
-                Featured Engineering Case Studies
-              </h2>
-            </div>
-            {githubSyncedAt && (
-              <p className="font-mono-telemetry text-[11px]" style={{ color: 'var(--text-muted)' }}>
-                GitHub snapshot: {formatShortDate(githubSyncedAt)}
-              </p>
-            )}
-          </div>
+          <SectionHost
+            character="shinobu"
+            eyebrow={`02 / Selected Work${githubSyncedAt ? ` · Synced ${formatShortDate(githubSyncedAt)}` : ''}`}
+            title="Featured Engineering Case Studies"
+            quote="Three real-world systems — expand any card to inspect architecture diagrams & trade-offs!"
+          />
 
           <div className="space-y-6">
             {featuredProjects.map((project, idx) => (
@@ -371,46 +357,33 @@ export default function Projects() {
       {/* 04 / Secondary Archive */}
       <section id="archive" className="section-rule py-16 sm:py-20">
         <div className="container-console">
-          <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <p
-                className="font-mono-telemetry mb-2 text-[11px] uppercase tracking-[0.08em]"
-                style={{ color: 'var(--accent-signal)' }}
-              >
-                04 / Secondary Archive
-              </p>
-              <h2
-                className="text-2xl sm:text-3xl font-bold tracking-[-0.025em]"
-                style={{ color: 'var(--text-primary)' }}
-              >
-                Additional Repositories
-              </h2>
-              <p className="font-mono-telemetry mt-1 text-[11px]" style={{ color: 'var(--text-muted)' }}>
-                Showing {filteredSecondary.length} of {secondaryProjects.length} repositories
-              </p>
-            </div>
+          <SectionHost
+            character="gizmo"
+            eyebrow={`04 / Secondary Archive · ${filteredSecondary.length} of ${secondaryProjects.length} repos`}
+            title="Additional Repositories"
+            quote="Filter by domain — every star, fork, and push date syncs automatically from GitHub!"
+          />
 
-            <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filter secondary repositories by domain">
-              {domains.map((domain) => {
-                const active = activeDomain === domain;
-                return (
-                  <button
-                    key={domain}
-                    type="button"
-                    onClick={() => setActiveDomain(domain)}
-                    aria-pressed={active}
-                    className="font-mono-telemetry rounded-[4px] border px-2.5 py-1 text-[11px] uppercase tracking-[0.05em] transition-colors"
-                    style={{
-                      borderColor: active ? 'var(--accent-signal)' : 'var(--border-hairline)',
-                      backgroundColor: active ? 'var(--accent-signal-tint)' : 'var(--bg-surface)',
-                      color: active ? 'var(--accent-signal)' : 'var(--text-secondary)',
-                    }}
-                  >
-                    {domain}
-                  </button>
-                );
-              })}
-            </div>
+          <div className="mb-6 flex flex-wrap gap-1.5" role="group" aria-label="Filter secondary repositories by domain">
+            {domains.map((domain) => {
+              const active = activeDomain === domain;
+              return (
+                <button
+                  key={domain}
+                  type="button"
+                  onClick={() => setActiveDomain(domain)}
+                  aria-pressed={active}
+                  className="console-btn font-mono-telemetry rounded-[4px] border px-2.5 py-1 text-[11px] uppercase tracking-[0.05em] transition-colors"
+                  style={{
+                    borderColor: active ? 'var(--accent-signal)' : 'var(--border-hairline)',
+                    backgroundColor: active ? 'var(--accent-signal-tint)' : 'var(--bg-surface)',
+                    color: active ? 'var(--accent-signal)' : 'var(--text-secondary)',
+                  }}
+                >
+                  {domain}
+                </button>
+              );
+            })}
           </div>
 
           <div

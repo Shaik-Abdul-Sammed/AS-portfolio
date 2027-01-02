@@ -463,6 +463,34 @@
   animation: holo-sheen 780ms var(--ease-console) forwards;
 }
 
+/* Graphical Mascot Section Host Banners & Speech Bubbles */
+.host-banner {
+  position: relative;
+  overflow: hidden;
+  border-color: var(--border-strong);
+  background:
+    linear-gradient(120deg, rgba(34, 211, 238, 0.08) 0%, rgba(17, 19, 24, 0.92) 48%, rgba(251, 191, 36, 0.07) 100%);
+  box-shadow: 0 12px 32px -22px rgba(34, 211, 238, 0.45);
+}
+
+.host-banner::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent-signal), #fbbf24, transparent);
+}
+
+.host-bubble {
+  transition: transform var(--dur-base) var(--ease-console);
+}
+
+.host-banner:hover .host-bubble {
+  transform: translateY(-2px);
+}
+
 /* Skip link for keyboard navigation */
 .skip-link {
   position: absolute;
