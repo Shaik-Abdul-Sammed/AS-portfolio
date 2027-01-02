@@ -182,7 +182,7 @@ export default function Hero() {
             <div className="flex justify-between gap-3 px-4 py-2" style={{ borderColor: 'var(--border-hairline)' }}>
               <dt style={{ color: 'var(--text-muted)' }}>CGPA</dt>
               <dd className="text-right" style={{ color: 'var(--text-primary)' }}>
-                8.0 / 10 (B.Tech)
+                {profile.education[0].cgpa} / 10 (B.Tech)
               </dd>
             </div>
             <div className="flex justify-between gap-3 px-4 py-2" style={{ borderColor: 'var(--border-hairline)' }}>

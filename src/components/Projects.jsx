@@ -1,6 +1,9 @@
 import { useState, useMemo } from 'react';
-import { ArrowUpRight, GitFork, Star, AlertTriangle, ChevronDown, ChevronUp } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { ArrowUpRight, GitFork, Star, AlertTriangle, ChevronDown, ChevronUp, Sparkles } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
+
+const EASE = [0.22, 1, 0.36, 1];
 
 function ArchitectureDiagram({ steps, title }) {
   if (!Array.isArray(steps) || steps.length === 0) return null;
@@ -72,7 +75,18 @@ function formatShortDate(iso) {
 export default function Projects() {
   const { featuredProjects, secondaryProjects, githubSyncedAt } = portfolioData;
   const [activeDomain, setActiveDomain] = useState('All');
+  const [featuredDomain, setFeaturedDomain] = useState('All');
   const [openCase, setOpenCase] = useState('DEVOPS-Shield');
+
+  const featuredDomains = useMemo(
+    () => ['All', ...new Set(featuredProjects.map((p) => p.domain))],
+    [featuredProjects]
+  );
+
+  const filteredFeatured = useMemo(() => {
+    if (featuredDomain === 'All') return featuredProjects;
+    return featuredProjects.filter((p) => p.domain === featuredDomain);
+  }, [featuredDomain, featuredProjects]);
 
   const domains = useMemo(
     () => ['All', ...new Set(secondaryProjects.map((p) => p.domain))],
@@ -111,10 +125,36 @@ export default function Projects() {
             )}
           </div>
 
+          <div className="mb-6 flex flex-wrap gap-1.5" role="group" aria-label="Filter featured projects by domain">
+            {featuredDomains.map((domain) => {
+              const active = featuredDomain === domain;
+              return (
+                <button
+                  key={domain}
+                  type="button"
+                  onClick={() => setFeaturedDomain(domain)}
+                  aria-pressed={active}
+                  className="console-btn font-mono-telemetry rounded-[4px] border px-2.5 py-1 text-[11px] uppercase tracking-[0.05em]"
+                  style={{
+                    borderColor: active ? 'var(--accent-signal)' : 'var(--border-hairline)',
+                    backgroundColor: active ? 'var(--accent-signal-tint)' : 'var(--bg-surface)',
+                    color: active ? 'var(--accent-signal)' : 'var(--text-secondary)',
+                  }}
+                >
+                  {domain}
+                </button>
+              );
+            })}
+          </div>
+
           <div className="space-y-6">
-            {featuredProjects.map((project, idx) => (
-              <article
+            {filteredFeatured.map((project, idx) => (
+              <motion.article
                 key={project.slug}
+                initial={{ opacity: 0, x: idx % 2 === 0 ? -18 : 18 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, amount: 0.12 }}
+                transition={{ duration: 0.45, ease: EASE }}
                 className="console-card rounded-[8px] border p-6 sm:p-8"
                 style={{
                   borderColor: 'var(--border-hairline)',
@@ -215,6 +255,34 @@ export default function Projects() {
                     )}
                   </div>
                 </div>
+
+                {/* Uniqueness callout */}
+                {project.uniqueness && (
+                  <div
+                    className="mb-6 flex items-start gap-2.5 rounded-[6px] border px-4 py-3 text-sm"
+                    style={{
+                      borderColor: 'var(--accent-signal)',
+                      backgroundColor: 'var(--accent-signal-tint)',
+                      color: 'var(--text-primary)',
+                    }}
+                  >
+                    <Sparkles
+                      size={15}
+                      className="mt-0.5 shrink-0"
+                      style={{ color: 'var(--accent-signal)' }}
+                      aria-hidden="true"
+                    />
+                    <div>
+                      <span
+                        className="font-mono-telemetry mr-2 text-[10px] font-semibold uppercase tracking-[0.08em]"
+                        style={{ color: 'var(--accent-signal)' }}
+                      >
+                        Uniqueness:
+                      </span>
+                      <span>{project.uniqueness}</span>
+                    </div>
+                  </div>
+                )}
 
                 {/* Problem -> What I built -> Stack -> Reproducible Proof */}
                 <dl className="grid gap-6 md:grid-cols-2">
@@ -347,7 +415,7 @@ export default function Projects() {
                     )}
                   </div>
                 )}
-              </article>
+              </motion.article>
             ))}
           </div>
         </div>

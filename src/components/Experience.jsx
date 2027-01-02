@@ -67,7 +67,7 @@ export default function Experience() {
               </div>
             </div>
 
-            {/* Achievements */}
+            {/* Recognition */}
             <div>
               <h3
                 className="font-mono-telemetry mb-4 text-xs uppercase tracking-[0.08em]"
@@ -88,36 +88,6 @@ export default function Experience() {
                     </div>
                     <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
                       {item.detail}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Education */}
-            <div>
-              <h3
-                className="font-mono-telemetry mb-4 text-xs uppercase tracking-[0.08em]"
-                style={{ color: 'var(--text-muted)' }}
-              >
-                Education
-              </h3>
-              <div className="divide-y rounded-[8px] border" style={{ borderColor: 'var(--border-hairline)', backgroundColor: 'var(--bg-surface)' }}>
-                {profile.education.map((edu) => (
-                  <div key={edu.institution} className="p-5" style={{ borderColor: 'var(--border-hairline)' }}>
-                    <div className="mb-1 flex flex-wrap items-baseline justify-between gap-2">
-                      <h4 className="font-semibold" style={{ color: 'var(--text-primary)' }}>
-                        {edu.degree}
-                      </h4>
-                      <span className="font-mono-telemetry text-[11px]" style={{ color: 'var(--text-muted)' }}>
-                        {edu.duration}
-                      </span>
-                    </div>
-                    <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
-                      {edu.institution}
-                    </p>
-                    <p className="mt-1 text-xs font-mono-telemetry" style={{ color: 'var(--text-muted)' }}>
-                      {edu.detail}
                     </p>
                   </div>
                 ))}

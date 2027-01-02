@@ -7,10 +7,10 @@ import Projects from '../components/Projects';
 import Experience from '../components/Experience';
 
 describe('Recruiter Portfolio Smoke & Accessibility Tests', () => {
-  it('renders Hero with name, role, CGPA, and Resume link', () => {
+  it('renders Hero with name, role, CGPA 8.1, and Resume link', () => {
     render(<Hero />);
     expect(screen.getByRole('heading', { name: /Shaik Abdul Sammed/i })).toBeInTheDocument();
-    expect(screen.getByText(/8\.0 \/ 10/i)).toBeInTheDocument();
+    expect(screen.getByText(/8\.1 \/ 10/i)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Download Resume/i })).toHaveAttribute(
       'href',
       expect.stringMatching(/resume\.pdf$/)
@@ -24,7 +24,7 @@ describe('Recruiter Portfolio Smoke & Accessibility Tests', () => {
     expect(screen.getByRole('heading', { name: /CRIMENEXUS/i })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: /SchemeSetu/i })).toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: /^Security$/i }));
+    await user.click(screen.getAllByRole('button', { name: /^Security$/i })[0]);
     expect(screen.getByText(/Showing \d+ of \d+ repositories/i)).toBeInTheDocument();
   });
 

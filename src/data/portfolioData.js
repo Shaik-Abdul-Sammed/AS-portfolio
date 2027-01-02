@@ -25,7 +25,9 @@ const editorialProjects = {
       'CI/CD pipelines rarely validate commit-to-release integrity, leaving build steps exposed to malicious code injections and supply-chain tampering.',
     built:
       'A zero-trust supply-chain security tool (GitLab CodeForge Track) for CI/CD workflows combining anomaly scoring with an append-only audit trail to flag risky commits and pipeline events before release.',
-    stack: ['Python', 'React', 'HTML/CSS', 'GitHub Actions', 'Docker'],
+    uniqueness:
+      'Treats CI/CD itself as an untrusted surface — pairs real-time commit anomaly scoring with an immutable audit trail instead of post-deploy log scanning.',
+    stack: ['Python', 'React', 'HTML/CSS', 'GitHub Actions', 'Docker', 'CI/CD'],
     proofLabel: 'Architecture, setup & source in README',
     proofUrl: `${repoUrl('DEVOPS-Shield')}#readme`,
     hasInteractiveInspector: true,
@@ -48,6 +50,8 @@ const editorialProjects = {
       'Law-enforcement telemetry across telecom, banking, and surveillance logs is typically siloed, slowing down cross-source entity linking.',
     built:
       'A TypeScript and FastAPI intelligence platform bridging data silos by fusing telecom, banking, and surveillance telemetry into real-time criminal syndicate graphs.',
+    uniqueness:
+      'Unifies heterogeneous telecom, banking, and surveillance streams inside a zero-cost sovereign graph + geospatial stack (Neo4j + PostGIS).',
     stack: ['TypeScript', 'React 19', 'FastAPI', 'Neo4j', 'PostGIS', 'XGBoost', 'Docker'],
     proofLabel: 'System overview & modules in README',
     proofUrl: `${repoUrl('CRIMENEXUS')}#readme`,
@@ -71,6 +75,8 @@ const editorialProjects = {
       'Informational, linguistic, and procedural barriers keep marginalized citizens from discovering and applying for government welfare schemes.',
     built:
       'A voice-first Progressive Web App and Mobile Application designed to guide citizens through Central and State welfare scheme discovery and eligibility.',
+    uniqueness:
+      'Eliminates literacy and language barriers with a voice-first offline-capable PWA spanning both web and mobile via Capacitor.',
     stack: ['JavaScript', 'React', 'Capacitor', 'React Native', 'PWA'],
     proofLabel: 'Source & docs in README',
     proofUrl: `${repoUrl('SchemeSetu')}#readme`,
@@ -176,6 +182,7 @@ function mergeProject(slug, tier) {
     domain: editorial?.domain ?? 'Software',
     problem: editorial?.problem ?? 'Repository synced from GitHub.',
     built: editorial?.built ?? (gh?.description || 'Description pending in README.'),
+    uniqueness: editorial?.uniqueness ?? null,
     stack: editorial?.stack ?? (gh?.language ? [gh.language] : []),
     proofLabel: editorial?.proofLabel ?? 'Source & README on GitHub',
     proofUrl: repoAvailable ? `${gh.html_url}#readme` : null,

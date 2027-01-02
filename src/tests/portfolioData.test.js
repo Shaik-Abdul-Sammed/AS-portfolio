@@ -109,10 +109,10 @@ describe('Portfolio Data & Link-Integrity Guards', () => {
     expect(crimeNexus).toBeDefined();
     expect(crimeNexus.stack).toContain('TypeScript');
     expect(crimeNexus.github.language).toBe('TypeScript');
-    expect(portfolioData.profile.contact.email).toBe('samm41236@gmail.com');
+    expect(portfolioData.profile.contact.email).toBe('abdulswammed@gmail.com');
 
     // Ensure no conflicting alternate email leaks into serialized portfolio data
     const serialized = JSON.stringify(portfolioData);
-    expect(serialized).not.toContain('abdulswammed@gmail.com');
+    expect(serialized).not.toContain('samm41236@gmail.com');
   });
 });
