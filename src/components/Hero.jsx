@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { motion } from 'framer-motion';
 import {
   ArrowDownRight,
   FileText,
@@ -15,6 +16,14 @@ import { portfolioData } from '../data/portfolioData';
 export default function Hero() {
   const { profile, resumeUrl, githubUser } = portfolioData;
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
+
+  const handleTiltMove = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    setTilt({ rx: -y * 7, ry: x * 7 });
+  };
 
   const handleCopyEmail = async () => {
     try {
@@ -152,13 +161,20 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Clean, crisp portrait card */}
-        <aside
+        {/* Clean, animated portrait card (natural photo, subtle float + 3D tilt) */}
+        <motion.aside
           aria-label="Developer profile summary"
-          className="overflow-hidden rounded-[8px] border"
+          initial={{ opacity: 0, y: 18, scale: 0.96 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          onPointerMove={handleTiltMove}
+          onPointerLeave={() => setTilt({ rx: 0, ry: 0 })}
+          className="portrait-float console-card overflow-hidden rounded-[8px] border"
           style={{
             borderColor: 'var(--border-hairline)',
             backgroundColor: 'var(--bg-surface)',
+            transform: `perspective(900px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
+            transition: 'transform 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease',
           }}
         >
           <div className="aspect-[4/4.2] w-full overflow-hidden border-b" style={{ borderColor: 'var(--border-hairline)' }}>
@@ -169,7 +185,7 @@ export default function Hero() {
               height={284}
               loading="eager"
               decoding="async"
-              className="h-full w-full object-cover object-top"
+              className="portrait-img-anim h-full w-full object-cover object-top"
             />
           </div>
           <dl className="divide-y font-mono-telemetry text-[11px]" style={{ borderColor: 'var(--border-hairline)' }}>
@@ -192,7 +208,7 @@ export default function Hero() {
               </dd>
             </div>
           </dl>
-        </aside>
+        </motion.aside>
       </div>
     </section>
   );

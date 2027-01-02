@@ -491,6 +491,32 @@
   transform: translateY(-2px);
 }
 
+/* Clean, Natural Portrait Animations (no tint over face) */
+@keyframes portrait-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.portrait-float {
+  animation: portrait-float 5.5s var(--ease-console) infinite;
+}
+
+.portrait-float:hover {
+  animation-play-state: paused;
+}
+
+.portrait-img-anim {
+  transition: transform 420ms var(--ease-console);
+}
+
+.portrait-float:hover .portrait-img-anim {
+  transform: scale(1.04);
+}
+
 /* Skip link for keyboard navigation */
 .skip-link {
   position: absolute;
