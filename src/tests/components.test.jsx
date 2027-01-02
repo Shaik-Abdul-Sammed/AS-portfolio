@@ -1,17 +1,37 @@
 import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import ErrorBoundary from '../components/ErrorBoundary';
+import Hero from '../components/Hero';
 import Contact from '../components/Contact';
-import CrimeNexusMission from '../components/missions/CrimeNexusMission';
-import CommandPalette from '../components/CommandPalette';
-import { answerQuery } from '../components/VoiceAssistant';
+import Projects from '../components/Projects';
+import Experience from '../components/Experience';
 
-describe('Component Smoke & Accessibility Tests', () => {
-  it('renders CrimeNexusMission graph nodes with keyboard button semantics', () => {
-    render(<CrimeNexusMission />);
-    const nodeBtn = screen.getByRole('button', { name: /Select Node-X1/i });
-    expect(nodeBtn).toHaveAttribute('tabindex', '0');
+describe('Recruiter Portfolio Smoke & Accessibility Tests', () => {
+  it('renders Hero with name, role, CGPA, and Resume link', () => {
+    render(<Hero />);
+    expect(screen.getByRole('heading', { name: /Shaik Abdul Sammed/i })).toBeInTheDocument();
+    expect(screen.getByText(/8\.0 \/ 10/i)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Download Resume/i })).toHaveAttribute(
+      'href',
+      expect.stringMatching(/resume\.pdf$/)
+    );
+  });
+
+  it('renders Featured Projects and Secondary Archive with domain filters', async () => {
+    const user = userEvent.setup();
+    render(<Projects />);
+    expect(screen.getByRole('heading', { name: /DEVOPS-Shield/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /CRIMENEXUS/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /SchemeSetu/i })).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: /^Security$/i }));
+    expect(screen.getByText(/Showing \d+ of \d+ repositories/i)).toBeInTheDocument();
+  });
+
+  it('renders Experience, Zetheta tracker, and Target Roles', () => {
+    render(<Experience />);
+    expect(screen.getByText(/Zetheta Algorithms/i)).toBeInTheDocument();
+    expect(screen.getByText(/MLOps & AI Platform/i)).toBeInTheDocument();
   });
 
   it('validates Contact form email and shows accessible status feedback', async () => {
@@ -22,39 +42,5 @@ describe('Component Smoke & Accessibility Tests', () => {
     await user.type(screen.getByLabelText(/Message/i), 'Interested in interviewing you.');
     await user.click(screen.getByRole('button', { name: /Compose Email/i }));
     expect(screen.getByRole('status')).toHaveTextContent(/valid email/i);
-  });
-
-  it('renders CommandPalette dialog and executes terminal help command', async () => {
-    const user = userEvent.setup();
-    render(
-      <CommandPalette
-        open
-        onClose={() => {}}
-        onNavigateSector={() => {}}
-        onOpenHud={() => {}}
-        onToggleAudio={() => {}}
-        onToggleTheme={() => {}}
-        onResetProgress={() => {}}
-      />
-    );
-    expect(screen.getByRole('dialog')).toHaveAttribute('aria-modal', 'true');
-    const input = screen.getByLabelText(/Command palette input/i);
-    await user.type(input, 'help{Enter}');
-    expect(screen.getByText(/Commands: help/i)).toBeInTheDocument();
-  });
-
-  it('renders ErrorBoundary children normally when no error occurs', () => {
-    render(
-      <ErrorBoundary>
-        <div>Healthy Content</div>
-      </ErrorBoundary>
-    );
-    expect(screen.getByText('Healthy Content')).toBeInTheDocument();
-  });
-
-  it('answers NOVA-7 voice queries accurately from live portfolio data', () => {
-    expect(answerQuery('Who is Shaik?')).toContain('RGUKT RK Valley');
-    expect(answerQuery('Tell me about DEVOPS-Shield')).toContain('CI/CD');
-    expect(answerQuery('How to contact?')).toContain('samm41236@gmail.com');
   });
 });

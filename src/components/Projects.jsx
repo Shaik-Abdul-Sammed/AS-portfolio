@@ -1,7 +1,6 @@
 import { useState, useMemo } from 'react';
-import { ArrowUpRight, GitFork, Star, AlertTriangle, Activity, ChevronDown, ChevronUp } from 'lucide-react';
+import { ArrowUpRight, GitFork, Star, AlertTriangle, ChevronDown, ChevronUp } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
-import { SectionHost } from './MascotSquad';
 
 function ArchitectureDiagram({ steps, title }) {
   if (!Array.isArray(steps) || steps.length === 0) return null;
@@ -90,18 +89,33 @@ export default function Projects() {
       {/* 02 / Featured Work */}
       <section id="work" className="section-rule py-16 sm:py-24">
         <div className="container-console">
-          <SectionHost
-            character="shinobu"
-            eyebrow={`02 / Selected Work${githubSyncedAt ? ` · Synced ${formatShortDate(githubSyncedAt)}` : ''}`}
-            title="Featured Engineering Case Studies"
-            quote="Three real-world systems — expand any card to inspect architecture diagrams & trade-offs!"
-          />
+          <div className="mb-10 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p
+                className="font-mono-telemetry mb-2 text-[11px] uppercase tracking-[0.08em]"
+                style={{ color: 'var(--accent-signal)' }}
+              >
+                01 / Selected Work
+              </p>
+              <h2
+                className="text-[clamp(1.75rem,3.5vw,2.5rem)] font-bold leading-tight tracking-[-0.025em]"
+                style={{ color: 'var(--text-primary)' }}
+              >
+                Featured Projects
+              </h2>
+            </div>
+            {githubSyncedAt && (
+              <p className="font-mono-telemetry text-[11px]" style={{ color: 'var(--text-muted)' }}>
+                Synced from GitHub: {formatShortDate(githubSyncedAt)}
+              </p>
+            )}
+          </div>
 
           <div className="space-y-6">
             {featuredProjects.map((project, idx) => (
               <article
                 key={project.slug}
-                className="reticle-frame console-card console-rise rounded-[8px] border p-6 sm:p-8"
+                className="console-card rounded-[8px] border p-6 sm:p-8"
                 style={{
                   borderColor: 'var(--border-hairline)',
                   backgroundColor: 'var(--bg-surface)',
@@ -167,21 +181,6 @@ export default function Projects() {
                   </div>
 
                   <div className="flex flex-wrap items-center gap-2">
-                    {project.hasInteractiveInspector && (
-                      <a
-                        href="#pipeline"
-                        className="font-mono-telemetry inline-flex items-center gap-1.5 rounded-[4px] border px-3 py-1.5 text-[11px] uppercase tracking-[0.05em] transition-colors"
-                        style={{
-                          borderColor: 'var(--accent-signal)',
-                          color: 'var(--accent-signal)',
-                          backgroundColor: 'var(--accent-signal-tint)',
-                        }}
-                      >
-                        <Activity size={13} aria-hidden="true" />
-                        Try Inspector
-                      </a>
-                    )}
-
                     {project.demoVideoUrl && (
                       <a
                         href={project.demoVideoUrl}
@@ -357,14 +356,25 @@ export default function Projects() {
       {/* 04 / Secondary Archive */}
       <section id="archive" className="section-rule py-16 sm:py-20">
         <div className="container-console">
-          <SectionHost
-            character="gizmo"
-            eyebrow={`04 / Secondary Archive · ${filteredSecondary.length} of ${secondaryProjects.length} repos`}
-            title="Additional Repositories"
-            quote="Filter by domain — every star, fork, and push date syncs automatically from GitHub!"
-          />
-
-          <div className="mb-6 flex flex-wrap gap-1.5" role="group" aria-label="Filter secondary repositories by domain">
+          <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p
+                className="font-mono-telemetry mb-2 text-[11px] uppercase tracking-[0.08em]"
+                style={{ color: 'var(--accent-signal)' }}
+              >
+                02 / Archive
+              </p>
+              <h2
+                className="text-2xl sm:text-3xl font-bold tracking-[-0.025em]"
+                style={{ color: 'var(--text-primary)' }}
+              >
+                Additional Repositories
+              </h2>
+              <p className="font-mono-telemetry mt-1 text-[11px]" style={{ color: 'var(--text-muted)' }}>
+                Showing {filteredSecondary.length} of {secondaryProjects.length} repositories
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filter secondary repositories by domain">
             {domains.map((domain) => {
               const active = activeDomain === domain;
               return (
@@ -384,6 +394,7 @@ export default function Projects() {
                 </button>
               );
             })}
+          </div>
           </div>
 
           <div

@@ -1,5 +1,4 @@
 import { portfolioData } from '../data/portfolioData';
-import { SectionHost } from './MascotSquad';
 
 export default function Experience() {
   const { profile } = portfolioData;
@@ -7,12 +6,20 @@ export default function Experience() {
   return (
     <section id="experience" className="section-rule py-16 sm:py-24">
       <div className="container-console">
-        <SectionHost
-          character="bochi"
-          eyebrow="05 / Background & Capabilities"
-          title="Experience, Recognition & Stack"
-          quote="Zetheta Anomaly Detection, SIH Top 50, GSSoC 2025 — real proof, zero fake metrics!"
-        />
+        <div className="mb-10">
+          <p
+            className="font-mono-telemetry mb-2 text-[11px] uppercase tracking-[0.08em]"
+            style={{ color: 'var(--accent-signal)' }}
+          >
+            03 / Experience &amp; Skills
+          </p>
+          <h2
+            className="text-[clamp(1.75rem,3.5vw,2.5rem)] font-bold leading-tight tracking-[-0.025em]"
+            style={{ color: 'var(--text-primary)' }}
+          >
+            Experience, Education &amp; Stack
+          </h2>
+        </div>
 
         <div className="grid gap-10 lg:grid-cols-[1.2fr_0.8fr]">
           <div className="space-y-10">
