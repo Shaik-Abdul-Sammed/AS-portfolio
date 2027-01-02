@@ -13,7 +13,6 @@ import {
   MessageSquare,
 } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
-import MascotSquad from './MascotSquad';
 
 const CONSOLE_EASE = [0.22, 1, 0.36, 1];
 const GLYPHS = '01/#<>[]_';
@@ -94,26 +93,34 @@ export default function Hero({ onEnterOs, onOpenWeddingCard, compact = false }) 
   return (
     <section
       id="top"
-      className={compact ? 'relative py-4' : 'relative overflow-hidden py-14 sm:py-20 lg:py-24'}
+      className={compact ? 'relative py-3' : 'relative overflow-hidden py-8 sm:py-10 lg:py-12'}
     >
       <div
         className={
           compact
-            ? 'grid gap-8 lg:grid-cols-[1fr_240px] lg:items-start'
-            : 'container-console relative z-10 grid gap-12 lg:grid-cols-[1fr_300px] lg:items-start'
+            ? 'grid gap-6 lg:grid-cols-[1fr_240px] lg:items-center'
+            : 'container-console relative z-10 grid gap-8 lg:grid-cols-[1fr_290px] lg:items-center'
         }
       >
         <motion.div
-          initial={{ opacity: 0, y: 14 }}
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.42, ease: CONSOLE_EASE }}
-          className="max-w-2xl"
+          transition={{ duration: 0.38, ease: CONSOLE_EASE }}
+          className="max-w-2xl rounded-[10px] p-1"
+          style={
+            compact
+              ? undefined
+              : {
+                  background:
+                    'radial-gradient(ellipse at 25% 40%, rgba(4, 6, 10, 0.72) 0%, rgba(4, 6, 10, 0.38) 65%, transparent 100%)',
+                }
+          }
         >
           <p
-            className="font-mono-telemetry mb-5 inline-flex items-center gap-2 rounded-[4px] border px-2.5 py-1 text-[11px] uppercase tracking-[0.06em]"
+            className="font-mono-telemetry mb-3 inline-flex items-center gap-2 rounded-[4px] border px-2.5 py-1 text-[11px] uppercase tracking-[0.06em]"
             style={{
               borderColor: 'var(--accent-signal)',
-              backgroundColor: 'var(--accent-signal-tint)',
+              backgroundColor: 'rgba(10, 11, 13, 0.85)',
               color: 'var(--accent-signal)',
             }}
           >
@@ -126,21 +133,21 @@ export default function Hero({ onEnterOs, onOpenWeddingCard, compact = false }) 
           </p>
 
           <h1
-            className="mb-4 text-[clamp(2.5rem,6vw,4.5rem)] font-bold leading-[1.03] tracking-[-0.03em]"
+            className="mb-2.5 text-[clamp(2.25rem,5.2vw,3.85rem)] font-bold leading-[1.04] tracking-[-0.03em]"
             style={{ color: 'var(--text-primary)' }}
           >
             {decodedName}
           </h1>
 
           <p
-            className="mb-5 text-lg sm:text-xl font-medium leading-snug"
+            className="mb-3 text-base sm:text-lg font-medium leading-snug"
             style={{ color: 'var(--text-primary)' }}
           >
             {profile.role} at RGUKT RK Valley — backend, security &amp; ML systems.
           </p>
 
           <p
-            className="mb-6 max-w-[60ch] text-base leading-relaxed"
+            className="mb-5 max-w-[58ch] text-sm sm:text-[15px] leading-relaxed"
             style={{ color: 'var(--text-secondary)' }}
           >
             {profile.summary}
@@ -148,7 +155,6 @@ export default function Hero({ onEnterOs, onOpenWeddingCard, compact = false }) 
 
           {/* Live HUD Telemetry Strip */}
           {!compact && (
-            <>
             <div
               className="mb-4 grid grid-cols-3 gap-px overflow-hidden rounded-[6px] border font-mono-telemetry"
               style={{
@@ -156,7 +162,7 @@ export default function Hero({ onEnterOs, onOpenWeddingCard, compact = false }) 
                 backgroundColor: 'var(--border-hairline)',
               }}
             >
-              <div className="px-3 py-2.5 sm:px-4" style={{ backgroundColor: 'var(--bg-surface)' }}>
+              <div className="px-3 py-2 sm:px-4" style={{ backgroundColor: 'rgba(17, 19, 24, 0.92)' }}>
                 <div className="text-[10px] uppercase" style={{ color: 'var(--text-muted)' }}>
                   STATUS
                 </div>
@@ -164,7 +170,7 @@ export default function Hero({ onEnterOs, onOpenWeddingCard, compact = false }) 
                   ONLINE
                 </div>
               </div>
-              <div className="px-3 py-2.5 sm:px-4" style={{ backgroundColor: 'var(--bg-surface)' }}>
+              <div className="px-3 py-2 sm:px-4" style={{ backgroundColor: 'rgba(17, 19, 24, 0.92)' }}>
                 <div className="text-[10px] uppercase" style={{ color: 'var(--text-muted)' }}>
                   REPOS
                 </div>
@@ -172,7 +178,7 @@ export default function Hero({ onEnterOs, onOpenWeddingCard, compact = false }) 
                   {githubUser?.public_repos ?? 35} SYNCED
                 </div>
               </div>
-              <div className="px-3 py-2.5 sm:px-4" style={{ backgroundColor: 'var(--bg-surface)' }}>
+              <div className="px-3 py-2 sm:px-4" style={{ backgroundColor: 'rgba(17, 19, 24, 0.92)' }}>
                 <div className="text-[10px] uppercase" style={{ color: 'var(--text-muted)' }}>
                   CAMPAIGN
                 </div>
@@ -181,13 +187,9 @@ export default function Hero({ onEnterOs, onOpenWeddingCard, compact = false }) 
                 </div>
               </div>
             </div>
-            <div className="mb-6">
-              <MascotSquad compact />
-            </div>
-            </>
           )}
 
-          <div className="mb-8 flex flex-wrap items-center gap-3">
+          <div className="mb-4 flex flex-wrap items-center gap-2.5">
             {onEnterOs ? (
               <button
                 type="button"
@@ -286,80 +288,59 @@ export default function Hero({ onEnterOs, onOpenWeddingCard, compact = false }) 
           </div>
         </motion.div>
 
-        {/* Interactive 3D-Tilt Graphic Holographic Operator Portrait */}
+        {/* Clean, Crisp, Natural Portrait Frame (no washed-out tint over face) */}
         <motion.aside
-          initial={{ opacity: 0, y: 14 }}
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.42, delay: 0.08, ease: CONSOLE_EASE }}
+          transition={{ duration: 0.38, delay: 0.06, ease: CONSOLE_EASE }}
           aria-label="Developer profile summary"
           onPointerMove={handleTiltMove}
           onPointerLeave={() => setTilt({ rx: 0, ry: 0 })}
           style={{
             transform: `perspective(900px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
             transition: 'transform 160ms cubic-bezier(0.22, 1, 0.36, 1)',
+            borderColor: 'var(--border-strong)',
+            backgroundColor: 'var(--bg-surface)',
+            boxShadow: '0 18px 42px -18px rgba(0, 0, 0, 0.85)',
           }}
-          className="reticle-frame hero-graphic-frame"
+          className="overflow-hidden rounded-[10px] border"
         >
-          <div className="overflow-hidden rounded-[8px]" style={{ backgroundColor: 'var(--bg-surface)' }}>
-            <div
-              className="relative aspect-[4/4] w-full overflow-hidden border-b"
-              style={{ borderColor: 'var(--border-hairline)' }}
-            >
-              <img
-                src={profile.photo}
-                alt={`${profile.name} portrait`}
-                width={300}
-                height={300}
-                loading="eager"
-                decoding="async"
-                className="hero-graphic-img h-full w-full object-cover object-top"
-              />
-              {/* Stylised duotone rim-lighting, halftone mesh & holographic sheen */}
-              <div className="hero-rim-glow pointer-events-none absolute inset-0" aria-hidden="true" />
-              <div className="hero-halftone pointer-events-none absolute inset-0" aria-hidden="true" />
-              <div className="hero-sheen pointer-events-none absolute inset-y-0 left-0 w-1/2" aria-hidden="true" />
-              <div className="portrait-laser-line" aria-hidden="true" />
-
-              <div
-                className="font-mono-telemetry absolute top-2.5 left-2.5 rounded-[3px] border px-2 py-0.5 text-[10px] uppercase tracking-[0.08em] backdrop-blur-sm"
-                style={{
-                  borderColor: 'var(--accent-signal)',
-                  backgroundColor: 'rgba(10, 11, 13, 0.78)',
-                  color: 'var(--accent-signal)',
-                }}
-              >
-                ID // VERIFIED
-              </div>
-              <div
-                className="font-mono-telemetry absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between text-[10px] uppercase tracking-[0.08em]"
-                style={{ color: '#f3f4f6' }}
-              >
-                <span style={{ color: '#fbbf24' }}>L4 OPERATOR</span>
-                <span style={{ color: '#22d3ee' }}>LIVE · IST</span>
-              </div>
-            </div>
-
-            <dl className="divide-y font-mono-telemetry text-[11px]" style={{ borderColor: 'var(--border-hairline)' }}>
-              <div className="flex justify-between gap-3 px-4 py-2.5" style={{ borderColor: 'var(--border-hairline)' }}>
-                <dt style={{ color: 'var(--text-muted)' }}>LOCATION</dt>
-                <dd className="text-right" style={{ color: 'var(--text-primary)' }}>
-                  {profile.location.short}
-                </dd>
-              </div>
-              <div className="flex justify-between gap-3 px-4 py-2.5" style={{ borderColor: 'var(--border-hairline)' }}>
-                <dt style={{ color: 'var(--text-muted)' }}>DEGREE</dt>
-                <dd className="text-right" style={{ color: 'var(--text-primary)' }}>
-                  B.Tech CSE · Yr 3
-                </dd>
-              </div>
-              <div className="flex justify-between gap-3 px-4 py-2.5" style={{ borderColor: 'var(--border-hairline)' }}>
-                <dt style={{ color: 'var(--text-muted)' }}>PUBLIC REPOS</dt>
-                <dd className="text-right" style={{ color: 'var(--accent-signal)' }}>
-                  {githubUser?.public_repos ?? '—'} synced
-                </dd>
-              </div>
-            </dl>
+          <div
+            className="relative aspect-[4/4.2] w-full overflow-hidden border-b"
+            style={{ borderColor: 'var(--border-hairline)', backgroundColor: '#111318' }}
+          >
+            <img
+              src={profile.photo}
+              alt={`${profile.name} portrait`}
+              width={290}
+              height={304}
+              loading="eager"
+              decoding="async"
+              className="h-full w-full object-cover object-top"
+              style={{ filter: 'contrast(1.03) brightness(0.98)' }}
+            />
           </div>
+
+          <dl className="divide-y font-mono-telemetry text-[11px]" style={{ borderColor: 'var(--border-hairline)' }}>
+            <div className="flex justify-between gap-3 px-4 py-2" style={{ borderColor: 'var(--border-hairline)' }}>
+              <dt style={{ color: 'var(--text-muted)' }}>LOCATION</dt>
+              <dd className="text-right" style={{ color: 'var(--text-primary)' }}>
+                {profile.location.short}
+              </dd>
+            </div>
+            <div className="flex justify-between gap-3 px-4 py-2" style={{ borderColor: 'var(--border-hairline)' }}>
+              <dt style={{ color: 'var(--text-muted)' }}>DEGREE</dt>
+              <dd className="text-right" style={{ color: 'var(--text-primary)' }}>
+                B.Tech CSE · Yr 3
+              </dd>
+            </div>
+            <div className="flex justify-between gap-3 px-4 py-2" style={{ borderColor: 'var(--border-hairline)' }}>
+              <dt style={{ color: 'var(--text-muted)' }}>PUBLIC REPOS</dt>
+              <dd className="text-right" style={{ color: 'var(--accent-signal)' }}>
+                {githubUser?.public_repos ?? '—'} synced
+              </dd>
+            </div>
+          </dl>
         </motion.aside>
       </div>
     </section>

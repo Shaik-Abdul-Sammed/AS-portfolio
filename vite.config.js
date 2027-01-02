@@ -29,6 +29,7 @@ export default defineConfig({
         skipWaiting: true,
         clientsClaim: true,
         cleanupOutdatedCaches: true,
+        navigateFallbackDenylist: [/\.pdf$/i, /\.vcf$/i, /robots\.txt$/, /sitemap\.xml$/],
         globIgnores: ['**/CinematicWorld3D-*.js', '**/three-*.js'],
         runtimeCaching: [
           {

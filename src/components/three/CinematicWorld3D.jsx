@@ -169,49 +169,30 @@ function IdentitySanctum() {
   });
 
   return (
-    <group ref={groupRef} position={[2.2, 0.2, -2.5]}>
-      {/* Giant golden-cyan celestial astrolabe rings */}
+    <group ref={groupRef} position={[4.5, 0.2, -5.8]} scale={0.78}>
+      {/* Sleek golden-cyan celestial astrolabe rings positioned cleanly behind right side */}
       <mesh ref={r1}>
-        <torusGeometry args={[3.2, 0.04, 12, 96]} />
-        <meshStandardMaterial color={CYAN} emissive={CYAN} emissiveIntensity={1.6} toneMapped={false} />
+        <torusGeometry args={[3.2, 0.032, 12, 96]} />
+        <meshStandardMaterial color={CYAN} emissive={CYAN} emissiveIntensity={1.0} toneMapped={false} />
       </mesh>
       <mesh ref={r2}>
-        <torusGeometry args={[2.55, 0.055, 12, 80]} />
-        <meshStandardMaterial color={GOLD} emissive={AMBER} emissiveIntensity={1.8} toneMapped={false} />
+        <torusGeometry args={[2.55, 0.04, 12, 80]} />
+        <meshStandardMaterial color={GOLD} emissive={AMBER} emissiveIntensity={1.1} toneMapped={false} />
       </mesh>
       <mesh ref={r3}>
-        <torusGeometry args={[3.85, 0.025, 8, 96]} />
-        <meshStandardMaterial color={CYAN} emissive={CYAN} emissiveIntensity={1.1} toneMapped={false} />
+        <torusGeometry args={[3.85, 0.02, 8, 96]} />
+        <meshStandardMaterial color={CYAN} emissive={CYAN} emissiveIntensity={0.75} toneMapped={false} />
       </mesh>
 
       {/* Ignited wireframe core */}
       <mesh ref={coreRef}>
         <icosahedronGeometry args={[1.05, 1]} />
-        <meshStandardMaterial color={CYAN} emissive={CYAN} emissiveIntensity={1.5} wireframe toneMapped={false} />
+        <meshStandardMaterial color={CYAN} emissive={CYAN} emissiveIntensity={1.0} wireframe toneMapped={false} />
       </mesh>
       <mesh>
-        <octahedronGeometry args={[0.5, 0]} />
-        <meshStandardMaterial color={GOLD} emissive={AMBER} emissiveIntensity={2.6} toneMapped={false} />
+        <octahedronGeometry args={[0.45, 0]} />
+        <meshStandardMaterial color={GOLD} emissive={AMBER} emissiveIntensity={1.8} toneMapped={false} />
       </mesh>
-
-      {/* Floating sacred monolith pillars */}
-      {[0, 1, 2, 3, 4, 5].map((i) => {
-        const a = (i / 6) * Math.PI * 2;
-        return (
-          <Float key={i} speed={1.2 + i * 0.2} rotationIntensity={0.2} floatIntensity={0.55}>
-            <mesh position={[Math.cos(a) * 4.5, -1.2 + (i % 2) * 0.8, Math.sin(a) * 4.5 - 1]}>
-              <boxGeometry args={[0.32, 2.2, 0.32]} />
-              <meshStandardMaterial
-                color="#0f172a"
-                metalness={0.85}
-                roughness={0.25}
-                emissive={i % 2 === 0 ? CYAN : AMBER}
-                emissiveIntensity={0.45}
-              />
-            </mesh>
-          </Float>
-        );
-      })}
     </group>
   );
 }
@@ -582,9 +563,8 @@ export default function CinematicWorld3D({
 
         <NebulaBackdrop />
         <ParticleStorm count={particleCount} />
-        <Sparkles count={tier === 'ULTRA' ? 120 : 50} scale={18} size={2.2} speed={0.4} color={GOLD} />
+        <Sparkles count={tier === 'ULTRA' ? 90 : 40} scale={18} size={1.8} speed={0.3} color={GOLD} />
         <ShockwaveBurst trigger={clickPulse || fxEvent?.ts} />
-        <NovaDrone3D />
 
         {sector === 'boot' && <BootTunnel />}
         {sector === 'identity' && <IdentitySanctum />}

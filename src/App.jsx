@@ -62,6 +62,24 @@ export default function App() {
   const [activeNode, setActiveNode] = useState('identity');
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [weddingCardOpen, setWeddingCardOpen] = useState(false);
+  const [bootLoading, setBootLoading] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return false;
+    return !sessionStorage.getItem('as-intro-seen');
+  });
+
+  useEffect(() => {
+    if (!bootLoading) return undefined;
+    const t = setTimeout(() => {
+      setBootLoading(false);
+      try {
+        sessionStorage.setItem('as-intro-seen', '1');
+      } catch {
+        // Ignore storage errors
+      }
+    }, 950);
+    return () => clearTimeout(t);
+  }, [bootLoading]);
   const [fxEvent, setFxEvent] = useState(null);
   const [operatorState, setOperatorState] = useState(loadOperatorState);
   const [toastMsg, setToastMsg] = useState('');
@@ -218,6 +236,38 @@ export default function App() {
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>
+
+        {bootLoading && (
+          <div
+            role="status"
+            aria-label="Loading portfolio"
+            className="fixed inset-0 z-[120] flex flex-col items-center justify-center gap-4"
+            style={{ backgroundColor: '#04060a' }}
+          >
+            <div className="font-mono-telemetry flex items-center gap-2 text-xs uppercase tracking-[0.2em]" style={{ color: '#22d3ee' }}>
+              <span className="beacon-ring h-2 w-2 rounded-full" style={{ backgroundColor: '#22d3ee' }} aria-hidden="true" />
+              Loading Portfolio
+            </div>
+            <div className="h-1 w-48 overflow-hidden rounded-full" style={{ backgroundColor: '#1e293b' }}>
+              <div
+                className="h-full rounded-full"
+                style={{
+                  background: 'linear-gradient(90deg, #22d3ee, #fbbf24)',
+                  animation: 'scan-sweep 900ms cubic-bezier(0.22, 1, 0.36, 1) forwards',
+                  width: '100%',
+                }}
+              />
+            </div>
+            <button
+              type="button"
+              onClick={() => setBootLoading(false)}
+              className="font-mono-telemetry text-[10px] uppercase tracking-[0.14em]"
+              style={{ color: '#6b7280' }}
+            >
+              Skip
+            </button>
+          </div>
+        )}
 
         <Navbar
           mode={mode}
